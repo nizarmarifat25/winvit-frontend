@@ -1760,6 +1760,79 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        /* ================= FAQ ================= */
+        .faq-band {
+            background: var(--lilac);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+            display: grid;
+            gap: 0.85rem;
+        }
+
+        .faq-list details {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 1.1rem 1.35rem;
+            box-shadow: var(--shadow-soft);
+            transition: border-color 0.25s var(--ease);
+        }
+
+        .faq-list details[open] {
+            border-color: var(--plum-soft);
+        }
+
+        .faq-list summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        .faq-list summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-list summary::after {
+            content: "+";
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            border-radius: 999px;
+            background: var(--lilac-deep);
+            color: var(--plum);
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
+            transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+        }
+
+        .faq-list details[open] summary::after {
+            transform: rotate(45deg);
+            background: var(--plum);
+            color: var(--sunset-soft);
+        }
+
+        .faq-list details p {
+            margin: 0.85rem 0 0;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--line);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            color: var(--mid);
+        }
     </style>
 </head>
 
@@ -2102,6 +2175,27 @@
                             <span>Salin Nomor</span>
                         </button>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 9B. FAQ ================= -->
+        <section class="section faq-band" id="faq">
+            <div class="container">
+                <div class="head c rv">
+                    <span class="eyebrow">Good To Know</span>
+                    <h2>Informasi Tambahan</h2>
+                    <p class="sub">Beberapa informasi singkat untuk menemani kehadiran Anda.</p>
+                </div>
+                <div class="faq-list rv">
+                    <details name="faq">
+                        <summary id="faq-1">Apakah tersedia area parkir?</summary>
+                        <p>Ya, tersedia area parkir luas untuk mobil dan motor yang dibantu oleh petugas di lokasi acara.</p>
+                    </details>
+                    <details name="faq">
+                        <summary id="faq-2">Apakah ada rekomendasi busana?</summary>
+                        <p>Kami menyarankan busana rapi bernuansa ungu lembut, lilac, krem, atau warna elegan senada.</p>
+                    </details>
                 </div>
             </div>
         </section>

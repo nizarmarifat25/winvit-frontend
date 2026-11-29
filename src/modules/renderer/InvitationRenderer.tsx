@@ -6,6 +6,7 @@ import type {
   EventItem,
   StoryItem,
   GiftBankAccount,
+  FaqItem,
 } from "@/types/winvit"
 import {
   ArrowLeft,
@@ -30,6 +31,7 @@ import {
   getStoriesApi,
   getGalleriesApi,
   getGiftsApi,
+  getFaqsApi,
   getWishesBySlugApi,
   createWishApi,
   getAccessToken,
@@ -149,7 +151,7 @@ export default function InvitationRenderer({
     setPublicError(null)
 
     getPublicInvitationBySlugApi(slug)
-      .then((data) => {
+      .then(async (data) => {
         if (!isMounted || !data) return
         const inv = data.invitation || data
 
@@ -200,6 +202,33 @@ export default function InvitationRenderer({
             sortOrder: gf.sort_order ?? idx + 1,
           })
         )
+
+        let rawFaqs: any[] = Array.isArray(data.faqs)
+          ? data.faqs
+          : Array.isArray(inv.faqs)
+            ? inv.faqs
+            : []
+        if (
+          !Array.isArray(data.faqs) &&
+          !Array.isArray(inv.faqs) &&
+          inv.id &&
+          getAccessToken()
+        ) {
+          const fetchedFaqs = await getFaqsApi(inv.id).catch(() => [])
+          if (!isMounted) return
+          rawFaqs = Array.isArray(fetchedFaqs)
+            ? fetchedFaqs
+            : (fetchedFaqs as any)?.items || (fetchedFaqs as any)?.faqs || []
+        }
+        const mappedFaqs: FaqItem[] = [...rawFaqs]
+          .sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+          .map((fq: any, idx: number) => ({
+            id: fq.id,
+            question: fq.question || "",
+            answer: fq.answer || "",
+            sortOrder: fq.sort_order ?? idx + 1,
+            isPublished: fq.is_published !== false,
+          }))
 
         const akadEv = mappedEvents[0]
         const resepsiEv = mappedEvents[1]
@@ -269,6 +298,7 @@ export default function InvitationRenderer({
             ...DEFAULT_INVITATION.gifts,
             bankAccounts: mappedGifts,
           },
+          faqs: mappedFaqs,
         }
         setIsDraftPreview(false)
         setPublicInvitation(mapped)
@@ -292,19 +322,23 @@ export default function InvitationRenderer({
                 Array.isArray(ownerInv.galleries) ||
                 Array.isArray(ownerInv.gifts)
 
-              const [eventsRes, storiesRes, galleriesRes, giftsRes] =
+              const [eventsRes, storiesRes, galleriesRes, giftsRes, faqsRes] =
                 hasEmbeddedRelations
                   ? [
                       ownerInv.events || [],
                       ownerInv.stories || [],
                       ownerInv.galleries || [],
                       ownerInv.gifts || [],
+                      Array.isArray(ownerInv.faqs)
+                        ? ownerInv.faqs
+                        : await getFaqsApi(ownerInv.id).catch(() => []),
                     ]
                   : await Promise.all([
                       getEventsApi(ownerInv.id).catch(() => []),
                       getStoriesApi(ownerInv.id).catch(() => []),
                       getGalleriesApi(ownerInv.id).catch(() => []),
                       getGiftsApi(ownerInv.id).catch(() => []),
+                      getFaqsApi(ownerInv.id).catch(() => []),
                     ])
               if (!isMounted) return
 
@@ -354,6 +388,19 @@ export default function InvitationRenderer({
                 sortOrder: gf.sort_order ?? idx + 1,
               }))
 
+              const rawDraftFaqs = Array.isArray(faqsRes)
+                ? faqsRes
+                : (faqsRes as any)?.items || (faqsRes as any)?.faqs || []
+              const mappedDraftFaqs: FaqItem[] = [...rawDraftFaqs]
+                .sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+                .map((fq: any, idx: number) => ({
+                  id: fq.id,
+                  question: fq.question || "",
+                  answer: fq.answer || "",
+                  sortOrder: fq.sort_order ?? idx + 1,
+                  isPublished: fq.is_published !== false,
+                }))
+
               setPublicInvitation({
                 ...DEFAULT_INVITATION,
                 id: ownerInv.id,
@@ -400,6 +447,7 @@ export default function InvitationRenderer({
                   ...DEFAULT_INVITATION.gifts,
                   bankAccounts: mappedGifts,
                 },
+                faqs: mappedDraftFaqs,
               })
               setIsDraftPreview(true)
               setPublicError(null)

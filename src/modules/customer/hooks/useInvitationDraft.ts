@@ -6,6 +6,7 @@ import type {
   StoryItem,
   GalleryItem,
   GiftBankAccount,
+  FaqItem,
 } from "@/types/winvit"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { buildCoupleSlug } from "@/lib/slug"
@@ -28,6 +29,10 @@ import {
   getGiftsApi,
   createGiftApi,
   deleteGiftApi,
+  getFaqsApi,
+  createFaqApi,
+  updateFaqApi,
+  deleteFaqApi,
 } from "@/lib/api"
 
 function toIsoDateTime(dateStr: string, timeStr: string): string {
@@ -68,6 +73,7 @@ export function useInvitationDraft(
   const serverStoryIdsRef = useRef<string[]>([])
   const serverGalleryIdsRef = useRef<string[]>([])
   const serverGiftIdsRef = useRef<string[]>([])
+  const serverFaqIdsRef = useRef<string[]>([])
 
   // Fetch initial data from Backend if authenticated
   useEffect(() => {
@@ -99,19 +105,23 @@ export function useInvitationDraft(
           Array.isArray(invItem.galleries) ||
           Array.isArray(invItem.gifts)
 
-        const [eventsRes, storiesRes, galleriesRes, giftsRes] =
+        const [eventsRes, storiesRes, galleriesRes, giftsRes, faqsRes] =
           hasEmbeddedRelations
             ? [
                 invItem.events || [],
                 invItem.stories || [],
                 invItem.galleries || [],
                 invItem.gifts || [],
+                Array.isArray(invItem.faqs)
+                  ? invItem.faqs
+                  : await getFaqsApi(invId).catch(() => []),
               ]
             : await Promise.all([
                 getEventsApi(invId).catch(() => []),
                 getStoriesApi(invId).catch(() => []),
                 getGalleriesApi(invId).catch(() => []),
                 getGiftsApi(invId).catch(() => []),
+                getFaqsApi(invId).catch(() => []),
               ])
 
         if (!isMounted) return
@@ -166,6 +176,20 @@ export function useInvitationDraft(
           sortOrder: gf.sort_order ?? idx + 1,
         }))
         serverGiftIdsRef.current = mappedGifts.map((g) => g.id!).filter(Boolean)
+
+        const rawFaqs = Array.isArray(faqsRes)
+          ? faqsRes
+          : (faqsRes as any)?.items || (faqsRes as any)?.faqs || []
+        const mappedFaqs: FaqItem[] = [...rawFaqs]
+          .sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+          .map((fq: any, idx: number) => ({
+            id: fq.id,
+            question: fq.question || "",
+            answer: fq.answer || "",
+            sortOrder: fq.sort_order ?? idx + 1,
+            isPublished: fq.is_published !== false,
+          }))
+        serverFaqIdsRef.current = mappedFaqs.map((f) => f.id!).filter(Boolean)
 
         const akadEv = mappedEvents[0]
         const resepsiEv = mappedEvents[1]
@@ -247,6 +271,7 @@ export function useInvitationDraft(
             ...DEFAULT_INVITATION.gifts,
             bankAccounts: mappedGifts,
           },
+          faqs: mappedFaqs,
         }
         setDraft(updated)
         setInvitation(updated)
@@ -661,6 +686,69 @@ export function useInvitationDraft(
           .map((g) => g.id!)
           .filter(Boolean)
         syncedDraft.gifts.bankAccounts = updatedGifts
+
+        // 6. Sync FAQs (Create / Update / Delete)
+        const draftFaqs = syncedDraft.faqs || []
+        const currentFaqIds = new Set(
+          draftFaqs.map((f) => f.id).filter(Boolean) as string[]
+        )
+        for (const oldId of serverFaqIdsRef.current) {
+          if (!currentFaqIds.has(oldId)) {
+            await deleteFaqApi(oldId).catch(() => { })
+          }
+        }
+        const updatedFaqs: FaqItem[] = []
+        for (let i = 0; i < draftFaqs.length; i++) {
+          const fq = draftFaqs[i]
+          const question = (fq.question || "").trim()
+          const answer = (fq.answer || "").trim()
+          if (!question && !answer) continue
+          const sortOrder = updatedFaqs.length + 1
+          const isPub = fq.isPublished !== false
+          if (fq.id) {
+            await updateFaqApi(fq.id, {
+              question,
+              answer,
+              sort_order: sortOrder,
+              is_published: isPub,
+            })
+            updatedFaqs.push({
+              ...fq,
+              question,
+              answer,
+              sortOrder,
+              isPublished: isPub,
+            })
+          } else {
+            const created = await createFaqApi({
+              invitation_id: invId,
+              question,
+              answer,
+              sort_order: sortOrder,
+            })
+            const createdId = created?.id
+            if (createdId && !isPub) {
+              await updateFaqApi(createdId, {
+                question,
+                answer,
+                sort_order: sortOrder,
+                is_published: false,
+              })
+            }
+            updatedFaqs.push({
+              ...fq,
+              id: createdId,
+              question,
+              answer,
+              sortOrder,
+              isPublished: isPub,
+            })
+          }
+        }
+        serverFaqIdsRef.current = updatedFaqs
+          .map((f) => f.id!)
+          .filter(Boolean)
+        syncedDraft.faqs = updatedFaqs
       }
 
       setDraft(syncedDraft)

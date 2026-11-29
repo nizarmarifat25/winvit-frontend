@@ -12,6 +12,7 @@ import {
   BookHeart,
   Images,
   Gift,
+  HelpCircle,
   Eye,
   EyeOff,
   Globe,
@@ -27,6 +28,7 @@ import CoupleStep from "@/modules/customer/components/CoupleStep"
 import EventsStep from "@/modules/customer/components/EventsStep"
 import StoryStep from "@/modules/customer/components/StoryStep"
 import GiftStep from "@/modules/customer/components/GiftStep"
+import FaqStep from "@/modules/customer/components/FaqStep"
 import MediaStep from "@/modules/customer/components/MediaStep"
 import CustomerProfile from "@/modules/customer/components/CustomerProfile"
 import ShareInvitation from "@/modules/customer/components/ShareInvitation"
@@ -123,6 +125,12 @@ export function CustomerDashboard() {
       label: "Rekening",
       Icon: Gift,
       count: draft.gifts.bankAccounts.length,
+    },
+    {
+      id: "faq",
+      label: "FAQ",
+      Icon: HelpCircle,
+      count: (draft.faqs || []).length,
     },
   ]
 
@@ -557,6 +565,7 @@ export function CustomerDashboard() {
             <StoryStep {...editorStepProps} />
             <MediaStep {...editorStepProps} />
             <GiftStep {...editorStepProps} />
+            <FaqStep {...editorStepProps} />
           </div>
         )}
 

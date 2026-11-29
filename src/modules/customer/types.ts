@@ -7,6 +7,7 @@ export type DetailSubTab =
   | "story"
   | "media"
   | "gift"
+  | "faq"
 
 export type ThemeCategoryFilter = "all" | ThemeCategory
 

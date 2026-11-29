@@ -2049,6 +2049,80 @@
                 left: -28px;
             }
         }
+
+        /* ================= FAQ ================= */
+        .faq-band {
+            background: var(--linen);
+            border-top: 1px solid var(--hairline);
+        }
+
+        .faq-list {
+            max-width: 700px;
+            margin: 0 auto;
+            display: grid;
+            gap: 0.9rem;
+        }
+
+        .faq-list details {
+            background: var(--linen-paper);
+            border: 1px solid var(--hairline);
+            border-radius: 16px;
+            padding: 1.15rem 1.4rem;
+            box-shadow: var(--shadow-paper);
+            transition: border-color 0.25s var(--ease);
+        }
+
+        .faq-list details[open] {
+            border-color: var(--wine);
+        }
+
+        .faq-list summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        .faq-list summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-list summary::after {
+            content: "+";
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+            border-radius: 999px;
+            border: 1px solid var(--hairline);
+            background: var(--linen-warm);
+            color: var(--wine);
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
+            transition: transform 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease);
+        }
+
+        .faq-list details[open] summary::after {
+            transform: rotate(45deg);
+            background: var(--wine);
+            border-color: var(--wine);
+            color: var(--champagne-soft);
+        }
+
+        .faq-list details p {
+            margin: 0.85rem 0 0;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--hairline);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            color: var(--ink-mid);
+        }
     </style>
 </head>
 
@@ -2469,6 +2543,27 @@
                         </button>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 9B. FAQ ================= -->
+    <section id="faq" class="section faq-band">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="kicker">Good To Know</span>
+                <h2>Informasi Tambahan</h2>
+                <p class="sub">Informasi singkat agar momen kebersamaan kita semakin berkesan</p>
+            </div>
+            <div class="faq-list rv">
+                <details name="faq">
+                    <summary id="faq-1">Apakah tersedia area parkir?</summary>
+                    <p>Ya, tersedia area parkir luas untuk kendaraan roda dua maupun roda empat di area lokasi acara.</p>
+                </details>
+                <details name="faq">
+                    <summary id="faq-2">Apakah ada rekomendasi busana?</summary>
+                    <p>Kami menyarankan busana formal elegan bernuansa burgundy, champagne, krem, atau warna netral hangat.</p>
+                </details>
             </div>
         </div>
     </section>

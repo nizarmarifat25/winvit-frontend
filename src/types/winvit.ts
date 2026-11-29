@@ -78,6 +78,14 @@ export interface GiftBankAccount {
   sortOrder?: number
 }
 
+export interface FaqItem {
+  id?: string
+  question: string
+  answer: string
+  sortOrder?: number
+  isPublished?: boolean
+}
+
 export interface GuestItem {
   id: string
   invitation_id?: string
@@ -173,10 +181,7 @@ export interface InvitationData {
     qrisImage: string
     giftAddress: string
   }
-  faqs: Array<{
-    question: string
-    answer: string
-  }>
+  faqs: FaqItem[]
 }
 
 export interface CustomerOrder {

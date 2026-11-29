@@ -455,6 +455,48 @@ export async function deleteGiftApi(id: string) {
 }
 
 // ==========================================
+// 7B. FAQ API
+// ==========================================
+export interface BackendFaqCreatePayload {
+  invitation_id: string
+  question: string
+  answer: string
+  sort_order: number
+}
+
+export interface BackendFaqUpdatePayload {
+  question: string
+  answer: string
+  sort_order: number
+  is_published: boolean
+}
+
+export async function getFaqsApi(invitationId: string) {
+  const res = await apiClient.get("/api/v1/faqs", {
+    params: { invitation_id: invitationId },
+  })
+  return unwrap<any[]>(res.data)
+}
+
+export async function createFaqApi(payload: BackendFaqCreatePayload) {
+  const res = await apiClient.post("/api/v1/faqs", payload)
+  return unwrap<any>(res.data)
+}
+
+export async function updateFaqApi(
+  id: string,
+  payload: BackendFaqUpdatePayload
+) {
+  const res = await apiClient.patch(`/api/v1/faqs/${id}`, payload)
+  return unwrap<any>(res.data)
+}
+
+export async function deleteFaqApi(id: string) {
+  const res = await apiClient.delete(`/api/v1/faqs/${id}`)
+  return unwrap<any>(res.data)
+}
+
+// ==========================================
 // 8. GUEST API
 // ==========================================
 export interface BackendGuest {

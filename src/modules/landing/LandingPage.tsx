@@ -132,6 +132,14 @@ export default function LandingPage() {
   const [heroPaused, setHeroPaused] = useState(false)
   const [copiedDemoBank, setCopiedDemoBank] = useState(false)
   const activeHeroTheme = heroThemes[heroThemeIdx] || themes[0]
+  const prevHeroIdx =
+    heroThemes.length > 1
+      ? (heroThemeIdx - 1 + heroThemes.length) % heroThemes.length
+      : 0
+  const nextHeroIdx =
+    heroThemes.length > 1 ? (heroThemeIdx + 1) % heroThemes.length : 0
+  const prevHeroTheme = heroThemes[prevHeroIdx]
+  const nextHeroTheme = heroThemes[nextHeroIdx]
 
   // Theme catalog states
   const [themeCat, setThemeCat] = useState<string>("all")
@@ -448,9 +456,9 @@ export default function LandingPage() {
       </header>
 
       <main className="max-w-[1320px] mx-auto px-5 sm:px-6 w-full flex-1">
-        {/* ==================== 1. SPLIT EDITORIAL HERO ==================== */}
+        {/* ==================== 1. FLAGSHIP EDITORIAL INTERACTIVE HERO ==================== */}
         <section
-          className="pt-8 sm:pt-12 pb-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center"
+          className="pt-6 sm:pt-10 pb-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-9 items-center"
           id="home"
         >
           {/* Left Editorial Column */}
@@ -458,7 +466,7 @@ export default function LandingPage() {
             <h1
               data-aos="fade-up"
               data-aos-delay="50"
-              className="font-serif-display text-4xl sm:text-5xl xl:text-[62px] font-bold leading-[1.12] tracking-tight text-[#2C2018]"
+              className="font-serif-display text-4xl sm:text-5xl xl:text-[62px] font-bold leading-[1.09] tracking-tight text-[#2C2018]"
             >
               Undangan Digital <br className="hidden sm:inline" />
               yang <em className="text-[#A8763E] italic font-semibold">Elegan</em>{" "}
@@ -467,17 +475,18 @@ export default function LandingPage() {
 
             <p
               data-aos="fade-up"
-              data-aos-delay="140"
+              data-aos-delay="120"
               className="text-[#6B5B4E] text-sm sm:text-base lg:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed"
             >
-              Dari sentuhan adat Nusantara hingga estetika modern luxury. Kelola
-              sendiri foto, acara, musik, dan amplop digital dari dashboard
-              Invitaa, lalu sebarkan tanpa batas tamu dalam hitungan menit.
+              Dari ilustrasi storybook, beludru Eropa, hingga adat Nusantara.
+              Kelola foto, acara, musik, dan amplop digital langsung dari
+              dashboard Invitaa, lalu sebarkan tanpa batas tamu.
             </p>
 
+            {/* Dual CTAs */}
             <div
               data-aos="fade-up"
-              data-aos-delay="220"
+              data-aos-delay="230"
               className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1"
             >
               <Button variant="gold" size="lg" className="px-7 group" asChild>
@@ -496,18 +505,18 @@ export default function LandingPage() {
               </Button>
             </div>
 
-            {/* Minimal Trust Stats */}
+            {/* Refined Trust Stats */}
             <div
               data-aos="fade-up"
-              data-aos-delay="300"
-              className="pt-5 border-t border-[#E5DDD5] grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0"
+              data-aos-delay="290"
+              className="pt-4 border-t border-[#E5DDD5] grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0"
             >
               <div>
                 <p className="font-serif-display text-2xl sm:text-3xl font-bold text-[#2C2018]">
                   {themes.length}+
                 </p>
                 <p className="text-[11px] sm:text-xs text-[#6B5B4E]">
-                  Desain Eksklusif
+                  Desain Kurasi
                 </p>
               </div>
               <div className="border-x border-[#E5DDD5] px-3">
@@ -529,132 +538,238 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Right Interactive iPhone 17 Pro Showcase */}
+          {/* Right High-Fashion Contrast Stage + 3-Device Depth Fan Showcase */}
           <div
             data-aos="zoom-in-up"
-            data-aos-delay="160"
+            data-aos-delay="140"
             onMouseEnter={() => setHeroPaused(true)}
             onMouseLeave={() => setHeroPaused(false)}
-            className="lg:col-span-6 flex flex-col items-center"
+            className="lg:col-span-6"
           >
-            <div className="relative flex items-center justify-center py-2">
-              {/* Warm Champagne Aura */}
-              <div className="pointer-events-none absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[radial-gradient(circle,_rgba(200,155,87,0.24)_0%,_rgba(250,246,241,0)_70%)] blur-xl animate-aura-pulse" />
+            <div className="relative rounded-[32px] border border-[#342720] bg-gradient-to-b from-[#231914] via-[#17100D] to-[#110C09] p-5 sm:p-6 shadow-[0_32px_70px_-18px_rgba(32,20,12,0.38)] overflow-hidden">
+              {/* Architectural Gold Hairline Grid + Warm Champagne Spotlight */}
+              <div className="pointer-events-none absolute inset-0 hero-stage-grid opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_78%)]" />
+              <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-[420px] sm:h-[420px] rounded-full bg-[radial-gradient(circle,_rgba(229,194,122,0.22)_0%,_rgba(168,118,62,0.08)_42%,_transparent_70%)] blur-2xl animate-aura-pulse" />
 
-              {/* Floating Editorial Card Left */}
-              <div className="hidden sm:flex items-center gap-2.5 absolute -left-24 lg:-left-20 top-14 bg-white/95 backdrop-blur-md border border-[#E5DDD5] rounded-2xl px-3.5 py-2.5 shadow-[0_14px_32px_rgba(44,32,24,0.09)] z-20 animate-float-left">
-                <div className="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center shrink-0">
-                  <Wallet className="w-4 h-4" />
+              {/* Top Editorial Stage Bar */}
+              <div className="relative z-20 flex items-center justify-between gap-2 pb-4 text-white/80">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#E5C27A] shadow-[0_0_10px_#E5C27A]" />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E5C27A]">
+                    Showcase Tema Pilihan
+                  </span>
                 </div>
-                <div className="text-left">
-                  <p className="text-[11px] font-bold text-[#2C2018] leading-tight">
-                    Amplop Digital
-                  </p>
-                  <p className="text-[10px] text-[#6B5B4E]">
-                    100% langsung ke rekening
-                  </p>
-                </div>
+                <span className="font-mono text-[11px] text-white/50">
+                  {String(heroThemeIdx + 1).padStart(2, "0")} /{" "}
+                  {String(heroThemes.length || 1).padStart(2, "0")}
+                </span>
               </div>
 
-              {/* iPhone 17 Pro Hardware Mockup */}
-              <div className="relative z-10 w-[268px] sm:w-[292px] rounded-[46px] p-[3px] bg-gradient-to-b from-[#6e6963] via-[#2b2927] to-[#4c4844] shadow-[0_28px_60px_rgba(44,32,24,0.26)] transition-transform duration-500 hover:-translate-y-1.5">
-                {/* Titanium side buttons */}
-                <span className="pointer-events-none absolute -left-[3px] top-[76px] w-[3px] h-[18px] rounded-l-sm bg-[#6e6963]" />
-                <span className="pointer-events-none absolute -left-[3px] top-[106px] w-[3px] h-[34px] rounded-l-sm bg-[#6e6963]" />
-                <span className="pointer-events-none absolute -left-[3px] top-[148px] w-[3px] h-[34px] rounded-l-sm bg-[#6e6963]" />
-                <span className="pointer-events-none absolute -right-[3px] top-[122px] w-[3px] h-[52px] rounded-r-sm bg-[#6e6963]" />
-
-                <div className="rounded-[43px] bg-[#0a0a0c] p-[9px]">
-                  <div className="relative aspect-[9/19] rounded-[35px] overflow-hidden bg-[#141210]">
-                    {/* Dynamic Island */}
-                    <div className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-[84px] h-[22px] rounded-full bg-black flex items-center justify-end pr-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#131826] ring-1 ring-white/15" />
-                    </div>
-
-                    {activeHeroTheme && (
-                      <img
-                        key={activeHeroTheme.id}
-                        src={
-                          activeHeroTheme.thumbMobile ||
-                          `/asset/img/thumbnails/${activeHeroTheme.id}/mobile-2.jpg`
-                        }
-                        onError={(e) => {
-                          e.currentTarget.onerror = null
-                          e.currentTarget.src =
-                            activeHeroTheme.thumb || "/asset/img/pre3.jpeg"
-                        }}
-                        alt={`Preview ${activeHeroTheme.title}`}
-                        className="w-full h-full object-cover object-top animate-hero-swap"
-                      />
-                    )}
-
-                    {/* Bottom overlay info inside phone */}
-                    {activeHeroTheme && (
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 pt-12 text-white">
-                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#E5C27A] font-semibold">
-                          {activeHeroTheme.categoryName}
-                        </p>
-                        <div className="flex items-center justify-between gap-2 mt-0.5">
-                          <p className="font-serif-display text-base font-bold truncate">
-                            {activeHeroTheme.title}
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              openThemePreview(activeHeroTheme, "mobile")
-                            }
-                            className="shrink-0 inline-flex items-center gap-1 rounded-full bg-white/20 hover:bg-[#C89B57] backdrop-blur-md px-2.5 py-1 text-[10px] font-semibold transition cursor-pointer"
-                          >
-                            <Eye className="w-3 h-3" />
-                            Preview
-                          </button>
-                        </div>
+              {/* 3-Device Depth Fan Stage */}
+              <div className="relative flex items-center justify-center py-2 sm:py-3 min-h-[420px] sm:min-h-[455px]">
+                {/* Left Background Wing Phone (Click to Bring Forward) */}
+                {prevHeroTheme && heroThemes.length > 2 && (
+                  <button
+                    type="button"
+                    aria-label={`Lihat tema ${prevHeroTheme.title}`}
+                    onClick={() => setHeroThemeIdx(prevHeroIdx)}
+                    className="hidden sm:block group absolute left-2 xl:left-4 top-1/2 -translate-y-1/2 -rotate-[8deg] scale-[0.82] z-10 w-[195px] rounded-[34px] p-[2.5px] bg-gradient-to-b from-white/25 via-white/10 to-white/5 shadow-2xl opacity-55 hover:opacity-90 hover:scale-[0.87] hover:-rotate-[5deg] transition-all duration-500 cursor-pointer"
+                  >
+                    <div className="rounded-[31px] bg-[#0b0a0c] p-[6px]">
+                      <div className="relative aspect-[9/19] rounded-[25px] overflow-hidden bg-[#181412]">
+                        <img
+                          src={
+                            prevHeroTheme.thumbMobile ||
+                            `/asset/img/thumbnails/${prevHeroTheme.id}/mobile-2.jpg`
+                          }
+                          onError={(e) => {
+                            e.currentTarget.onerror = null
+                            e.currentTarget.src =
+                              prevHeroTheme.thumb || "/asset/img/pre3.jpeg"
+                          }}
+                          alt={prevHeroTheme.title}
+                          className="w-full h-full object-cover object-top"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/25 group-hover:bg-black/15 transition" />
+                        <span className="absolute bottom-3 inset-x-2 text-center text-[10px] font-semibold text-white/90 truncate">
+                          {prevHeroTheme.title}
+                        </span>
                       </div>
-                    )}
+                    </div>
+                  </button>
+                )}
 
-                    {/* Home bar */}
-                    <div className="pointer-events-none absolute bottom-1.5 left-1/2 -translate-x-1/2 w-24 h-1 rounded-full bg-white/70 z-20" />
+                {/* Right Background Wing Phone (Click to Bring Forward) */}
+                {nextHeroTheme && heroThemes.length > 1 && (
+                  <button
+                    type="button"
+                    aria-label={`Lihat tema ${nextHeroTheme.title}`}
+                    onClick={() => setHeroThemeIdx(nextHeroIdx)}
+                    className="hidden sm:block group absolute right-2 xl:right-4 top-1/2 -translate-y-1/2 rotate-[8deg] scale-[0.82] z-10 w-[195px] rounded-[34px] p-[2.5px] bg-gradient-to-b from-white/25 via-white/10 to-white/5 shadow-2xl opacity-55 hover:opacity-90 hover:scale-[0.87] hover:rotate-[5deg] transition-all duration-500 cursor-pointer"
+                  >
+                    <div className="rounded-[31px] bg-[#0b0a0c] p-[6px]">
+                      <div className="relative aspect-[9/19] rounded-[25px] overflow-hidden bg-[#181412]">
+                        <img
+                          src={
+                            nextHeroTheme.thumbMobile ||
+                            `/asset/img/thumbnails/${nextHeroTheme.id}/mobile-2.jpg`
+                          }
+                          onError={(e) => {
+                            e.currentTarget.onerror = null
+                            e.currentTarget.src =
+                              nextHeroTheme.thumb || "/asset/img/pre3.jpeg"
+                          }}
+                          alt={nextHeroTheme.title}
+                          className="w-full h-full object-cover object-top"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/25 group-hover:bg-black/15 transition" />
+                        <span className="absolute bottom-3 inset-x-2 text-center text-[10px] font-semibold text-white/90 truncate">
+                          {nextHeroTheme.title}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                )}
+
+                {/* Floating Micro-Badge Top-Left (Custom Link Personal) */}
+                <div className="hidden sm:flex items-center gap-2 absolute left-1 top-3 z-30 rounded-2xl border border-white/15 bg-[#1B1410]/85 backdrop-blur-md px-3 py-2 shadow-xl animate-float-left">
+                  <div className="w-7 h-7 rounded-lg bg-[#E5C27A]/15 text-[#E5C27A] grid place-items-center shrink-0">
+                    <Sparkles className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-[10px] font-bold text-white leading-tight">
+                      Link Custom Personal
+                    </p>
+                    <p className="text-[10px] font-mono text-[#E5C27A]/90 truncate max-w-[138px]">
+                      /u/nama-pasangan
+                    </p>
+                  </div>
+                </div>
+
+                {/* Center Primary iPhone 17 Pro Hardware Mockup */}
+                <div className="relative z-20 w-[238px] sm:w-[254px] rounded-[44px] p-[3px] bg-gradient-to-b from-[#9c9186] via-[#342f2c] to-[#635b54] shadow-[0_28px_64px_rgba(0,0,0,0.68),0_0_0_1px_rgba(229,194,122,0.18)] transition-transform duration-500 hover:-translate-y-1">
+                  {/* Titanium side buttons */}
+                  <span className="pointer-events-none absolute -left-[3px] top-[72px] w-[3px] h-[16px] rounded-l-sm bg-[#7f766e]" />
+                  <span className="pointer-events-none absolute -left-[3px] top-[98px] w-[3px] h-[30px] rounded-l-sm bg-[#7f766e]" />
+                  <span className="pointer-events-none absolute -left-[3px] top-[136px] w-[3px] h-[30px] rounded-l-sm bg-[#7f766e]" />
+                  <span className="pointer-events-none absolute -right-[3px] top-[114px] w-[3px] h-[46px] rounded-r-sm bg-[#7f766e]" />
+
+                  <div className="rounded-[41px] bg-[#09090b] p-[8px]">
+                    <div className="relative aspect-[9/19] rounded-[33px] overflow-hidden bg-[#141210]">
+                      {/* Dynamic Island */}
+                      <div className="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 z-30 w-[78px] h-[20px] rounded-full bg-black flex items-center justify-end pr-2">
+                        <span className="w-2 h-2 rounded-full bg-[#131826] ring-1 ring-white/15" />
+                      </div>
+
+                      {activeHeroTheme && (
+                        <img
+                          key={activeHeroTheme.id}
+                          src={
+                            activeHeroTheme.thumbMobile ||
+                            `/asset/img/thumbnails/${activeHeroTheme.id}/mobile-2.jpg`
+                          }
+                          onError={(e) => {
+                            e.currentTarget.onerror = null
+                            e.currentTarget.src =
+                              activeHeroTheme.thumb || "/asset/img/pre3.jpeg"
+                          }}
+                          alt={`Preview ${activeHeroTheme.title}`}
+                          className="w-full h-full object-cover object-top animate-hero-swap"
+                        />
+                      )}
+
+                      {/* Bottom overlay info inside phone */}
+                      {activeHeroTheme && (
+                        <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/92 via-black/55 to-transparent p-3.5 pt-14 text-white">
+                          <div className="flex items-center justify-between gap-1.5">
+                            <p className="text-[9px] uppercase tracking-[0.2em] text-[#E5C27A] font-semibold truncate">
+                              {activeHeroTheme.categoryName}
+                            </p>
+                            <span className="text-[10px] font-bold text-white/90 shrink-0">
+                              {activeHeroTheme.pricePromo}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between gap-2 mt-1">
+                            <p className="font-serif-display text-[15px] font-bold truncate">
+                              {activeHeroTheme.title}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                openThemePreview(activeHeroTheme, "mobile")
+                              }
+                              className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#C89B57] hover:bg-[#dfb253] text-[#17100D] px-2.5 py-1 text-[10px] font-bold transition cursor-pointer shadow-md"
+                            >
+                              <Eye className="w-3 h-3" />
+                              Preview
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Home bar */}
+                      <div className="pointer-events-none absolute bottom-1.5 left-1/2 -translate-x-1/2 w-20 h-1 rounded-full bg-white/70 z-30" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Floating Micro-Badge Bottom-Right (0% Potongan) */}
+                <div className="hidden sm:flex items-center gap-2 absolute right-1 bottom-4 z-30 rounded-2xl border border-white/15 bg-[#1B1410]/85 backdrop-blur-md px-3 py-2 shadow-xl animate-float-right">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 grid place-items-center shrink-0">
+                    <Wallet className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-[10px] font-bold text-white leading-tight">
+                      Amplop Digital 0%
+                    </p>
+                    <p className="text-[10px] text-white/65">
+                      Langsung ke rekeningmu
+                    </p>
                   </div>
                 </div>
               </div>
 
-              {/* Floating Editorial Card Right */}
-              <div className="hidden sm:flex items-center gap-2.5 absolute -right-24 lg:-right-16 bottom-20 bg-white/95 backdrop-blur-md border border-[#E5DDD5] rounded-2xl px-3.5 py-2.5 shadow-[0_14px_32px_rgba(44,32,24,0.09)] z-20 animate-float-right">
-                <div className="w-8 h-8 rounded-xl bg-amber-50 text-[#A8763E] grid place-items-center shrink-0">
-                  <MessageSquareHeart className="w-4 h-4" />
-                </div>
-                <div className="text-left">
-                  <p className="text-[11px] font-bold text-[#2C2018] leading-tight">
-                    RSVP &amp; Ucapan Live
-                  </p>
-                  <p className="text-[10px] text-[#6B5B4E]">
-                    Konfirmasi hadir + jumlah pax
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive Theme Switcher Pills below iPhone */}
-            {heroThemes.length > 1 && (
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5 bg-white/85 backdrop-blur-xs border border-[#E5DDD5] rounded-full p-1.5 shadow-2xs">
-                {heroThemes.map((t, idx) => {
-                  const active = idx === heroThemeIdx
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setHeroThemeIdx(idx)}
-                      className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition cursor-pointer ${active
-                          ? "bg-[#2C2018] text-white shadow-xs"
-                          : "text-[#6B5B4E] hover:text-[#2C2018] hover:bg-[#F2ECE4]"
+              {/* Interactive Theme Switcher Dock with Palette Dots & Auto-Cycle Progress */}
+              {heroThemes.length > 1 && (
+                <div className="relative z-20 mt-4 grid grid-cols-2 sm:grid-cols-4 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.05] p-1.5 backdrop-blur-md">
+                  {heroThemes.map((t, idx) => {
+                    const active = idx === heroThemeIdx
+                    const swatch = t.palette?.[0] || "#C89B57"
+                    return (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setHeroThemeIdx(idx)}
+                        className={`relative overflow-hidden rounded-xl px-2.5 py-2 text-left transition cursor-pointer ${
+                          active
+                            ? "bg-white/14 text-white ring-1 ring-[#E5C27A]/45"
+                            : "text-white/60 hover:text-white hover:bg-white/[0.06]"
                         }`}
-                    >
-                      {t.title}
-                    </button>
-                  )
-                })}
-              </div>
-            )}
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className="w-2.5 h-2.5 rounded-full shrink-0 ring-1 ring-white/30"
+                            style={{ backgroundColor: swatch }}
+                          />
+                          <span className="truncate text-[11px] font-semibold">
+                            {t.title}
+                          </span>
+                        </div>
+                        {active && (
+                          <span
+                            key={`prog-${heroThemeIdx}`}
+                            style={{
+                              animationPlayState: heroPaused ? "paused" : "running",
+                            }}
+                            className="pointer-events-none absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#C89B57] via-[#E5C27A] to-[#f8d794] animate-hero-progress"
+                          />
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         </section>
 

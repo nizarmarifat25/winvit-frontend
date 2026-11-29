@@ -945,12 +945,12 @@ export function injectInvitationIntoIframe(
 
     if (primaryEvent?.date) {
       const startIso = `${primaryEvent.date}T${primaryEvent.startTime && primaryEvent.startTime.length >= 5
-          ? primaryEvent.startTime.slice(0, 5)
-          : "09:00"
+        ? primaryEvent.startTime.slice(0, 5)
+        : "09:00"
         }:00+07:00`
       const endIso = `${primaryEvent.date}T${primaryEvent.endTime && primaryEvent.endTime.length >= 5
-          ? primaryEvent.endTime.slice(0, 5)
-          : "14:00"
+        ? primaryEvent.endTime.slice(0, 5)
+        : "14:00"
         }:00+07:00`
 
       if (win.CONFIG) {
@@ -1360,6 +1360,142 @@ export function injectInvitationIntoIframe(
             }
 
             container.appendChild(clone)
+          })
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // 7B. FAQ / INFORMASI TAMBAHAN (#faq / .faq-section / .faq-list) — ALL 24 THEMES + HIDE WHEN EMPTY
+  // =========================================================================
+  const faqSection: HTMLElement | null =
+    doc.getElementById("faq") ||
+    doc.querySelector<HTMLElement>(".faq-section") ||
+    (doc.querySelector<HTMLElement>(".faq-list")?.closest("section") as HTMLElement | null)
+
+  if (faqSection) {
+    const visibleFaqs = (invitation.faqs || [])
+      .filter(
+        (f) =>
+          (f.question?.trim() || f.answer?.trim()) && f.isPublished !== false
+      )
+      .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
+
+    if (visibleFaqs.length === 0) {
+      faqSection.style.display = "none"
+    } else {
+      faqSection.style.display = ""
+
+      const faqItems = Array.from(
+        faqSection.querySelectorAll<HTMLElement>(".faq-item")
+      )
+      const detailsEls = Array.from(
+        faqSection.querySelectorAll<HTMLElement>("details")
+      )
+
+      if (faqItems.length > 0) {
+        const template = faqItems[0]
+        const listParent = template.parentElement
+        if (listParent) {
+          faqItems.forEach((el) => el.remove())
+          visibleFaqs.forEach((fq, idx) => {
+            const clone = template.cloneNode(true) as HTMLElement
+            clone.classList.remove("open", "active")
+            if (clone.classList.contains("rv")) {
+              clone.classList.add("in", "show", "visible")
+            }
+
+            const qBtn = clone.querySelector<HTMLElement>(".faq-q")
+            if (qBtn) {
+              qBtn.id = `faq-${idx + 1}`
+              const textSpan = qBtn.querySelector<HTMLElement>(
+                "span:not(.faq-icon)"
+              )
+              if (textSpan) {
+                textSpan.textContent = fq.question || ""
+              } else {
+                const icon = qBtn.querySelector<HTMLElement>(
+                  ".faq-icon, i, svg"
+                )
+                qBtn.textContent = fq.question || ""
+                if (icon) qBtn.appendChild(icon)
+              }
+            }
+
+            const aEl = clone.querySelector<HTMLElement>(".faq-a")
+            if (aEl) {
+              const aP = aEl.querySelector<HTMLElement>("p")
+              if (aP) {
+                aP.textContent = fq.answer || ""
+              } else {
+                aEl.textContent = fq.answer || ""
+              }
+            }
+
+            listParent.appendChild(clone)
+          })
+        }
+      } else if (detailsEls.length > 0) {
+        const firstDetails = detailsEls[0]
+        const detailsParent = firstDetails.parentElement
+        const isTileWrapped = Boolean(
+          detailsParent &&
+            detailsParent !== faqSection &&
+            detailsParent.parentElement &&
+            (detailsParent.classList.contains("tile") ||
+              detailsParent.parentElement.hasAttribute("data-wv-faq-wrapped") ||
+              (detailsEls.length > 1 &&
+                detailsEls[0].parentElement !== detailsEls[1].parentElement))
+        )
+
+        if (isTileWrapped && detailsParent && detailsParent.parentElement) {
+          const listParent = detailsParent.parentElement
+          listParent.setAttribute("data-wv-faq-wrapped", "1")
+          const tileTemplate = detailsParent
+          const allTiles = detailsEls
+            .map((d) => d.parentElement)
+            .filter((el): el is HTMLElement =>
+              Boolean(el && el.parentElement === listParent)
+            )
+          allTiles.forEach((el) => el.remove())
+
+          visibleFaqs.forEach((fq, idx) => {
+            const tileClone = tileTemplate.cloneNode(true) as HTMLElement
+            if (tileClone.classList.contains("rv")) {
+              tileClone.classList.add("in", "show", "visible")
+            }
+            const dEl = tileClone.querySelector<HTMLElement>("details")
+            if (dEl) {
+              dEl.removeAttribute("open")
+              const sumEl = dEl.querySelector<HTMLElement>("summary")
+              if (sumEl) {
+                sumEl.id = `faq-${idx + 1}`
+                sumEl.textContent = fq.question || ""
+              }
+              const pEl = dEl.querySelector<HTMLElement>("p")
+              if (pEl) {
+                pEl.textContent = fq.answer || ""
+              }
+            }
+            listParent.appendChild(tileClone)
+          })
+        } else if (detailsParent) {
+          detailsEls.forEach((el) => el.remove())
+          visibleFaqs.forEach((fq, idx) => {
+            const clone = firstDetails.cloneNode(true) as HTMLElement
+            clone.removeAttribute("open")
+            if (clone.id) clone.id = `faq-${idx + 1}`
+            const sumEl = clone.querySelector<HTMLElement>("summary")
+            if (sumEl) {
+              if (sumEl.id || !clone.id) sumEl.id = `faq-${idx + 1}`
+              sumEl.textContent = fq.question || ""
+            }
+            const pEl = clone.querySelector<HTMLElement>("p")
+            if (pEl) {
+              pEl.textContent = fq.answer || ""
+            }
+            detailsParent.appendChild(clone)
           })
         }
       }

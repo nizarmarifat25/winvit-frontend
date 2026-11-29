@@ -529,3 +529,24 @@
 .animate-inv-shimmer {
   animation: inv-shimmer 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: hero-progress 4.5s linear forwards;
+}
+
+.hero-stage-grid {
+  background-image:
+    linear-gradient(to right, rgba(229, 194, 122, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 194, 122, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
