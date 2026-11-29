@@ -64,10 +64,10 @@ export default function RegistrationPage() {
           const routeThemeId = routeState?.themeId
           const matched = routeThemeId
             ? list.find(
-                (t) =>
-                  t.id === routeThemeId ||
-                  t.name.toLowerCase().includes(routeThemeId.toLowerCase())
-              )
+              (t) =>
+                t.id === routeThemeId ||
+                t.name.toLowerCase().includes(routeThemeId.toLowerCase())
+            )
             : null
           setSelectedThemeId(matched ? matched.id : list[0].id)
         }
@@ -199,15 +199,9 @@ export default function RegistrationPage() {
                 <Link to="/" className="inline-block mb-3" aria-label="Invitaa.id">
                   <BrandLogo variant="light" className="h-8 w-auto" />
                 </Link>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A8763E]">
-                  Invitaa Order
-                </p>
                 <h1 className="mt-1 text-xl sm:text-2xl font-bold text-[#2C2018]">
                   Buat Pesanan Undangan
                 </h1>
-                <p className="mt-1 text-xs sm:text-sm text-[#6B5B4E]">
-                  Pilih tema undangan favorit Anda dan lengkapi informasi kontak pemesan.
-                </p>
               </header>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -229,7 +223,7 @@ export default function RegistrationPage() {
                       {loadingThemes ? (
                         <span className="inline-flex items-center gap-2 font-normal text-[#6B5B4E]">
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          Memuat daftar tema dari server...
+                          Memuat daftar tema
                         </span>
                       ) : apiThemes.length === 0 ? (
                         "Tidak ada tema aktif"
@@ -245,9 +239,8 @@ export default function RegistrationPage() {
                       )}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#6B5B4E] transition-transform duration-200 ${
-                        themeDropdownOpen ? "rotate-180" : ""
-                      }`}
+                      className={`h-4 w-4 shrink-0 text-[#6B5B4E] transition-transform duration-200 ${themeDropdownOpen ? "rotate-180" : ""
+                        }`}
                     />
                   </button>
 
@@ -281,7 +274,7 @@ export default function RegistrationPage() {
                                 setHighlightedIndex((prev) =>
                                   filteredThemes.length
                                     ? (prev - 1 + filteredThemes.length) %
-                                      filteredThemes.length
+                                    filteredThemes.length
                                     : 0
                                 )
                               } else if (e.key === "Enter" && filteredThemes.length > 0) {
@@ -327,13 +320,12 @@ export default function RegistrationPage() {
                                 aria-selected={isSelected}
                                 onMouseEnter={() => setHighlightedIndex(idx)}
                                 onClick={() => selectTheme(theme.id)}
-                                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition-colors ${
-                                  isSelected
-                                    ? "bg-[#F5ECE2] text-[#2C2018]"
-                                    : isHighlighted
-                                      ? "bg-[#FAF6F1] text-[#2C2018]"
-                                      : "text-[#2C2018] hover:bg-[#FAF6F1]"
-                                }`}
+                                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition-colors ${isSelected
+                                  ? "bg-[#F5ECE2] text-[#2C2018]"
+                                  : isHighlighted
+                                    ? "bg-[#FAF6F1] text-[#2C2018]"
+                                    : "text-[#2C2018] hover:bg-[#FAF6F1]"
+                                  }`}
                               >
                                 <div className="min-w-0 flex-1">
                                   <div className="flex items-center gap-2">
@@ -414,9 +406,8 @@ export default function RegistrationPage() {
                       setWhatsapp(event.target.value)
                       if (errorMsg) setErrorMsg("")
                     }}
-                    className={`mt-1 h-11 rounded-xl ${
-                      errorMsg ? "border-red-400 focus-visible:ring-red-400" : ""
-                    }`}
+                    className={`mt-1 h-11 rounded-xl ${errorMsg ? "border-red-400 focus-visible:ring-red-400" : ""
+                      }`}
                   />
                 </div>
 

@@ -108,21 +108,21 @@ export function useInvitationDraft(
         const [eventsRes, storiesRes, galleriesRes, giftsRes, faqsRes] =
           hasEmbeddedRelations
             ? [
-                invItem.events || [],
-                invItem.stories || [],
-                invItem.galleries || [],
-                invItem.gifts || [],
-                Array.isArray(invItem.faqs)
-                  ? invItem.faqs
-                  : await getFaqsApi(invId).catch(() => []),
-              ]
+              invItem.events || [],
+              invItem.stories || [],
+              invItem.galleries || [],
+              invItem.gifts || [],
+              Array.isArray(invItem.faqs)
+                ? invItem.faqs
+                : await getFaqsApi(invId).catch(() => []),
+            ]
             : await Promise.all([
-                getEventsApi(invId).catch(() => []),
-                getStoriesApi(invId).catch(() => []),
-                getGalleriesApi(invId).catch(() => []),
-                getGiftsApi(invId).catch(() => []),
-                getFaqsApi(invId).catch(() => []),
-              ])
+              getEventsApi(invId).catch(() => []),
+              getStoriesApi(invId).catch(() => []),
+              getGalleriesApi(invId).catch(() => []),
+              getGiftsApi(invId).catch(() => []),
+              getFaqsApi(invId).catch(() => []),
+            ])
 
         if (!isMounted) return
 
@@ -278,7 +278,7 @@ export function useInvitationDraft(
       } catch (err: any) {
         if (isMounted) {
           setSyncError(
-            `Gagal mengambil data undangan dari server: ${err?.message || "Terjadi kesalahan jaringan"}`
+            `Gagal mengambil data undangan: ${err?.message || "Terjadi kesalahan jaringan"}`
           )
         }
       }
@@ -771,99 +771,99 @@ export function useInvitationDraft(
     }
   }
 
-    const handleSetPublishStatus = async (nextPublished: boolean) => {
-      setSyncError(null)
-      setIsPublishing(true)
+  const handleSetPublishStatus = async (nextPublished: boolean) => {
+    setSyncError(null)
+    setIsPublishing(true)
 
-      const token = getAccessToken()
-      const invId = draft.id || invitation.id
+    const token = getAccessToken()
+    const invId = draft.id || invitation.id
 
-      const groomInfo =
-        draft.couple.groom.info?.trim() ||
-        [
-          draft.couple.groom.fatherName && `Bapak ${draft.couple.groom.fatherName}`,
-          draft.couple.groom.motherName && `Ibu ${draft.couple.groom.motherName}`,
-        ]
-          .filter(Boolean)
-          .join(" & ")
-      const brideInfo =
-        draft.couple.bride.info?.trim() ||
-        [
-          draft.couple.bride.fatherName && `Bapak ${draft.couple.bride.fatherName}`,
-          draft.couple.bride.motherName && `Ibu ${draft.couple.bride.motherName}`,
-        ]
-          .filter(Boolean)
-          .join(" & ")
+    const groomInfo =
+      draft.couple.groom.info?.trim() ||
+      [
+        draft.couple.groom.fatherName && `Bapak ${draft.couple.groom.fatherName}`,
+        draft.couple.groom.motherName && `Ibu ${draft.couple.groom.motherName}`,
+      ]
+        .filter(Boolean)
+        .join(" & ")
+    const brideInfo =
+      draft.couple.bride.info?.trim() ||
+      [
+        draft.couple.bride.fatherName && `Bapak ${draft.couple.bride.fatherName}`,
+        draft.couple.bride.motherName && `Ibu ${draft.couple.bride.motherName}`,
+      ]
+        .filter(Boolean)
+        .join(" & ")
 
-      const groomNickname = draft.couple.groom.nickname.trim()
-      const brideNickname = draft.couple.bride.nickname.trim()
-      const resolvedSlug =
-        buildCoupleSlug(groomNickname, brideNickname) || draft.slug
+    const groomNickname = draft.couple.groom.nickname.trim()
+    const brideNickname = draft.couple.bride.nickname.trim()
+    const resolvedSlug =
+      buildCoupleSlug(groomNickname, brideNickname) || draft.slug
 
-      try {
-        let finalSlug = resolvedSlug
-        if (token && invId) {
-          const updatedInvRes = await updateInvitationApi(invId, {
-            slug: resolvedSlug,
-            groom_name: draft.couple.groom.fullName || draft.couple.groom.nickname,
-            groom_nickname: groomNickname,
-            groom_info: groomInfo,
-            groom_photo_url: draft.couple.groom.photo || "",
-            bride_name: draft.couple.bride.fullName || draft.couple.bride.nickname,
-            bride_nickname: brideNickname,
-            bride_info: brideInfo,
-            bride_photo_url: draft.couple.bride.photo || "",
-            cover_photo_url: draft.meta.coverPhoto || "",
-            music_url: draft.meta.audio.url || "",
-            quote_preset: draft.quotePreset || "islam-ar-rum-21",
-            is_published: nextPublished,
-          })
-          if (updatedInvRes?.slug) {
-            finalSlug = updatedInvRes.slug
-          }
+    try {
+      let finalSlug = resolvedSlug
+      if (token && invId) {
+        const updatedInvRes = await updateInvitationApi(invId, {
+          slug: resolvedSlug,
+          groom_name: draft.couple.groom.fullName || draft.couple.groom.nickname,
+          groom_nickname: groomNickname,
+          groom_info: groomInfo,
+          groom_photo_url: draft.couple.groom.photo || "",
+          bride_name: draft.couple.bride.fullName || draft.couple.bride.nickname,
+          bride_nickname: brideNickname,
+          bride_info: brideInfo,
+          bride_photo_url: draft.couple.bride.photo || "",
+          cover_photo_url: draft.meta.coverPhoto || "",
+          music_url: draft.meta.audio.url || "",
+          quote_preset: draft.quotePreset || "islam-ar-rum-21",
+          is_published: nextPublished,
+        })
+        if (updatedInvRes?.slug) {
+          finalSlug = updatedInvRes.slug
         }
-        const nextStatus = nextPublished ? "PUBLISHED" : "ACTIVE_DRAFT"
-        setDraft((prev) => ({
-          ...prev,
-          slug: finalSlug,
-          status: nextStatus,
-          isPublished: nextPublished,
-        }))
-        setInvitation((prev) => ({
-          ...prev,
-          slug: finalSlug,
-          status: nextStatus,
-          isPublished: nextPublished,
-        }))
-      } catch (err: any) {
-        setSyncError(
-          err?.message ||
-          (nextPublished
-            ? "Gagal mem-publish undangan ke server."
-            : "Gagal mengubah status undangan ke draft.")
-        )
-      } finally {
-        setIsPublishing(false)
       }
-    }
-
-    return {
-      draft,
-      setDraft,
-      renderKey,
-      hasGenerated,
-      generatedNotice,
-      isGenerating,
-      isPublishing,
-      uploadingField,
-      syncError,
-      handleBridePhotoUpload,
-      handleGroomPhotoUpload,
-      handleCoverPhotoUpload,
-      handleMusicUpload,
-      handleStoryPhotoUpload,
-      handleGalleryPhotosUpload,
-      handleGenerateInvitation,
-      handleSetPublishStatus,
+      const nextStatus = nextPublished ? "PUBLISHED" : "ACTIVE_DRAFT"
+      setDraft((prev) => ({
+        ...prev,
+        slug: finalSlug,
+        status: nextStatus,
+        isPublished: nextPublished,
+      }))
+      setInvitation((prev) => ({
+        ...prev,
+        slug: finalSlug,
+        status: nextStatus,
+        isPublished: nextPublished,
+      }))
+    } catch (err: any) {
+      setSyncError(
+        err?.message ||
+        (nextPublished
+          ? "Gagal mem-publish undangan ke server."
+          : "Gagal mengubah status undangan ke draft.")
+      )
+    } finally {
+      setIsPublishing(false)
     }
   }
+
+  return {
+    draft,
+    setDraft,
+    renderKey,
+    hasGenerated,
+    generatedNotice,
+    isGenerating,
+    isPublishing,
+    uploadingField,
+    syncError,
+    handleBridePhotoUpload,
+    handleGroomPhotoUpload,
+    handleCoverPhotoUpload,
+    handleMusicUpload,
+    handleStoryPhotoUpload,
+    handleGalleryPhotosUpload,
+    handleGenerateInvitation,
+    handleSetPublishStatus,
+  }
+}

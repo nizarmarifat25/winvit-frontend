@@ -195,12 +195,20 @@ export default function LandingPage() {
     })
 
     const onScroll = () => setScrolled(window.scrollY > 18)
-    const onResize = () => setWindowWidth(window.innerWidth)
+    const onResize = () => {
+      setWindowWidth(window.innerWidth)
+      if (window.innerWidth >= 768) setMobileMenuOpen(false)
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false)
+    }
     window.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("resize", onResize)
+    window.addEventListener("keydown", onKeyDown)
     return () => {
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onResize)
+      window.removeEventListener("keydown", onKeyDown)
     }
   }, [])
 
@@ -272,10 +280,11 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col bg-[#FAF6F1] text-[#2C2018] overflow-x-clip">
       {/* ==================== NAVBAR ==================== */}
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${scrolled
-          ? "bg-[#FAF6F1]/92 backdrop-blur-xl border-b border-[#E5DDD5] shadow-[0_6px_24px_rgba(44,32,24,0.05)]"
-          : "bg-transparent border-b border-transparent"
-          }`}
+        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+          scrolled || mobileMenuOpen
+            ? "bg-[#FAF6F1]/95 backdrop-blur-xl border-b border-[#E5DDD5] shadow-[0_6px_24px_rgba(44,32,24,0.06)]"
+            : "bg-transparent border-b border-transparent"
+        }`}
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-6 h-[74px] flex items-center justify-between gap-4">
           <a
@@ -294,7 +303,7 @@ export default function LandingPage() {
             </li>
             <li>
               <a href="#tema" className="hover:text-[#2C2018] transition">
-                Katalog Tema ({themes.length})
+                Tema
               </a>
             </li>
             <li>
@@ -364,90 +373,144 @@ export default function LandingPage() {
 
           <button
             type="button"
-            aria-label="Toggle menu"
-            className="md:hidden p-2 rounded-xl text-[#2C2018] hover:bg-[#F2ECE4] transition"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="md:hidden relative w-10 h-10 rounded-xl text-[#2C2018] hover:bg-[#F2ECE4] active:scale-90 transition-all duration-200 grid place-items-center cursor-pointer"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
           >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
+            <Menu
+              className={`w-6 h-6 absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                mobileMenuOpen
+                  ? "opacity-0 rotate-90 scale-75"
+                  : "opacity-100 rotate-0 scale-100"
+              }`}
+            />
+            <X
+              className={`w-6 h-6 absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                mobileMenuOpen
+                  ? "opacity-100 rotate-0 scale-100"
+                  : "opacity-0 -rotate-90 scale-75"
+              }`}
+            />
           </button>
         </div>
 
-        {mobileMenuOpen && (
-          <div className="md:hidden bg-white border-y border-[#E5DDD5] px-6 py-4 flex flex-col gap-3 shadow-lg text-sm">
-            <a
-              href="#cara-kerja"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-medium py-1.5 border-b border-[#F2ECE4] text-[#2C2018]"
+        {/* Animated Mobile Dropdown Drawer (zero layout shift + smooth show & hide) */}
+        <div
+          id="mobile-nav-drawer"
+          aria-hidden={!mobileMenuOpen}
+          className={`md:hidden absolute inset-x-0 top-full grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            mobileMenuOpen
+              ? "grid-rows-[1fr] opacity-100 pointer-events-auto"
+              : "grid-rows-[0fr] opacity-0 pointer-events-none"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div
+              className={`bg-[#FAF6F1]/98 backdrop-blur-xl border-b border-[#E5DDD5] px-6 pt-3 pb-5 flex flex-col gap-1 shadow-[0_24px_48px_-12px_rgba(44,32,24,0.18)] text-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                mobileMenuOpen ? "translate-y-0" : "-translate-y-3"
+              }`}
             >
-              Cara Kerja
-            </a>
-            <a
-              href="#tema"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-medium py-1.5 border-b border-[#F2ECE4] text-[#2C2018]"
-            >
-              Katalog Tema ({themes.length})
-            </a>
-            <a
-              href="#fitur"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-medium py-1.5 border-b border-[#F2ECE4] text-[#2C2018]"
-            >
-              Fitur
-            </a>
-            <a
-              href="#harga"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-medium py-1.5 border-b border-[#F2ECE4] text-[#2C2018]"
-            >
-              Harga
-            </a>
-            {authUser ? (
-              <>
-                <Link
-                  to={authUser.role === "admin" ? "/admin" : "/customer"}
+              {[
+                { href: "#cara-kerja", label: "Cara Kerja" },
+                { href: "#tema", label: `Katalog Tema (${themes.length})` },
+                { href: "#fitur", label: "Fitur" },
+                { href: "#harga", label: "Harga" },
+                { href: "#kontak", label: "FAQ" },
+              ].map((item, idx) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  tabIndex={mobileMenuOpen ? 0 : -1}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-semibold py-1.5 text-[#A8763E]"
+                  style={{
+                    transitionDelay: mobileMenuOpen ? `${idx * 35}ms` : "0ms",
+                  }}
+                  className={`font-medium py-2.5 px-2 -mx-2 rounded-xl border-b border-[#ECE3D8]/80 text-[#2C2018] hover:bg-white/70 hover:text-[#A8763E] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    mobileMenuOpen
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 -translate-y-2"
+                  }`}
                 >
-                  Dashboard ({authUser.name})
-                </Link>
-                <button
-                  type="button"
+                  {item.label}
+                </a>
+              ))}
+
+              <div
+                style={{
+                  transitionDelay: mobileMenuOpen ? "185ms" : "0ms",
+                }}
+                className={`pt-2 flex flex-col gap-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  mobileMenuOpen
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 -translate-y-2"
+                }`}
+              >
+                {authUser ? (
+                  <div className="flex items-center justify-between gap-2 py-1">
+                    <Link
+                      to={authUser.role === "admin" ? "/admin" : "/customer"}
+                      tabIndex={mobileMenuOpen ? 0 : -1}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="inline-flex items-center gap-1.5 font-semibold text-[#A8763E] hover:underline"
+                    >
+                      <LayoutDashboard className="w-4 h-4" />
+                      Dashboard ({authUser.name})
+                    </Link>
+                    <button
+                      type="button"
+                      tabIndex={mobileMenuOpen ? 0 : -1}
+                      onClick={() => {
+                        setMobileMenuOpen(false)
+                        setLogoutDialogOpen(true)
+                      }}
+                      className="inline-flex items-center gap-1 font-semibold text-red-600 hover:underline cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      Logout
+                    </button>
+                  </div>
+                ) : (
+                  <Link
+                    to="/login"
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-1.5 font-semibold py-1.5 text-[#A8763E] hover:underline"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    Masuk / Login
+                  </Link>
+                )}
+
+                <Button
+                  variant="gold"
+                  tabIndex={mobileMenuOpen ? 0 : -1}
+                  className="mt-1 h-11 rounded-xl"
                   onClick={() => {
                     setMobileMenuOpen(false)
-                    setLogoutDialogOpen(true)
+                    handleOpenOrder(activeHeroTheme)
                   }}
-                  className="text-left font-semibold py-1.5 text-red-600"
                 >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <Link
-                to="/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="font-semibold py-1.5 text-[#A8763E]"
-              >
-                Masuk / Login
-              </Link>
-            )}
-            <Button
-              variant="gold"
-              className="mt-1"
-              onClick={() => {
-                setMobileMenuOpen(false)
-                handleOpenOrder(activeHeroTheme)
-              }}
-            >
-              Pesan Undangan Sekarang
-            </Button>
+                  <UserCheck className="w-4 h-4" />
+                  Pesan Undangan Sekarang
+                </Button>
+              </div>
+            </div>
           </div>
-        )}
+        </div>
       </header>
+
+      {/* Mobile Menu Backdrop Scrim (tap outside to dismiss smoothly) */}
+      <div
+        aria-hidden="true"
+        onClick={() => setMobileMenuOpen(false)}
+        className={`md:hidden fixed inset-0 z-30 bg-[#2C2018]/28 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
+          mobileMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+      />
 
       <main className="max-w-[1320px] mx-auto px-5 sm:px-6 w-full flex-1">
         {/* ==================== 1. FLAGSHIP EDITORIAL INTERACTIVE HERO ==================== */}

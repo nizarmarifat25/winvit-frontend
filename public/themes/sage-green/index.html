@@ -1244,8 +1244,12 @@
 
     <!-- COVER -->
     <div id="cover" class="wash">
-        <svg class="leaf tl" viewBox="0 0 260 320"><use href="#branch" /></svg>
-        <svg class="leaf br" viewBox="0 0 260 320"><use href="#branch" /></svg>
+        <svg class="leaf tl" viewBox="0 0 260 320">
+            <use href="#branch" />
+        </svg>
+        <svg class="leaf br" viewBox="0 0 260 320">
+            <use href="#branch" />
+        </svg>
         <div class="cv">
             <p class="eyebrow">The Wedding of</p>
             <div class="arch-img">
@@ -1263,8 +1267,12 @@
 
     <!-- HERO + COUNTDOWN -->
     <header class="hero wash">
-        <svg class="leaf tl" viewBox="0 0 260 320"><use href="#branch" /></svg>
-        <svg class="leaf tr" viewBox="0 0 260 320"><use href="#branch" /></svg>
+        <svg class="leaf tl" viewBox="0 0 260 320">
+            <use href="#branch" />
+        </svg>
+        <svg class="leaf tr" viewBox="0 0 260 320">
+            <use href="#branch" />
+        </svg>
         <div class="wrap">
             <p class="eyebrow">The Wedding of</p>
             <div class="script names">Unnamed &amp; Unnamed</div>
@@ -1284,7 +1292,9 @@
     <main class="wash">
         <!-- SALAM + AYAT -->
         <section class="sec c">
-            <svg class="leaf tr" viewBox="0 0 260 320"><use href="#branch" /></svg>
+            <svg class="leaf tr" viewBox="0 0 260 320">
+                <use href="#branch" />
+            </svg>
             <div class="wrap rv">
                 <div class="salam">Assalamualaikum Wr. Wb.</div>
                 <div class="gline"></div>
@@ -1329,7 +1339,9 @@
 
         <!-- RANGKAIAN ACARA -->
         <section class="sec c" id="acara">
-            <svg class="leaf bl" viewBox="0 0 260 320"><use href="#branch" /></svg>
+            <svg class="leaf bl" viewBox="0 0 260 320">
+                <use href="#branch" />
+            </svg>
             <div class="wrap">
                 <div class="h rv">Rangkaian Acara</div>
                 <div class="big-date rv">
@@ -1353,8 +1365,7 @@
                     <i class="fas fa-map-location-dot"></i>
                     <p style="color:var(--ink); font-weight:600; margin-bottom:.4rem;">Lokasi Acara</p>
                     <p>Lokasi acara belum diisi</p>
-                    <a href="#acara" target="_blank" rel="noopener" class="btn sm"
-                        style="margin-top:1.4rem">
+                    <a href="#acara" target="_blank" rel="noopener" class="btn sm" style="margin-top:1.4rem">
                         <i class="fas fa-location-arrow"></i> Buka Google Maps
                     </a>
                 </div>
@@ -1386,7 +1397,8 @@
                         <div class="s-card">
                             <span class="year">Tahun 2026</span>
                             <h4>Menuju Pelaminan</h4>
-                            <p>Kini kami melangkah bersama ke fase baru, menyatukan dua keluarga dan dua doa dalam ikatan
+                            <p>Kini kami melangkah bersama ke fase baru, menyatukan dua keluarga dan dua doa dalam
+                                ikatan
                                 suci pernikahan dengan penuh rasa syukur.</p>
                         </div>
                     </div>
@@ -1511,8 +1523,12 @@
 
     <!-- FOOTER -->
     <footer class="wash">
-        <svg class="leaf tl" viewBox="0 0 260 320"><use href="#branch" /></svg>
-        <svg class="leaf tr" viewBox="0 0 260 320"><use href="#branch" /></svg>
+        <svg class="leaf tl" viewBox="0 0 260 320">
+            <use href="#branch" />
+        </svg>
+        <svg class="leaf tr" viewBox="0 0 260 320">
+            <use href="#branch" />
+        </svg>
         <div class="wrap rv">
             <div class="arch-img">
                 <img src="../../asset/img/pre1.jpeg" alt="Unnamed &amp; Unnamed" loading="lazy">
@@ -1718,7 +1734,7 @@
                     throw new Error('API response not ok');
                 }
             } catch (err) {
-                console.warn('Gagal memuat ucapan dari server, memuat dari local cache:', err);
+                console.warn('Gagal memuat ucapan, memuat dari local cache:', err);
                 try {
                     const local = JSON.parse(localStorage.getItem('ucapan_sage') || '[]');
                     renderUcapan(local);

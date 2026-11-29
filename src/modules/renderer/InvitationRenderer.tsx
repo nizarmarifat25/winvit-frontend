@@ -325,21 +325,21 @@ export default function InvitationRenderer({
               const [eventsRes, storiesRes, galleriesRes, giftsRes, faqsRes] =
                 hasEmbeddedRelations
                   ? [
-                      ownerInv.events || [],
-                      ownerInv.stories || [],
-                      ownerInv.galleries || [],
-                      ownerInv.gifts || [],
-                      Array.isArray(ownerInv.faqs)
-                        ? ownerInv.faqs
-                        : await getFaqsApi(ownerInv.id).catch(() => []),
-                    ]
+                    ownerInv.events || [],
+                    ownerInv.stories || [],
+                    ownerInv.galleries || [],
+                    ownerInv.gifts || [],
+                    Array.isArray(ownerInv.faqs)
+                      ? ownerInv.faqs
+                      : await getFaqsApi(ownerInv.id).catch(() => []),
+                  ]
                   : await Promise.all([
-                      getEventsApi(ownerInv.id).catch(() => []),
-                      getStoriesApi(ownerInv.id).catch(() => []),
-                      getGalleriesApi(ownerInv.id).catch(() => []),
-                      getGiftsApi(ownerInv.id).catch(() => []),
-                      getFaqsApi(ownerInv.id).catch(() => []),
-                    ])
+                    getEventsApi(ownerInv.id).catch(() => []),
+                    getStoriesApi(ownerInv.id).catch(() => []),
+                    getGalleriesApi(ownerInv.id).catch(() => []),
+                    getGiftsApi(ownerInv.id).catch(() => []),
+                    getFaqsApi(ownerInv.id).catch(() => []),
+                  ])
               if (!isMounted) return
 
               const mappedEvents: EventItem[] = (
@@ -458,7 +458,7 @@ export default function InvitationRenderer({
           }
         }
         setPublicError(
-          err?.message || "Gagal mengambil data undangan dari server."
+          err?.message || "Gagal mengambil data undangan"
         )
       })
       .finally(() => {
@@ -688,9 +688,8 @@ export default function InvitationRenderer({
           src={targetUrl}
           onLoad={handleIframeLoad}
           title={invitation.meta.title || activeTheme.title}
-          className={`w-full h-full border-0 block transition-opacity duration-500 ${
-            iframeReady ? "opacity-100" : "opacity-0"
-          }`}
+          className={`w-full h-full border-0 block transition-opacity duration-500 ${iframeReady ? "opacity-100" : "opacity-0"
+            }`}
         />
         <InvitationLoader
           visible={!iframeReady}
@@ -746,9 +745,8 @@ export default function InvitationRenderer({
             src={targetUrl}
             onLoad={handleIframeLoad}
             title={invitation.meta.title || activeTheme.title}
-            className={`w-full h-full border-0 block transition-opacity duration-500 ${
-              iframeReady ? "opacity-100" : "opacity-0"
-            }`}
+            className={`w-full h-full border-0 block transition-opacity duration-500 ${iframeReady ? "opacity-100" : "opacity-0"
+              }`}
           />
         )}
         <InvitationLoader
@@ -856,10 +854,10 @@ export default function InvitationRenderer({
                 </p>
                 <span
                   className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold border ${isWaitingData
-                      ? "bg-white/10 text-slate-300 border-white/15"
-                      : isDraftPreview
-                        ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
-                        : "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
+                    ? "bg-white/10 text-slate-300 border-white/15"
+                    : isDraftPreview
+                      ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
+                      : "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
                     }`}
                 >
                   {isWaitingData
@@ -890,8 +888,8 @@ export default function InvitationRenderer({
                         title={`${label} — ${spec.deviceName} (${spec.screenLabel})`}
                         onClick={() => setViewportMode(id)}
                         className={`w-full flex items-center ${sidebarCollapsed
-                            ? "justify-center h-10 rounded-xl"
-                            : "justify-between px-3 py-2.5 rounded-xl"
+                          ? "justify-center h-10 rounded-xl"
+                          : "justify-between px-3 py-2.5 rounded-xl"
                           } text-xs font-semibold transition cursor-pointer ${active
                             ? "bg-[#C89B57] text-slate-950 shadow-sm"
                             : "text-slate-300 hover:text-white hover:bg-white/10"
@@ -929,8 +927,8 @@ export default function InvitationRenderer({
                     type="button"
                     onClick={() => setZoomMode("fit")}
                     className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${zoomMode === "fit"
-                        ? "bg-white text-slate-950 shadow-xs"
-                        : "text-slate-300 hover:text-white"
+                      ? "bg-white text-slate-950 shadow-xs"
+                      : "text-slate-300 hover:text-white"
                       }`}
                   >
                     Fit ({fitPercent}%)
@@ -939,8 +937,8 @@ export default function InvitationRenderer({
                     type="button"
                     onClick={() => setZoomMode("actual")}
                     className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${zoomMode === "actual"
-                        ? "bg-white text-slate-950 shadow-xs"
-                        : "text-slate-300 hover:text-white"
+                      ? "bg-white text-slate-950 shadow-xs"
+                      : "text-slate-300 hover:text-white"
                       }`}
                   >
                     100% Asli
@@ -957,8 +955,8 @@ export default function InvitationRenderer({
               title={`Ucapan & Doa (${wishes.length})`}
               onClick={() => setWishesOpen(true)}
               className={`w-full flex items-center ${sidebarCollapsed
-                  ? "justify-center h-10 rounded-xl"
-                  : "justify-between px-3 py-2.5 rounded-xl"
+                ? "justify-center h-10 rounded-xl"
+                : "justify-between px-3 py-2.5 rounded-xl"
                 } bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition cursor-pointer`}
             >
               <span className="inline-flex items-center gap-2 min-w-0">
@@ -980,8 +978,8 @@ export default function InvitationRenderer({
                 target="_blank"
                 title="Buka Link Public"
                 className={`w-full flex items-center ${sidebarCollapsed
-                    ? "justify-center h-10 rounded-xl"
-                    : "gap-2 px-3 py-2 rounded-xl"
+                  ? "justify-center h-10 rounded-xl"
+                  : "gap-2 px-3 py-2 rounded-xl"
                   } text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 transition`}
               >
                 <ExternalLink className="h-3.5 w-3.5 shrink-0" />
@@ -999,8 +997,8 @@ export default function InvitationRenderer({
               }
               title={authUser ? "Kembali ke Dashboard" : "Kembali ke Beranda"}
               className={`w-full flex items-center ${sidebarCollapsed
-                  ? "justify-center h-10 rounded-xl"
-                  : "gap-2 px-3 py-2 rounded-xl"
+                ? "justify-center h-10 rounded-xl"
+                : "gap-2 px-3 py-2 rounded-xl"
                 } text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 transition`}
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
@@ -1188,8 +1186,8 @@ export default function InvitationRenderer({
         <div
           ref={stageRef}
           className={`flex-1 h-full min-w-0 flex transition-all duration-300 ${isPhoneScreen
-              ? "p-0 bg-black overflow-hidden"
-              : `${zoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} px-6 py-4 bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#090d16_60%,_#03050a_100%)]`
+            ? "p-0 bg-black overflow-hidden"
+            : `${zoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} px-6 py-4 bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#090d16_60%,_#03050a_100%)]`
             }`}
         >
           <div
@@ -1198,9 +1196,9 @@ export default function InvitationRenderer({
               isPhoneScreen
                 ? undefined
                 : {
-                    width: activeSpec.width * appliedScale,
-                    height: activeSpec.height * appliedScale,
-                  }
+                  width: activeSpec.width * appliedScale,
+                  height: activeSpec.height * appliedScale,
+                }
             }
           >
             <div
@@ -1209,22 +1207,22 @@ export default function InvitationRenderer({
                 isPhoneScreen
                   ? { width: "100%", height: "100%" }
                   : {
-                      width: activeSpec.width,
-                      height: activeSpec.height,
-                      transform: `scale(${appliedScale})`,
-                      transformOrigin: "top left",
-                    }
+                    width: activeSpec.width,
+                    height: activeSpec.height,
+                    transform: `scale(${appliedScale})`,
+                    transformOrigin: "top left",
+                  }
               }
             >
               {/* Hardware Metallic Chassis / Display Lid */}
               <div
                 className={`relative flex-1 min-h-0 flex flex-col transition-all duration-300 ${isPhoneScreen
-                    ? "w-full h-full bg-black"
-                    : showPhoneFrame
-                      ? "w-full rounded-[52px] p-[3px] bg-gradient-to-b from-[#635e59] via-[#2b2927] to-[#4b4743] shadow-[0_30px_70px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.14)_inset]"
-                      : showTabletFrame
-                        ? "w-full rounded-[34px] p-[3px] bg-gradient-to-b from-[#51555e] via-[#22242a] to-[#3a3d45] shadow-[0_30px_70px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.12)_inset]"
-                        : "w-[93%] rounded-t-[20px] p-[2.5px] pb-0 bg-gradient-to-b from-[#626670] via-[#2c2f36] to-[#1c1e24] shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+                  ? "w-full h-full bg-black"
+                  : showPhoneFrame
+                    ? "w-full rounded-[52px] p-[3px] bg-gradient-to-b from-[#635e59] via-[#2b2927] to-[#4b4743] shadow-[0_30px_70px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.14)_inset]"
+                    : showTabletFrame
+                      ? "w-full rounded-[34px] p-[3px] bg-gradient-to-b from-[#51555e] via-[#22242a] to-[#3a3d45] shadow-[0_30px_70px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.12)_inset]"
+                      : "w-[93%] rounded-t-[20px] p-[2.5px] pb-0 bg-gradient-to-b from-[#626670] via-[#2c2f36] to-[#1c1e24] shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
                   }`}
               >
                 {/* iPhone 17 Pro Titanium Side Buttons */}
@@ -1250,12 +1248,12 @@ export default function InvitationRenderer({
                 {/* Inner Black Glass Bezel */}
                 <div
                   className={`relative w-full h-full flex flex-col transition-all duration-300 ${isPhoneScreen
-                      ? "bg-black"
-                      : showPhoneFrame
-                        ? "rounded-[49px] bg-[#08080a] p-[10px]"
-                        : showTabletFrame
-                          ? "rounded-[31px] bg-[#08080a] p-[14px] pt-[18px]"
-                          : "rounded-t-[18px] bg-[#08080a] p-[10px] pb-[6px]"
+                    ? "bg-black"
+                    : showPhoneFrame
+                      ? "rounded-[49px] bg-[#08080a] p-[10px]"
+                      : showTabletFrame
+                        ? "rounded-[31px] bg-[#08080a] p-[14px] pt-[18px]"
+                        : "rounded-t-[18px] bg-[#08080a] p-[10px] pb-[6px]"
                     }`}
                 >
                   {/* iPad Pro M3 Center Stage Camera Sensor */}
@@ -1271,12 +1269,12 @@ export default function InvitationRenderer({
                   {/* Display Screen Container (keeps iframe continuously mounted across device switches) */}
                   <div
                     className={`relative w-full flex-1 min-h-0 overflow-hidden bg-black transition-all duration-300 ${isPhoneScreen
-                        ? ""
-                        : showPhoneFrame
-                          ? "rounded-[40px]"
-                          : showTabletFrame
-                            ? "rounded-[18px]"
-                            : "rounded-[8px]"
+                      ? ""
+                      : showPhoneFrame
+                        ? "rounded-[40px]"
+                        : showTabletFrame
+                          ? "rounded-[18px]"
+                          : "rounded-[8px]"
                       }`}
                   >
                     {/* iPhone 17 Pro Dynamic Island */}
@@ -1304,9 +1302,8 @@ export default function InvitationRenderer({
                         src={targetUrl}
                         onLoad={handleIframeLoad}
                         title={invitation.meta.title || activeTheme.title}
-                        className={`w-full h-full border-0 block transition-opacity duration-500 ${
-                          iframeReady ? "opacity-100" : "opacity-0"
-                        }`}
+                        className={`w-full h-full border-0 block transition-opacity duration-500 ${iframeReady ? "opacity-100" : "opacity-0"
+                          }`}
                       />
                     )}
 
@@ -1356,8 +1353,8 @@ export default function InvitationRenderer({
               title="Scroll ke bawah"
               aria-label="Scroll ke bawah"
               className={`absolute top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1.5 px-2 py-3 rounded-full bg-slate-900/75 hover:bg-slate-900/95 backdrop-blur-md border border-white/15 hover:border-[#C89B57]/60 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-300 cursor-pointer ${showLoader || isAtBottom
-                  ? "opacity-0 pointer-events-none scale-95"
-                  : "opacity-100 scale-100"
+                ? "opacity-0 pointer-events-none scale-95"
+                : "opacity-100 scale-100"
                 } ${isPhoneScreen ? "right-3" : "left-full ml-4"}`}
             >
               <span className="w-[18px] h-[28px] rounded-full border-[1.75px] border-[#C89B57] flex justify-center pt-1.5">
