@@ -1,710 +1,2472 @@
 <!doctype html>
 <html lang="id">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Undangan Pernikahan Unnamed & Unnamed — Tanggal Belum Diatur .">
-<meta name="theme-color" content="#34183c">
-<meta property="og:title" content="The Wedding of Unnamed & Unnamed">
-<meta property="og:description" content="Tanggal Belum Diatur —">
-<meta property="og:image" content="../../asset/img/pre1.jpeg">
-<link rel="icon" type="image/png" href="../../asset/img/pre1.jpeg">
-<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600&family=Amiri&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-<title>The Wedding of Unnamed & Unnamed — --.--.----</title>
-<style>
-/* THEME: UNGU SENJA — plum dusk, lilac mist & saffron. Ganti warna di :root */
-:root{
-  --plum:#34183c; --deep:#230f2a; --lilac:#e9e1f2; --paper:#faf7fc; --orchid:#b9a3d4;
-  --saffron:#f0b429; --ink:#231a2b; --mid:#5d5068; --dim:#928a9c;
-  --line:rgba(52,24,60,.15); --ease:cubic-bezier(.16,1,.3,1);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:'Bricolage Grotesque',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body.locked{overflow:hidden;height:100vh}
-img{display:block;max-width:100%}
-a{color:inherit}
-p{color:var(--mid);font-size:.97rem;line-height:1.8;font-weight:300}
-:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
-.container{width:100%;max-width:1120px;margin:0 auto;padding:0 1.5rem}
-.serif,h1,h2,h3,h4{font-family:'Instrument Serif',serif;font-weight:400}
-.section{padding:7rem 0}
-h2{font-size:clamp(3rem,8vw,5.4rem);line-height:.95;color:var(--plum);letter-spacing:-.01em}
-.sub{max-width:520px;margin-top:1.1rem}
-.head{margin-bottom:3.5rem}
-.head.c{text-align:center}.head.c .sub{margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;border:1.5px solid transparent;font:600 .85rem 'Bricolage Grotesque',sans-serif;text-decoration:none;cursor:pointer;transition:transform .4s var(--ease),background .3s,color .3s}
-.btn:hover{transform:translateY(-3px)}
-.btn-saf{background:var(--saffron);color:var(--deep)}
-.btn-saf:hover{background:#ffc94a}
-.btn-plum{background:var(--plum);color:var(--paper)}
-.btn-plum:hover{background:var(--deep)}
-.btn-line{border-color:currentColor;color:var(--plum);background:transparent}
-.btn-line:hover{background:var(--plum);border-color:var(--plum);color:var(--paper)}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn-sm{padding:9px 18px;font-size:.78rem}
-.btn.copied{background:var(--saffron);border-color:var(--saffron);color:var(--deep)}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Undangan Pernikahan Unnamed &amp; Unnamed — Ungu Senja">
+    <meta name="theme-color" content="#240e30">
+    <link rel="icon" type="image/jpeg" href="assets/twilight-sky.jpg">
+    <title>The Wedding of Unnamed &amp; Unnamed — Ungu Senja</title>
 
-/* COVER — tirai terbelah */
-#cover{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--paper);pointer-events:auto}
-#cover.gone{pointer-events:none;visibility:hidden;transition:visibility 0s 1.4s}
-.curtain{position:absolute;top:0;bottom:0;width:50%;background:var(--plum);transition:transform 1.4s var(--ease)}
-.curtain.l{left:0;background:linear-gradient(90deg,var(--deep),var(--plum))}
-.curtain.r{right:0;background:linear-gradient(270deg,var(--deep),var(--plum))}
-#cover.gone .l{transform:translateX(-101%)}#cover.gone .r{transform:translateX(101%)}
-.cover-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.6rem;padding:1.5rem;transition:opacity .5s}
-#cover.gone .cover-in{opacity:0}
-.cover-in small{font-size:.9rem;color:var(--orchid)}
-.cover-names{font-family:'Instrument Serif',serif;font-size:clamp(4.6rem,20vw,9rem);line-height:.82}
-.cover-names span{display:block;font-style:italic;color:var(--saffron);font-size:.5em;margin:.05em 0}
-.cover-guest{border:1px solid rgba(250,247,252,.25);border-radius:18px;padding:1.2rem 2rem}
-#guest-name{font-family:'Instrument Serif',serif;font-size:1.9rem}
-.cover-hint{font-size:.72rem;color:var(--orchid);margin-top:.4rem}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-/* HERO */
-.hero{position:relative;min-height:100vh;color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:2.5rem 0 3rem;background:linear-gradient(180deg,rgba(35,15,42,.45),rgba(35,15,42,.85)),var(--wv-cover-photo, url('../../asset/img/pre3.jpeg')) center/cover;overflow:hidden}
-.hero-top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--orchid)}
-.hero-names{position:relative;line-height:.78;font-size:clamp(6rem,27vw,19rem);font-family:'Instrument Serif',serif;letter-spacing:-.03em}
-.hero-names .a{display:block}
-.hero-names .b{display:block;text-align:right}
-.hero-names .amp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:.42em;height:.42em;border-radius:50%;background:var(--saffron);color:var(--deep);display:grid;place-items:center;font-style:italic;font-size:.38em;letter-spacing:0;line-height:1;padding-bottom:.05em}
-.hero-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
-.hero-date{font-family:'Instrument Serif',serif;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.1}
-.hero-date b{font-weight:400;color:var(--saffron)}
+    <style>
+        /* =====================================================================
+           THEME: UNGU SENJA — Cinematic Twilight Sky & Velvet Dusk Edition
+           Deep Indigo-Plum Zenith · Lilac Mist Glass · Sunset Amber-Rose Glow
+        ===================================================================== */
+        :root {
+            --void: #14081d;
+            --deep: #1e0c2b;
+            --plum: #321646;
+            --plum-mid: #4e256b;
+            --plum-soft: #6f408e;
+            --lilac: #f2ebf8;
+            --lilac-deep: #e6daf2;
+            --paper: #faf7fd;
+            --orchid: #cab3e4;
+            --sunset: #f3b86c;
+            --sunset-soft: #fad8a6;
+            --rose: #e38c84;
+            --ink: #22122d;
+            --mid: #5b486b;
+            --dim: #907ea2;
+            --line: rgba(50, 22, 70, 0.14);
+            --gold-line: rgba(243, 184, 108, 0.36);
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --shadow-soft: 0 24px 60px -22px rgba(30, 12, 43, 0.22);
+            --shadow-dusk: 0 30px 72px -18px rgba(14, 4, 24, 0.6);
+        }
 
-/* AYAT */
-.ayat{text-align:center;background:var(--lilac)}
-.arabic{font-family:'Amiri',serif;direction:rtl;font-size:clamp(1.5rem,3.4vw,2rem);line-height:2.2;color:var(--plum);margin-bottom:1.6rem}
-.ayat-quote{font-family:'Instrument Serif',serif;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.5;color:var(--ink)}
-.ayat-src{margin-top:1.2rem;font-size:.85rem;color:var(--plum);font-weight:600}
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-/* MEMPELAI */
-.couple{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
-.person{position:relative}
-.person:nth-child(2){margin-top:7rem}
-.person-photo{aspect-ratio:.78;border-radius:200px 200px 16px 16px;overflow:hidden}
-.person:nth-child(2) .person-photo{border-radius:16px 16px 200px 200px}
-.person-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.person:hover img{transform:scale(1.05)}
-.person-info{position:relative;margin:-5.5rem 1rem 0;padding:1.4rem 1.6rem;background:var(--plum);color:var(--paper);border-radius:16px}
-.person:nth-child(2) .person-info{background:var(--saffron);color:var(--deep)}
-.person-info h3{font-size:2.4rem;line-height:1}
-.person-info p{margin-top:.5rem;font-size:.88rem;color:inherit;opacity:.85}
-.person-info strong{display:block;font-weight:600}
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
 
-/* ACARA — sticky split */
-.acara{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:start}
-.acara-side{position:sticky;top:3rem}
-.big-date{font-family:'Instrument Serif',serif;font-size:clamp(9rem,20vw,15rem);line-height:.8;color:var(--plum)}
-.acara-side .m{font-family:'Instrument Serif',serif;font-size:2.2rem;color:var(--plum);margin-top:.6rem}
-.acara-side .m i{color:var(--saffron);-webkit-text-stroke:1px var(--plum);font-style:normal}
-.ev{display:grid;grid-template-columns:130px 1fr;gap:1.6rem;padding:1.8rem 0;border-top:1.5px solid var(--plum)}
-.ev:last-of-type{border-bottom:1.5px solid var(--plum)}
-.ev time{font-family:'Instrument Serif',serif;font-size:2.6rem;line-height:1;color:var(--plum)}
-.ev h4{font-size:1.9rem;color:var(--plum);line-height:1.1}
-.ev span{font-size:.9rem;color:var(--mid)}
-.addr{display:flex;gap:1rem;margin:1.8rem 0 1.6rem}
-.addr i{color:var(--plum);margin-top:.45rem}
-.actions{display:flex;gap:.8rem;flex-wrap:wrap}
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+            line-height: 1.75;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            background-image:
+                radial-gradient(ellipse 80% 45% at 15% 15%, rgba(227, 140, 132, 0.08) 0%, transparent 65%),
+                radial-gradient(ellipse 75% 45% at 88% 35%, rgba(164, 122, 214, 0.11) 0%, transparent 65%);
+        }
 
-/* STORY — horizontal scroll */
-.story-wrap{background:var(--plum);color:var(--paper)}
-.story-wrap h2{color:var(--paper)}.story-wrap .sub{color:var(--orchid)}
-.rail{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(1.5rem,calc((100vw - 1120px)/2)) 1.5rem;scrollbar-width:thin;scrollbar-color:var(--saffron) transparent}
-.chapter{flex:0 0 min(380px,82vw);scroll-snap-align:start;background:var(--deep);border-radius:20px;overflow:hidden}
-.chapter img{aspect-ratio:1.1;width:100%;object-fit:cover}
-.chapter div{padding:1.6rem}
-.chapter small{font-size:.85rem;color:var(--saffron)}
-.chapter h4{font-size:2rem;margin:.2rem 0 .6rem}
-.chapter p{font-size:.88rem;color:var(--orchid)}
-.rail-hint{font-size:.8rem;color:var(--orchid);margin-top:.6rem}
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
 
-/* GALLERY — masonry */
-.masonry{columns:3;column-gap:14px}
-.g-item{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--lilac)}
-.g-item:nth-child(3n+1){border-radius:120px 120px 14px 14px}
-.g-item img{width:100%;height:auto;transition:transform 1.2s var(--ease)}
-.g-item:hover img{transform:scale(1.06)}
-.lb{position:fixed;inset:0;z-index:99999;background:rgba(35,15,42,.96);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .4s}
-.lb.active{opacity:1;pointer-events:all}
-.lb-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:4.5rem 1rem}
-#lb-img{max-width:min(92vw,960px);max-height:80vh;object-fit:contain;border-radius:12px;transition:opacity .25s,transform .4s var(--ease)}
-.lb-btn{position:fixed;width:46px;height:46px;border-radius:50%;border:1px solid rgba(250,247,252,.3);display:grid;place-items:center;background:transparent;color:var(--paper);cursor:pointer;z-index:100000;transition:background .3s,color .3s}
-.lb-btn:hover{background:var(--saffron);color:var(--deep);border-color:var(--saffron)}
-.lb-prev{left:1.2rem;top:50%;margin-top:-23px}.lb-next{right:1.2rem;top:50%;margin-top:-23px}.lb-close{top:1.2rem;right:1.2rem}
-.lb-counter{position:fixed;top:1.8rem;left:1.6rem;color:var(--paper);font-family:'Instrument Serif',serif;font-size:1.3rem}
-.lb-strip{position:fixed;bottom:1.4rem;left:50%;transform:translateX(-50%);display:flex;gap:8px}
-.lb-dot{width:7px;height:7px;border-radius:9px;background:rgba(250,247,252,.35);cursor:pointer;transition:all .35s var(--ease)}
-.lb-dot.active{width:24px;background:var(--saffron)}
+        img {
+            display: block;
+            max-width: 100%;
+        }
 
-/* COUNTDOWN */
-.countdown-wrap{background:var(--saffron);color:var(--deep);text-align:center}
-.countdown-wrap h2{color:var(--deep)}.countdown-wrap .sub{color:var(--plum)}
-#countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:880px;margin:0 auto}
-.cd-box{background:var(--deep);color:var(--paper);border-radius:20px;padding:1.6rem .5rem}
-.cd-box:nth-child(even){transform:translateY(1.2rem)}
-.cd-num{font-family:'Instrument Serif',serif;font-size:clamp(2.8rem,9vw,5.4rem);line-height:1;font-variant-numeric:tabular-nums}
-.cd-label{margin-top:.5rem;font-size:.85rem;color:var(--orchid)}
-.cd-done{grid-column:1/-1;font-family:'Instrument Serif',serif;font-size:2.8rem}
-.countdown-wrap .btn{margin-top:3.4rem}
-.countdown-wrap .btn-line{color:var(--deep)}
-.countdown-wrap .btn-line:hover{background:var(--deep);border-color:var(--deep);color:var(--paper)}
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
 
-/* GIFT */
-.gift-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.6rem;max-width:840px;margin:0 auto}
-.gift-card{background:var(--lilac);border-radius:20px;padding:2rem;transition:transform .6s var(--ease)}
-.gift-card:nth-child(2){background:var(--plum);color:var(--paper)}
-.gift-card:hover{transform:translateY(-6px) rotate(-.6deg)}
-.gift-head{display:flex;justify-content:space-between;align-items:center}
-.gift-head img{height:28px;width:auto;background:#fff;padding:4px 8px;border-radius:6px}
-.gift-number{font-family:'Instrument Serif',serif;font-size:2.3rem;letter-spacing:.03em;margin:1.8rem 0 .1rem}
-.gift-owner{font-size:.9rem;opacity:.75}
-.gift-card .btn{margin-top:1.3rem}
-.gift-card:nth-child(2) .btn-line{color:var(--paper)}
-.gift-card:nth-child(2) .btn-line:hover{background:var(--saffron);border-color:var(--saffron);color:var(--deep)}
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
 
-/* FAQ */
-.faq-wrap{background:var(--lilac)}
-details{border-bottom:1.5px solid var(--plum)}
-details:first-child{border-top:1.5px solid var(--plum)}
-summary{list-style:none;cursor:pointer;padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:'Instrument Serif',serif;font-size:1.8rem;color:var(--plum)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';font-family:'Bricolage Grotesque',sans-serif;width:36px;height:36px;border-radius:50%;background:var(--plum);color:var(--paper);display:grid;place-items:center;font-size:1.2rem;flex-shrink:0;transition:transform .4s var(--ease),background .3s}
-details[open] summary::after{transform:rotate(45deg);background:var(--saffron);color:var(--deep)}
-details p{padding:0 0 1.6rem;animation:fd .5s var(--ease)}
-@keyframes fd{from{opacity:0;transform:translateY(-8px)}}
+        :focus-visible {
+            outline: 2px solid var(--sunset);
+            outline-offset: 3px;
+        }
 
-/* UCAPAN */
-.ucapan-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.6rem}
-.panel{background:var(--lilac);border-radius:24px;padding:2.2rem}
-.panel+.panel{background:#fff;border:1px solid var(--line)}
-.panel h3{font-size:2.2rem;color:var(--plum);line-height:1;margin-bottom:.4rem}
-.panel>p{font-size:.88rem;margin-bottom:1.5rem}
-.field-label{display:block;font-size:.85rem;font-weight:600;color:var(--plum);margin-bottom:.5rem}
-.field{width:100%;background:#fff;border:1.5px solid transparent;border-radius:12px;padding:.9rem 1rem;margin-bottom:1.2rem;font:.95rem 'Bricolage Grotesque',sans-serif;color:var(--ink);outline:none;transition:border-color .3s}
-.field:focus{border-color:var(--plum)}
-textarea.field{resize:vertical;min-height:120px}
-.attend-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1.2rem}
-.attend-opts input{position:absolute;opacity:0;pointer-events:none}
-.attend-opts label{cursor:pointer;text-align:center;padding:.8rem .4rem;border-radius:12px;background:#fff;font-size:.82rem;color:var(--mid);transition:all .3s var(--ease)}
-.attend-opts label i{display:block;margin-bottom:.3rem;color:var(--plum)}
-.attend-opts input:checked+label{background:var(--plum);color:var(--paper)}
-.attend-opts input:checked+label i{color:var(--saffron)}
-.attend-opts input:focus-visible+label{outline:2px solid var(--saffron);outline-offset:2px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.5rem}
-.stat{background:var(--lilac);border-radius:14px;padding:.8rem .5rem;text-align:center}
-.stat b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:2.2rem;color:var(--plum);line-height:1}
-.stat span{font-size:.78rem;color:var(--mid)}
-.ucapan-list{display:flex;flex-direction:column;gap:.8rem;max-height:440px;overflow-y:auto;padding-right:6px}
-.ucapan-list::-webkit-scrollbar{width:4px}.ucapan-list::-webkit-scrollbar-thumb{background:var(--orchid);border-radius:4px}
-.wish{display:grid;grid-template-columns:42px 1fr;gap:.9rem;padding:1.1rem;border-radius:14px;background:var(--paper);animation:fd .5s var(--ease) both}
-.wish-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:'Instrument Serif',serif;font-size:1.3rem;color:#fff}
-.wish-head{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.wish-name{font-weight:600;font-size:.92rem}
-.wish-attend{font-size:.72rem;padding:2px 10px;border-radius:99px;font-weight:600}
-.wish-attend.hadir{background:var(--saffron);color:var(--deep)}
-.wish-attend.mungkin{background:var(--lilac);color:var(--plum)}
-.wish-attend.tidak{background:#e6e0ea;color:#5d5068}
-.wish p{margin-top:.3rem;font-size:.88rem;line-height:1.7;word-break:break-word}
-.ucapan-empty{text-align:center;color:var(--dim);font-style:italic;font-size:.9rem;padding:2.5rem 0}
+        .container {
+            width: 100%;
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 1.4rem;
+            position: relative;
+            z-index: 3;
+        }
 
-/* FOOTER */
-footer{min-height:85vh;display:flex;align-items:flex-end;color:var(--paper);padding:7rem 0 6rem;background:linear-gradient(180deg,rgba(35,15,42,.55),rgba(35,15,42,.95)),var(--wv-footer-photo, url('../../asset/img/pre5.jpeg')) center/cover}
-footer p{color:var(--orchid);max-width:480px;margin-top:1.2rem}
-.footer-thanks{font-family:'Instrument Serif',serif;font-size:clamp(4.5rem,18vw,12rem);line-height:.85;letter-spacing:-.02em}
-.footer-names{font-family:'Instrument Serif',serif;font-size:2rem;margin-top:2.4rem;color:var(--saffron)}
-.footer-date{font-size:.85rem;color:var(--orchid)}
+        .container.narrow {
+            max-width: 740px;
+        }
 
-/* DOCK + TOAST */
-.dock{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:900;display:flex;gap:4px;padding:6px;border-radius:999px;background:var(--plum);box-shadow:0 18px 40px -16px rgba(35,15,42,.7);transition:transform .8s var(--ease)}
-.dock.show{transform:translate(-50%,0)}
-.dock a,.dock button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--orchid);text-decoration:none;border:none;background:transparent;cursor:pointer;transition:background .3s,color .3s}
-.dock a:hover{color:#fff}
-.dock a.active{background:var(--saffron);color:var(--deep)}
-.dock .sep{width:1px;margin:10px 4px;background:rgba(250,247,252,.2)}
-#audioControl{color:var(--saffron)}
-#audioControl.playing i{animation:spin 4s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.toast{position:fixed;left:50%;top:24px;transform:translate(-50%,-30px);background:var(--plum);color:var(--paper);font-size:.85rem;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:all .45s var(--ease);z-index:100001}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--saffron);z-index:1000}
+        /* ── CINEMATIC REVEAL ── */
+        .rv {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.95s var(--ease), transform 0.95s var(--ease);
+        }
 
-@media(max-width:860px){
-  .section{padding:5rem 0}
-  .couple{grid-template-columns:1fr;gap:2.5rem;max-width:420px;margin:0 auto}
-  .person:nth-child(2){margin-top:0}
-  .acara{grid-template-columns:1fr;gap:2rem}
-  .acara-side{position:static;display:flex;align-items:flex-end;gap:1.2rem}
-  .big-date{font-size:7rem}
-  .masonry{columns:2;column-gap:10px}.g-item{margin-bottom:10px}
-  .ucapan-grid{grid-template-columns:1fr}
-  .cd-box:nth-child(even){transform:none}
-}
-@media(max-width:520px){
-  .ev{grid-template-columns:1fr;gap:.4rem}
-  .actions .btn{width:100%}
-  #countdown{grid-template-columns:repeat(2,1fr)}
-  .panel{padding:1.8rem 1.3rem}
-  .lb-prev{left:.5rem}.lb-next{right:.5rem}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
-</style>
+        .rv.in,
+        .rv.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── TWINKLING TWILIGHT STARLIGHT PARTICLES ── */
+        .stars {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #fff7e8 0%, rgba(243, 184, 108, 0.65) 48%, transparent 75%);
+            opacity: 0;
+            animation: starTwinkle ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { transform: scale(0.5); opacity: 0.08; }
+            50% { transform: scale(1.25); opacity: 0.95; }
+        }
+
+        /* ── SMOOTH HORIZON MIST CURVES ── */
+        .horizon-curve {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: clamp(40px, 5.8vw, 68px);
+            pointer-events: none;
+            z-index: 5;
+            line-height: 0;
+            overflow: hidden;
+        }
+
+        .horizon-curve svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .horizon-top { top: -1px; }
+        .horizon-bottom { bottom: -1px; }
+
+        /* ── SHARED SECTION TYPOGRAPHY ── */
+        .section {
+            padding: 6.2rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .head {
+            margin-bottom: 3.4rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .head.c {
+            text-align: center;
+        }
+
+        .head.c .sub {
+            margin-inline: auto;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: var(--plum-soft);
+            margin-bottom: 0.75rem;
+        }
+
+        .eyebrow::before,
+        .eyebrow::after {
+            content: '';
+            width: 22px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+        }
+
+        .head h2 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(2.85rem, 8vw, 4.9rem);
+            line-height: 0.98;
+            color: var(--plum);
+            letter-spacing: -0.015em;
+        }
+
+        .head .sub {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.18rem;
+            color: var(--mid);
+            max-width: 520px;
+            margin-top: 0.85rem;
+            line-height: 1.65;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.88rem 1.9rem;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font-size: 0.74rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.28s, color 0.28s, border-color 0.28s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-sunset {
+            background: linear-gradient(135deg, #f8cc8c 0%, var(--sunset) 48%, #e5937e 100%);
+            color: var(--deep);
+            box-shadow: 0 14px 32px -10px rgba(243, 184, 108, 0.58), inset 0 1px 0 rgba(255, 250, 240, 0.6);
+        }
+
+        .btn-sunset:hover {
+            box-shadow: 0 18px 38px -10px rgba(243, 184, 108, 0.75);
+            filter: brightness(1.05);
+        }
+
+        .btn-plum {
+            background: linear-gradient(135deg, var(--plum-mid) 0%, var(--plum) 55%, var(--deep) 100%);
+            color: var(--paper);
+            border-color: rgba(243, 184, 108, 0.3);
+            box-shadow: 0 14px 30px -12px rgba(30, 12, 43, 0.55);
+        }
+
+        .btn-plum:hover {
+            box-shadow: 0 18px 36px -12px rgba(30, 12, 43, 0.72);
+            border-color: rgba(243, 184, 108, 0.62);
+        }
+
+        .btn-glass {
+            background: rgba(250, 247, 253, 0.1);
+            border-color: rgba(243, 184, 108, 0.45);
+            color: var(--paper);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-glass:hover {
+            background: var(--sunset);
+            border-color: var(--sunset);
+            color: var(--deep);
+        }
+
+        .btn-line {
+            background: rgba(255, 255, 255, 0.65);
+            border-color: rgba(50, 22, 70, 0.28);
+            color: var(--plum);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-line:hover {
+            background: var(--plum);
+            border-color: var(--plum);
+            color: var(--paper);
+        }
+
+        .btn-sm {
+            padding: 0.62rem 1.35rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+        }
+
+        /* =====================================================================
+           1. COVER — SIGNATURE SPLIT VELVET TWILIGHT SKY CURTAINS (#cover)
+        ===================================================================== */
+        #cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--paper);
+            overflow-y: auto;
+            pointer-events: auto;
+        }
+
+        #cover.gone {
+            pointer-events: none;
+            visibility: hidden;
+            transition: visibility 0s 1.45s;
+        }
+
+        .curtain {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            width: 50%;
+            overflow: hidden;
+            transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1);
+            z-index: 1;
+        }
+
+        .curtain.l {
+            left: 0;
+        }
+
+        .curtain.r {
+            right: 0;
+        }
+
+        .curtain-bg {
+            position: absolute;
+            top: 0;
+            width: 100vw;
+            height: 100%;
+            background-image:
+                linear-gradient(180deg, rgba(20, 8, 29, 0.34) 0%, rgba(44, 18, 62, 0.24) 48%, rgba(20, 8, 29, 0.58) 100%),
+                url('assets/twilight-sky.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        @media (min-width: 860px) {
+            .curtain-bg {
+                background-image:
+                    linear-gradient(180deg, rgba(20, 8, 29, 0.38) 0%, rgba(44, 18, 62, 0.28) 50%, rgba(20, 8, 29, 0.62) 100%),
+                    url('assets/twilight-clouds.jpg');
+            }
+        }
+
+        .curtain.l .curtain-bg { left: 0; }
+        .curtain.r .curtain-bg { left: -50vw; }
+
+        /* Whisper-thin golden glint ONLY at very top & bottom curtain edges (never skewers center text) */
+        .curtain-slit {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            transform: translateX(-50%);
+            background: linear-gradient(
+                180deg,
+                rgba(243, 184, 108, 0.55) 0%,
+                rgba(243, 184, 108, 0.12) 14%,
+                transparent 24%,
+                transparent 76%,
+                rgba(243, 184, 108, 0.14) 86%,
+                rgba(243, 184, 108, 0.55) 100%
+            );
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 0.65s ease;
+        }
+
+        #cover.gone .curtain.l { transform: translateX(-102%); }
+        #cover.gone .curtain.r { transform: translateX(102%); }
+        #cover.gone .curtain-slit { opacity: 0; transform: translateX(-50%) scaleY(1.2); }
+
+        .cover-in {
+            position: relative;
+            z-index: 4;
+            width: min(440px, 92vw);
+            padding: 2.2rem 1.6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.3rem;
+            transition: opacity 0.55s ease, transform 0.75s var(--ease);
+        }
+
+        #cover.gone .cover-in {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .cover-crest {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 1px solid rgba(243, 184, 108, 0.45);
+            background: rgba(24, 9, 34, 0.45);
+            backdrop-filter: blur(8px);
+            display: grid;
+            place-items: center;
+            color: var(--sunset-soft);
+            box-shadow: 0 0 30px rgba(243, 184, 108, 0.25);
+        }
+
+        .cover-kicker {
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: var(--sunset-soft);
+            text-shadow: 0 2px 12px rgba(14, 4, 24, 0.6);
+        }
+
+        .cover-names {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(3.6rem, 15vw, 5.8rem);
+            line-height: 0.9;
+            color: #ffffff;
+            text-shadow: 0 8px 34px rgba(14, 4, 24, 0.55);
+            letter-spacing: -0.015em;
+        }
+
+        .cover-names em {
+            display: block;
+            font-style: italic;
+            font-size: 0.52em;
+            background: linear-gradient(135deg, #fce2b4, var(--sunset), var(--rose));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0.08em 0;
+        }
+
+        .cover-guest {
+            position: relative;
+            width: 100%;
+            max-width: 310px;
+            padding: 1.05rem 1.2rem;
+            background: radial-gradient(ellipse at center, rgba(20, 8, 29, 0.42) 0%, rgba(20, 8, 29, 0.12) 65%, transparent 100%);
+        }
+
+        .cover-guest::before,
+        .cover-guest::after {
+            content: '';
+            position: absolute;
+            left: 12%;
+            right: 12%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(243, 184, 108, 0.58), transparent);
+        }
+
+        .cover-guest::before { top: 0; }
+        .cover-guest::after { bottom: 0; }
+
+        .cover-guest small {
+            display: block;
+            font-size: 0.64rem;
+            font-weight: 500;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--sunset-soft);
+            opacity: 0.9;
+            margin-bottom: 0.35rem;
+        }
+
+        #guest-name {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(1.65rem, 5.5vw, 2rem);
+            color: #ffffff;
+            line-height: 1.2;
+            text-shadow: 0 4px 20px rgba(14, 4, 24, 0.65);
+        }
+
+        /* =====================================================================
+           2. HERO — CINEMATIC TWILIGHT EDITORIAL CANVAS (header.hero)
+        ===================================================================== */
+        header.hero {
+            position: relative;
+            min-height: 100svh;
+            color: var(--paper);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2.4rem 0 5.5rem;
+            background-color: var(--void);
+            background-image:
+                radial-gradient(ellipse 85% 45% at 50% 92%, rgba(243, 184, 108, 0.26) 0%, rgba(227, 140, 132, 0.16) 40%, transparent 72%),
+                linear-gradient(180deg, rgba(20, 8, 29, 0.56) 0%, rgba(44, 18, 62, 0.26) 42%, rgba(50, 22, 70, 0.52) 72%, rgba(20, 8, 29, 0.92) 100%),
+                var(--wv-cover-photo, url('../../asset/img/pre8.jpeg'));
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.68rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--sunset-soft);
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(250, 247, 253, 0.16);
+        }
+
+        .hero-top span:last-child {
+            text-align: right;
+            color: rgba(235, 222, 248, 0.85);
+            max-width: 55%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .hero-center {
+            padding: 2.5rem 0;
+        }
+
+        .hero-names {
+            position: relative;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(4.2rem, 18vw, 12.2rem);
+            line-height: 0.86;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+            text-shadow: 0 12px 44px rgba(14, 4, 24, 0.52);
+        }
+
+        .hero-names .a {
+            display: block;
+        }
+
+        .hero-names .b {
+            display: block;
+            text-align: right;
+        }
+
+        .hero-names .amp {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 0.52em;
+            height: 0.52em;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fce0b2 0%, var(--sunset) 55%, var(--rose) 100%);
+            color: var(--deep);
+            display: grid;
+            place-items: center;
+            font-style: italic;
+            font-size: 0.36em;
+            letter-spacing: 0;
+            box-shadow: 0 0 0 8px rgba(243, 184, 108, 0.16), 0 14px 36px rgba(14, 4, 24, 0.45);
+        }
+
+        .hero-bot {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(1.5rem, 3.8vw, 2.25rem);
+            line-height: 1.1;
+            color: rgba(250, 247, 253, 0.9);
+        }
+
+        .hero-date b {
+            font-weight: 400;
+            color: var(--sunset-soft);
+        }
+
+        .hero-date .sep {
+            color: var(--rose);
+        }
+
+        .hero-date > span:first-child:empty,
+        .hero-date > span:first-child:empty + .sep {
+            display: none;
+        }
+
+        /* =====================================================================
+           3. AYAT / KUTIPAN — FROSTED LILAC MIST GLASS CARD (section.ayat-section)
+        ===================================================================== */
+        .ayat-section {
+            padding: 5.5rem 0;
+            background:
+                radial-gradient(ellipse 68% 65% at 50% 50%, rgba(202, 179, 228, 0.28) 0%, transparent 72%),
+                var(--paper);
+        }
+
+        .ayat-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(111, 64, 142, 0.2);
+            border-radius: 28px;
+            padding: clamp(2.3rem, 6vw, 3.4rem) clamp(1.5rem, 5vw, 3rem);
+            text-align: center;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .ayat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--sunset), var(--rose), transparent);
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            font-size: clamp(1.38rem, 3.5vw, 1.9rem);
+            line-height: 2.25;
+            color: var(--plum);
+            margin-bottom: 0.65rem;
+        }
+
+        .dusk-div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            margin: 1rem auto;
+            color: var(--plum-soft);
+        }
+
+        .dusk-div span {
+            width: 48px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--sunset), transparent);
+        }
+
+        .dusk-div i {
+            color: var(--rose);
+            font-size: 0.88rem;
+        }
+
+        .ayat-quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.12rem, 2.8vw, 1.38rem);
+            line-height: 1.75;
+            color: var(--ink);
+            max-width: 56ch;
+            margin: 0 auto 1rem;
+        }
+
+        .ayat-src {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--plum-soft);
+        }
+
+        /* =====================================================================
+           4. MEMPELAI (#mempelai) — DREAMY TWILIGHT ARCH PORTRAIT SUITE
+        ===================================================================== */
+        #mempelai {
+            padding-top: 2.5rem;
+        }
+
+        .salam-wrap {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 3.8rem;
+        }
+
+        .salam {
+            font-family: 'Alex Brush', cursive;
+            font-size: clamp(2.35rem, 6.8vw, 3.4rem);
+            color: var(--plum);
+            line-height: 1.18;
+            margin-bottom: 0.45rem;
+        }
+
+        .salam-wrap p {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.14rem;
+            color: var(--mid);
+            line-height: 1.65;
+        }
+
+        .couple {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .person {
+            position: relative;
+            border-radius: 210px 210px 24px 24px;
+            padding: 12px 12px 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(242, 235, 248, 0.85) 100%);
+            border: 1px solid rgba(111, 64, 142, 0.22);
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.55s var(--ease), box-shadow 0.55s var(--ease);
+        }
+
+        .person:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 34px 70px -22px rgba(30, 12, 43, 0.3);
+        }
+
+        .person-photo {
+            position: relative;
+            aspect-ratio: 4 / 5;
+            border-radius: 198px 198px 18px 18px;
+            overflow: hidden;
+            background: var(--plum);
+        }
+
+        .person-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 52%, rgba(24, 9, 34, 0.72) 100%);
+            pointer-events: none;
+        }
+
+        .person-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 1s var(--ease);
+        }
+
+        .person:hover .person-photo img {
+            transform: scale(1.05);
+        }
+
+        /* Frosted Twilight Glass Info Plaque Overlapping Arch Base */
+        .person-info {
+            position: relative;
+            z-index: 3;
+            margin: -3.2rem 0.65rem 0.75rem;
+            padding: 1.5rem 1.4rem 1.55rem;
+            border-radius: 20px;
+            background: linear-gradient(155deg, rgba(46, 20, 64, 0.94) 0%, rgba(24, 9, 34, 0.96) 100%);
+            border: 1px solid rgba(243, 184, 108, 0.34);
+            color: var(--paper);
+            text-align: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px -14px rgba(14, 4, 24, 0.55);
+        }
+
+        .person-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--sunset), var(--rose), transparent);
+        }
+
+        .person-role {
+            display: inline-block;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--sunset-soft);
+            margin-bottom: 0.3rem;
+        }
+
+        .person-info h3 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(2rem, 5.2vw, 2.65rem);
+            color: #ffffff;
+            line-height: 1.08;
+            margin-bottom: 0.5rem;
+        }
+
+        .person-info p {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.02rem;
+            color: rgba(232, 218, 246, 0.88);
+            line-height: 1.55;
+            max-width: 28ch;
+            margin: 0 auto;
+        }
+
+        .couple-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .couple-beam {
+            width: 1px;
+            height: 68px;
+            background: linear-gradient(180deg, transparent, var(--sunset), transparent);
+        }
+
+        .couple-crest {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--plum-mid), var(--deep));
+            border: 1.5px solid rgba(243, 184, 108, 0.65);
+            color: var(--sunset-soft);
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: 2.3rem;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 0 7px rgba(243, 184, 108, 0.1), 0 16px 34px -10px rgba(24, 9, 34, 0.5);
+        }
+
+        /* =====================================================================
+           5. ACARA (#acara) — SIGNATURE STICKY BIG-DATE SPLIT + SUNSET GLASS
+        ===================================================================== */
+        #acara {
+            background:
+                radial-gradient(ellipse 60% 50% at 12% 35%, rgba(243, 184, 108, 0.14) 0%, transparent 65%),
+                linear-gradient(180deg, var(--paper) 0%, var(--lilac) 50%, var(--paper) 100%);
+        }
+
+        .acara {
+            display: grid;
+            grid-template-columns: 0.78fr 1.22fr;
+            gap: 3.6rem;
+            align-items: start;
+        }
+
+        .acara-side {
+            position: sticky;
+            top: 3.2rem;
+            padding: 2.4rem 1.8rem;
+            border-radius: 28px;
+            background: linear-gradient(160deg, var(--plum) 0%, var(--deep) 100%);
+            border: 1px solid rgba(243, 184, 108, 0.34);
+            color: var(--paper);
+            text-align: center;
+            box-shadow: var(--shadow-dusk);
+            overflow: hidden;
+        }
+
+        .acara-side::before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            left: 50%;
+            bottom: -95px;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(243, 184, 108, 0.42) 0%, rgba(227, 140, 132, 0.2) 45%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .acara-side-kicker {
+            font-size: 0.62rem;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: var(--sunset-soft);
+            margin-bottom: 0.4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .big-date {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(6.4rem, 15vw, 10.5rem);
+            line-height: 0.88;
+            background: linear-gradient(180deg, #ffffff 15%, var(--sunset-soft) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            z-index: 2;
+        }
+
+        .acara-side .m {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.9rem;
+            line-height: 1.15;
+            color: rgba(250, 247, 253, 0.92);
+            margin-top: 0.65rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .acara-side .m i {
+            color: var(--sunset);
+            font-style: italic;
+        }
+
+        .event-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .event-card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.84);
+            border: 1px solid rgba(111, 64, 142, 0.18);
+            border-left: 3px solid var(--sunset);
+            border-radius: 20px;
+            padding: 1.5rem 1.65rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 14px 32px -18px rgba(30, 12, 43, 0.2);
+            transition: transform 0.35s var(--ease), border-color 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateX(4px);
+            border-left-color: var(--rose);
+        }
+
+        .event-card h4 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.95rem;
+            font-weight: 400;
+            color: var(--plum);
+            line-height: 1.1;
+            margin-bottom: 0.3rem;
+        }
+
+        .event-day {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--mid);
+            margin-bottom: 0.6rem;
+        }
+
+        .event-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.3rem 0.95rem;
+            border-radius: 999px;
+            background: var(--plum);
+            color: var(--sunset-soft);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+        }
+
+        .addr {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            margin: 1.4rem 0 1.6rem;
+            padding: 1.25rem 1.4rem;
+            border-radius: 18px;
+            background: rgba(242, 235, 248, 0.75);
+            border: 1px solid rgba(111, 64, 142, 0.16);
+        }
+
+        .addr i {
+            color: var(--rose);
+            margin-top: 0.32rem;
+            font-size: 1.05rem;
+        }
+
+        .addr p {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.14rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.55;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        /* =====================================================================
+           6. COUNTDOWN — PANORAMIC LEMBAYUNG SENJA SKY CANVAS
+        ===================================================================== */
+        .countdown-wrap {
+            position: relative;
+            padding: 7.5rem 0;
+            color: var(--paper);
+            text-align: center;
+            background-color: var(--void);
+            overflow: hidden;
+        }
+
+        .countdown-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(180deg, rgba(20, 8, 29, 0.56) 0%, rgba(44, 18, 62, 0.36) 50%, rgba(20, 8, 29, 0.68) 100%),
+                url('assets/twilight-clouds.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            z-index: 0;
+        }
+
+        .countdown-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--wv-parallax-photo, none) center/cover fixed no-repeat;
+            opacity: 0.18;
+            mix-blend-mode: soft-light;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .countdown-wrap .eyebrow {
+            color: var(--sunset-soft);
+        }
+
+        .countdown-wrap .head h2 {
+            color: #ffffff;
+            text-shadow: 0 6px 28px rgba(14, 4, 24, 0.45);
+        }
+
+        .countdown-wrap .head .sub {
+            color: rgba(242, 232, 252, 0.88);
+        }
+
+        #countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            max-width: 780px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .cd-box {
+            position: relative;
+            background: rgba(20, 8, 29, 0.56);
+            border: 1px solid rgba(243, 184, 108, 0.34);
+            border-radius: 22px;
+            padding: 1.55rem 0.6rem 1.3rem;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 22px 44px -16px rgba(10, 2, 18, 0.55);
+            overflow: hidden;
+        }
+
+        .cd-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 18%;
+            right: 18%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--sunset), transparent);
+        }
+
+        .cd-num {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(2.6rem, 7.5vw, 4.4rem);
+            line-height: 1;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cd-label {
+            margin-top: 0.5rem;
+            font-size: 0.64rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--sunset-soft);
+        }
+
+        /* =====================================================================
+           7. LOVE STORY (#story) — SIGNATURE HORIZONTAL TWILIGHT RAIL
+        ===================================================================== */
+        .story-wrap {
+            background:
+                radial-gradient(ellipse 70% 50% at 80% 15%, rgba(227, 140, 132, 0.16) 0%, transparent 62%),
+                linear-gradient(180deg, var(--void) 0%, var(--plum) 52%, var(--deep) 100%);
+            color: var(--paper);
+            padding: 6.5rem 0 7rem;
+        }
+
+        .story-wrap .eyebrow { color: var(--sunset-soft); }
+        .story-wrap .head h2 { color: #ffffff; }
+        .story-wrap .head .sub { color: var(--orchid); }
+
+        .rail-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-top: 1rem;
+            font-size: 0.68rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--sunset-soft);
+        }
+
+        .rail {
+            display: flex;
+            gap: 1.4rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 0.4rem max(1.4rem, calc((100vw - 1060px) / 2)) 1.8rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--sunset) rgba(255, 255, 255, 0.08);
+            position: relative;
+            z-index: 3;
+        }
+
+        .chapter {
+            flex: 0 0 min(360px, 84vw);
+            scroll-snap-align: start;
+            background: rgba(24, 9, 34, 0.72);
+            border: 1px solid rgba(243, 184, 108, 0.26);
+            border-radius: 24px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 24px 48px -20px rgba(8, 2, 14, 0.65);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chapter img {
+            aspect-ratio: 4 / 3;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .chapter-body {
+            padding: 1.65rem;
+            position: relative;
+        }
+
+        .chapter-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .chapter small {
+            display: inline-block;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--sunset-soft);
+        }
+
+        .chapter-no {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: 1.35rem;
+            color: rgba(243, 184, 108, 0.55);
+        }
+
+        .chapter h4 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 400;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 0.6rem;
+        }
+
+        .chapter p {
+            font-size: 0.9rem;
+            color: rgba(230, 218, 245, 0.82);
+            line-height: 1.72;
+        }
+
+        /* =====================================================================
+           8. GALERI (#galeri) — EDITORIAL ARCH MASONRY + TWILIGHT LIGHTBOX
+        ===================================================================== */
+        .masonry {
+            columns: 3;
+            column-gap: 16px;
+        }
+
+        .g-item {
+            break-inside: avoid;
+            margin-bottom: 16px;
+            border-radius: 18px;
+            overflow: hidden;
+            cursor: zoom-in;
+            background: var(--lilac);
+            border: 1px solid rgba(111, 64, 142, 0.16);
+            box-shadow: 0 14px 32px -18px rgba(30, 12, 43, 0.25);
+        }
+
+        .g-item:nth-child(3n+1) {
+            border-radius: 140px 140px 18px 18px;
+        }
+
+        .g-item img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.95s var(--ease);
+        }
+
+        .g-item:hover img {
+            transform: scale(1.06);
+        }
+
+        /* Lightbox */
+        .lb {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(18, 6, 26, 0.95);
+            backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .lb.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lb-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5rem 1.2rem;
+        }
+
+        #lb-img {
+            max-width: min(92vw, 920px);
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 14px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+            transition: opacity 0.22s ease;
+        }
+
+        .lb-btn {
+            position: fixed;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(243, 184, 108, 0.38);
+            background: rgba(30, 12, 43, 0.55);
+            color: var(--paper);
+            display: grid;
+            place-items: center;
+            z-index: 100000;
+            transition: all 0.25s ease;
+        }
+
+        .lb-btn:hover {
+            background: var(--sunset);
+            border-color: var(--sunset);
+            color: var(--deep);
+        }
+
+        .lb-prev { left: 1.1rem; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 1.1rem; top: 50%; transform: translateY(-50%); }
+        .lb-close { top: 1.2rem; right: 1.2rem; }
+
+        .lb-counter {
+            position: fixed;
+            top: 1.3rem;
+            left: 1.4rem;
+            padding: 0.36rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(250, 247, 253, 0.1);
+            border: 1px solid rgba(243, 184, 108, 0.35);
+            color: var(--sunset-soft);
+            font-size: 0.74rem;
+            letter-spacing: 0.2em;
+        }
+
+        /* =====================================================================
+           9. WEDDING GIFT (#gift) — FROSTED LILAC & VELVET DUSK CARDS
+        ===================================================================== */
+        #gift {
+            background: linear-gradient(180deg, var(--paper) 0%, var(--lilac) 100%);
+        }
+
+        .gift-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.6rem;
+        }
+
+        .gift-card {
+            flex: 1 1 295px;
+            max-width: 390px;
+            position: relative;
+            border-radius: 26px;
+            padding: 2.1rem 1.8rem;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(111, 64, 142, 0.2);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            transition: transform 0.45s var(--ease);
+        }
+
+        .gift-card:nth-child(even) {
+            background: linear-gradient(155deg, var(--plum) 0%, var(--deep) 100%);
+            border-color: rgba(243, 184, 108, 0.36);
+            color: var(--paper);
+        }
+
+        .gift-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .gift-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20%;
+            right: 20%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--sunset), var(--rose), transparent);
+        }
+
+        .gift-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .gift-head img {
+            height: 28px;
+            width: auto;
+            background: #ffffff;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .gift-head i {
+            color: var(--sunset);
+            font-size: 1.1rem;
+        }
+
+        .gift-number {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 2.15rem;
+            letter-spacing: 0.04em;
+            line-height: 1.15;
+            margin-bottom: 0.25rem;
+        }
+
+        .gift-owner {
+            font-size: 0.9rem;
+            opacity: 0.78;
+            margin-bottom: 1.4rem;
+        }
+
+        .gift-card:nth-child(even) .btn-line {
+            background: rgba(250, 247, 253, 0.1);
+            border-color: rgba(243, 184, 108, 0.45);
+            color: var(--sunset-soft);
+        }
+
+        .gift-card:nth-child(even) .btn-line:hover {
+            background: var(--sunset);
+            border-color: var(--sunset);
+            color: var(--deep);
+        }
+
+        /* =====================================================================
+           10. UCAPAN & DOA (#ucapan) — CLEAN 2-FIELD TWILIGHT GUESTBOOK
+        ===================================================================== */
+        #ucapan {
+            background: var(--lilac);
+            padding-bottom: 6.5rem;
+        }
+
+        .ucapan-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 1.6rem;
+            align-items: start;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(111, 64, 142, 0.16);
+            border-radius: 26px;
+            padding: 2.1rem 1.85rem;
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .panel h3 {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 2.1rem;
+            font-weight: 400;
+            color: var(--plum);
+            line-height: 1.05;
+            margin-bottom: 0.35rem;
+        }
+
+        .panel > p {
+            font-size: 0.88rem;
+            color: var(--mid);
+            margin-bottom: 1.4rem;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--plum-soft);
+            margin-bottom: 0.45rem;
+        }
+
+        .field {
+            width: 100%;
+            background: var(--paper);
+            border: 1px solid rgba(111, 64, 142, 0.22);
+            border-radius: 14px;
+            padding: 0.85rem 1.05rem;
+            margin-bottom: 1.1rem;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--ink);
+            outline: none;
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .field:focus {
+            border-color: var(--plum-soft);
+            box-shadow: 0 0 0 3px rgba(111, 64, 142, 0.12);
+        }
+
+        textarea.field {
+            min-height: 124px;
+            resize: vertical;
+        }
+
+        .ucapan-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            max-height: 390px;
+            overflow-y: auto;
+            padding-right: 0.35rem;
+        }
+
+        .ucapan-list::-webkit-scrollbar { width: 4px; }
+        .ucapan-list::-webkit-scrollbar-thumb { background: var(--orchid); border-radius: 4px; }
+
+        .wish {
+            display: grid;
+            grid-template-columns: 42px 1fr;
+            gap: 0.9rem;
+            padding: 1.05rem 1.1rem;
+            border-radius: 16px;
+            background: var(--paper);
+            border: 1px solid rgba(111, 64, 142, 0.12);
+        }
+
+        .wish-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--plum-mid), var(--rose));
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: 1.35rem;
+        }
+
+        .wish-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--plum);
+        }
+
+        .wish p {
+            margin-top: 0.22rem;
+            font-size: 0.88rem;
+            color: var(--mid);
+            line-height: 1.6;
+            white-space: pre-line;
+            word-break: break-word;
+        }
+
+        .ucapan-empty {
+            text-align: center;
+            padding: 2.6rem 1rem;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: var(--dim);
+        }
+
+        /* =====================================================================
+           11. CLOSING FOOTER (<footer>) — CINEMATIC TWILIGHT HORIZON
+        ===================================================================== */
+        footer {
+            position: relative;
+            min-height: 82svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--paper);
+            padding: 7.5rem 1.4rem 7rem;
+            background-color: var(--void);
+            background-image:
+                radial-gradient(ellipse 80% 48% at 50% 96%, rgba(243, 184, 108, 0.28) 0%, rgba(227, 140, 132, 0.16) 40%, transparent 72%),
+                linear-gradient(180deg, rgba(20, 8, 29, 0.72) 0%, rgba(44, 18, 62, 0.56) 50%, rgba(16, 6, 24, 0.92) 100%),
+                var(--wv-footer-photo, url('assets/twilight-clouds.jpg'));
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .footer-in {
+            position: relative;
+            z-index: 3;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .footer-photo {
+            width: 148px;
+            height: 184px;
+            margin: 0 auto 1.6rem;
+            padding: 6px;
+            border-radius: 90px 90px 18px 18px;
+            border: 1px solid rgba(243, 184, 108, 0.5);
+            background: rgba(250, 247, 253, 0.08);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 22px 44px rgba(10, 2, 18, 0.55);
+            overflow: hidden;
+        }
+
+        .footer-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 84px 84px 12px 12px;
+        }
+
+        .wassalam {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.18rem;
+            color: var(--sunset-soft);
+            margin-bottom: 0.45rem;
+        }
+
+        .footer-thanks {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-size: clamp(3.6rem, 13vw, 6.8rem);
+            line-height: 0.92;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .footer-note {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.12rem;
+            color: rgba(236, 224, 248, 0.86);
+            max-width: 44ch;
+            margin: 0 auto 1.8rem;
+            line-height: 1.65;
+        }
+
+        .footer-names {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(2.1rem, 6vw, 2.9rem);
+            color: var(--sunset-soft);
+            line-height: 1.1;
+        }
+
+        .footer-date {
+            font-size: 0.72rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--orchid);
+            margin-top: 0.45rem;
+        }
+
+        /* ── PROGRESS BAR, FLOATING DOCK & TOAST ── */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, var(--plum-soft), var(--rose), var(--sunset));
+            z-index: 1000;
+        }
+
+        .dock {
+            position: fixed;
+            left: 50%;
+            bottom: 16px;
+            transform: translate(-50%, 140%);
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 8px;
+            border-radius: 999px;
+            background: rgba(24, 9, 34, 0.86);
+            border: 1px solid rgba(243, 184, 108, 0.34);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 20px 44px -14px rgba(10, 2, 18, 0.75);
+            transition: transform 0.75s var(--ease);
+        }
+
+        .dock.show {
+            transform: translate(-50%, 0);
+        }
+
+        .dock a,
+        .dock button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--orchid);
+            border: none;
+            background: transparent;
+            font-size: 0.88rem;
+            transition: background 0.25s, color 0.25s, transform 0.25s;
+        }
+
+        .dock a:hover { color: #ffffff; }
+
+        .dock a.active {
+            background: linear-gradient(135deg, var(--sunset-soft), var(--sunset));
+            color: var(--deep);
+        }
+
+        .dock .sep {
+            width: 1px;
+            height: 20px;
+            margin: 0 3px;
+            background: rgba(250, 247, 253, 0.2);
+        }
+
+        #audioControl {
+            color: var(--sunset-soft);
+        }
+
+        #audioControl.playing i {
+            animation: spinSlow 5s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            to { transform: rotate(360deg); }
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            top: 22px;
+            transform: translate(-50%, -28px);
+            background: rgba(24, 9, 34, 0.94);
+            border: 1px solid rgba(243, 184, 108, 0.42);
+            color: var(--paper);
+            font-size: 0.82rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 999px;
+            box-shadow: 0 16px 36px rgba(10, 2, 18, 0.55);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s var(--ease);
+            z-index: 100001;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 860px) {
+            .section { padding: 4.8rem 0; }
+            .couple { grid-template-columns: 1fr; gap: 1.8rem; max-width: 430px; margin: 0 auto; }
+            .couple-beam { display: none; }
+            .acara { grid-template-columns: 1fr; gap: 2rem; }
+            .acara-side { position: static; padding: 1.8rem 1.4rem; }
+            .masonry { columns: 2; column-gap: 12px; }
+            .g-item { margin-bottom: 12px; }
+            .ucapan-grid { grid-template-columns: 1fr; }
+            .countdown-wrap::after { background-attachment: scroll; }
+        }
+
+        @media (max-width: 520px) {
+            #countdown { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+            .actions .btn { width: 100%; }
+            .panel { padding: 1.65rem 1.3rem; }
+            .lb-prev { left: 0.6rem; }
+            .lb-next { right: 0.6rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body class="locked">
-<audio src="../../asset/audio/audio.mp3" id="myAudio" loop></audio>
-<div class="progress" id="progress"></div>
-<div class="toast" id="toast"></div>
+    <audio src="../../asset/audio/audio.mp3" id="myAudio" loop preload="metadata"></audio>
+    <div class="progress" id="progress"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- COVER -->
-<div id="cover">
-  <div class="curtain l"></div><div class="curtain r"></div>
-  <div class="cover-in">
-    <small>Undangan pernikahan</small>
-    <div class="cover-names">Unnamed<span>&amp;</span>Unnamed</div>
-    <div class="cover-guest">
-      <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
-      <div id="guest-name">Tamu Undangan</div>
-      <p class="cover-hint">Mohon maaf apabila ada kesalahan penulisan nama &amp; gelar</p>
-    </div>
-    <button class="btn btn-saf" id="btn-open" onclick="openInvitation()"><i class="fas fa-envelope-open"></i> Buka Undangan</button>
-  </div>
-</div>
+    <!-- ================= 1. SPLIT VELVET TWILIGHT CURTAIN COVER ================= -->
+    <div id="cover" style="--bgi:none">
+        <div class="curtain l"><div class="curtain-bg"></div></div>
+        <div class="curtain r"><div class="curtain-bg"></div></div>
+        <div class="curtain-slit" aria-hidden="true"></div>
+        <div class="stars" data-stars="26"></div>
 
-<main>
-<!-- HERO -->
-<header class="hero" id="home">
-  <div class="container hero-top"><span>The Wedding Of</span><span>Lokasi belum diisi</span></div>
-  <div class="container" data-aos="fade-up" data-aos-duration="1400">
-    <h1 class="hero-names"><span class="a">Unnamed</span><span class="amp">&amp;</span><span class="b">Unnamed</span></h1>
-  </div>
-  <div class="container hero-bot">
-    <div class="hero-date">Minggu, <b>Tanggal belum diatur</b></div>
-    <a class="btn btn-saf" id="btn-calendar-hero" target="_blank" rel="noopener"><i class="far fa-calendar-plus"></i> Save The Date</a>
-  </div>
-</header>
+        <div class="cover-in">
+            <div class="cover-crest" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18.5 14.5A7.5 7.5 0 0 1 9.5 5.5a7.5 7.5 0 1 0 9 9Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M17 4.5v3M15.5 6h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                </svg>
+            </div>
+            <span class="cover-kicker">Undangan Pernikahan</span>
+            <div class="cover-names">Unnamed <em>&amp;</em> Unnamed</div>
 
-<!-- AYAT -->
-<section class="section ayat">
-  <div class="container" style="max-width:780px" data-aos="fade-up" data-aos-duration="1200">
-    <p class="arabic">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
-    <p class="ayat-quote">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
-    <p class="ayat-src">Q.S. Ar-Rum: 21</p>
-  </div>
-</section>
+            <div class="cover-guest">
+                <small>Kepada Yth.</small>
+                <div id="guest-name">Bapak / Ibu / Saudara/i</div>
+            </div>
 
-<!-- MEMPELAI -->
-<section class="section" id="mempelai">
-  <div class="container">
-    <div class="head c" data-aos="fade-up">
-      <h2>Sang Mempelai</h2>
-      <p class="sub">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
-    </div>
-    <div class="couple">
-      <article class="person" data-aos="fade-up" data-aos-duration="1200">
-        <div class="person-photo"><img src="../../asset/img/crop1.jpeg" alt="Unnamed (Mempelai Wanita)"></div>
-        <div class="person-info">
-          <h3>Unnamed (Mempelai Wanita)</h3>
-          <p>Info orang tua mempelai wanita belum diisi</p>
+            <button type="button" class="btn btn-sunset" id="btn-open" onclick="openInvitation()">
+                <i class="fas fa-envelope-open"></i>
+                <span>Buka Undangan</span>
+            </button>
         </div>
-      </article>
-      <article class="person" data-aos="fade-up" data-aos-duration="1200" data-aos-delay="150">
-        <div class="person-photo"><img src="../../asset/img/crop2.jpeg" alt="Unnamed (Mempelai Pria)"></div>
-        <div class="person-info">
-          <h3>Unnamed (Mempelai Pria)</h3>
-          <p>Info orang tua mempelai pria belum diisi</p>
+    </div>
+
+    <main>
+        <!-- ================= 2. HERO (CINEMATIC TWILIGHT) ================= -->
+        <header class="hero" id="home">
+            <div class="stars" data-stars="18"></div>
+
+            <div class="container hero-top">
+                <span>The Wedding Of</span>
+                <span>Lokasi belum diisi</span>
+            </div>
+
+            <div class="container hero-center rv">
+                <h1 class="hero-names">
+                    <span class="a">Unnamed</span>
+                    <span class="amp">&amp;</span>
+                    <span class="b">Unnamed</span>
+                </h1>
+            </div>
+
+            <div class="container hero-bot">
+                <div class="hero-date">
+                    <span>Tanggal</span>
+                    <span class="sep">·</span>
+                    <b>--.--.----</b>
+                </div>
+                <a class="btn btn-sunset" id="btn-calendar-hero" href="#acara" target="_blank" rel="noopener">
+                    <i class="far fa-calendar-plus"></i>
+                    <span>Save The Date</span>
+                </a>
+            </div>
+
+            <div class="horizon-curve horizon-bottom" aria-hidden="true">
+                <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+                    <path fill="#faf7fd" d="M0,68 L0,52 Q720,4 1440,52 L1440,68 Z" />
+                    <path fill="none" stroke="rgba(243,184,108,0.48)" stroke-width="1.4" d="M0,48 Q720,0 1440,48" />
+                </svg>
+            </div>
+        </header>
+
+        <!-- ================= 3. AYAT / KUTIPAN ================= -->
+        <section class="section ayat-section">
+            <div class="container narrow">
+                <div class="ayat-card rv">
+                    <p class="arabic">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+                    <div class="dusk-div">
+                        <span></span>
+                        <i class="fas fa-star-and-crescent"></i>
+                        <span></span>
+                    </div>
+                    <p class="ayat-quote">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+                    <p class="ayat-src">Q.S. Ar-Rum : 21</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. MEMPELAI ================= -->
+        <section class="section" id="mempelai">
+            <div class="container">
+                <div class="salam-wrap rv">
+                    <span class="eyebrow">Sang Mempelai</span>
+                    <div class="salam">Assalamu'alaikum Wr. Wb.</div>
+                    <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+                </div>
+
+                <div class="couple rv">
+                    <article class="person">
+                        <div class="person-photo">
+                            <img src="../../asset/img/crop1.jpeg" alt="Mempelai Wanita">
+                        </div>
+                        <div class="person-info">
+                            <span class="person-role">The Bride</span>
+                            <h3>Unnamed (Mempelai Wanita)</h3>
+                            <p>Info orang tua mempelai wanita belum diisi</p>
+                        </div>
+                    </article>
+
+                    <div class="couple-center" aria-hidden="true">
+                        <div class="couple-beam"></div>
+                        <div class="couple-crest">&amp;</div>
+                        <div class="couple-beam"></div>
+                    </div>
+
+                    <article class="person">
+                        <div class="person-photo">
+                            <img src="../../asset/img/crop2.jpeg" alt="Mempelai Pria">
+                        </div>
+                        <div class="person-info">
+                            <span class="person-role">The Groom</span>
+                            <h3>Unnamed (Mempelai Pria)</h3>
+                            <p>Info orang tua mempelai pria belum diisi</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. RANGKAIAN ACARA ================= -->
+        <section class="section" id="acara">
+            <div class="container acara">
+                <div class="acara-side rv">
+                    <div class="acara-side-kicker">Save The Date</div>
+                    <div class="big-date">--</div>
+                    <div class="m">Tanggal,<br>Bulan <i>Tahun</i></div>
+                </div>
+
+                <div class="rv">
+                    <div class="head" style="margin-bottom:2rem;">
+                        <span class="eyebrow">Jadwal &amp; Lokasi</span>
+                        <h2>Rangkaian Acara</h2>
+                    </div>
+
+                    <div class="event-list">
+                        <div class="event-card">
+                            <h4>Akad Nikah</h4>
+                            <div class="event-day">Tanggal belum diatur</div>
+                            <span class="event-time">08:00 WIB — 10:00 WIB</span>
+                        </div>
+                        <div class="event-card">
+                            <h4>Resepsi</h4>
+                            <div class="event-day">Tanggal belum diatur</div>
+                            <span class="event-time">11:00 WIB — Selesai</span>
+                        </div>
+                    </div>
+
+                    <div class="addr">
+                        <i class="fas fa-location-dot"></i>
+                        <p>Lokasi acara belum diisi</p>
+                    </div>
+
+                    <div class="actions">
+                        <a href="#acara" target="_blank" rel="noopener" class="btn btn-plum" id="btn-maps">
+                            <i class="fas fa-map-location-dot"></i>
+                            <span>Petunjuk Lokasi</span>
+                        </a>
+                        <a class="btn btn-line" id="btn-calendar" href="#acara" target="_blank" rel="noopener">
+                            <i class="far fa-calendar-plus"></i>
+                            <span>Simpan Kalender</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. COUNTDOWN (LEMBAYUNG SENJA CLOUDSCAPE) ================= -->
+        <section class="countdown-wrap" id="countdown-section">
+            <div class="horizon-curve horizon-top" aria-hidden="true">
+                <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+                    <path fill="#faf7fd" d="M0,0 L1440,0 L1440,14 Q720,64 0,14 Z" />
+                    <path fill="none" stroke="rgba(243,184,108,0.45)" stroke-width="1.4" d="M0,18 Q720,68 1440,18" />
+                </svg>
+            </div>
+
+            <div class="stars" data-stars="22"></div>
+
+            <div class="container rv">
+                <div class="head c" style="margin-bottom:2.8rem;">
+                    <span class="eyebrow">Menuju Hari Bahagia</span>
+                    <h2>Hitung Mundur</h2>
+                    <p class="sub">Siang dan malam berganti menuju senja terindah, kami nantikan kehadiran Anda menjadi saksi ikrar suci kami.</p>
+                </div>
+
+                <div id="countdown">
+                    <div class="cd-box">
+                        <div class="cd-num" id="cd-days">00</div>
+                        <div class="cd-label">Hari</div>
+                    </div>
+                    <div class="cd-box">
+                        <div class="cd-num" id="cd-hours">00</div>
+                        <div class="cd-label">Jam</div>
+                    </div>
+                    <div class="cd-box">
+                        <div class="cd-num" id="cd-min">00</div>
+                        <div class="cd-label">Menit</div>
+                    </div>
+                    <div class="cd-box">
+                        <div class="cd-num" id="cd-sec">00</div>
+                        <div class="cd-label">Detik</div>
+                    </div>
+                </div>
+
+                <a class="btn btn-sunset" id="btn-calendar-cd" href="#acara" target="_blank" rel="noopener">
+                    <i class="far fa-bell"></i>
+                    <span>Ingatkan Saya</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ================= 7. LOVE STORY (HORIZONTAL TWILIGHT RAIL) ================= -->
+        <section class="section story-wrap" id="story">
+            <div class="stars" data-stars="16"></div>
+
+            <div class="container head rv">
+                <span class="eyebrow">Our Journey</span>
+                <h2>Kisah Cinta Kami</h2>
+                <p class="sub">Setiap senja yang membawa langkah kami menuju satu tujuan.</p>
+                <span class="rail-hint"><i class="fas fa-arrow-right-long"></i> Geser untuk membaca</span>
+            </div>
+
+            <div class="rail rv">
+                <article class="chapter">
+                    <img src="../../asset/img/pre2.jpeg" alt="Awal bertemu" loading="lazy">
+                    <div class="chapter-body">
+                        <div class="chapter-head">
+                            <small>Bab Satu</small>
+                            <span class="chapter-no">01</span>
+                        </div>
+                        <h4>Awal Bertemu</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                </article>
+                <article class="chapter">
+                    <img src="../../asset/img/pre4.jpeg" alt="Menyatakan cinta" loading="lazy">
+                    <div class="chapter-body">
+                        <div class="chapter-head">
+                            <small>Bab Dua</small>
+                            <span class="chapter-no">02</span>
+                        </div>
+                        <h4>Menyatakan Cinta</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                </article>
+                <article class="chapter">
+                    <img src="../../asset/img/pre7.jpeg" alt="Lamaran" loading="lazy">
+                    <div class="chapter-body">
+                        <div class="chapter-head">
+                            <small>Bab Tiga</small>
+                            <span class="chapter-no">03</span>
+                        </div>
+                        <h4>Lamaran</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="horizon-curve horizon-bottom" aria-hidden="true">
+                <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+                    <path fill="#faf7fd" d="M0,68 L0,52 Q720,4 1440,52 L1440,68 Z" />
+                    <path fill="none" stroke="rgba(243,184,108,0.42)" stroke-width="1.4" d="M0,48 Q720,0 1440,48" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- ================= 8. GALERI KENANGAN ================= -->
+        <section class="section" id="galeri">
+            <div class="container">
+                <div class="head c rv">
+                    <span class="eyebrow">Moments</span>
+                    <h2>Galeri Kenangan</h2>
+                    <p class="sub">Potongan cerita yang kami abadikan bersama.</p>
+                </div>
+
+                <div class="masonry rv" id="gallery">
+                    <div class="g-item" onclick="openLb(0)"><img src="../../asset/img/pre1.jpeg" alt="Galeri 1" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(1)"><img src="../../asset/img/pre3.jpeg" alt="Galeri 2" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(2)"><img src="../../asset/img/pre6.jpeg" alt="Galeri 3" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(3)"><img src="../../asset/img/pre8.jpeg" alt="Galeri 4" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(4)"><img src="../../asset/img/pre2.jpeg" alt="Galeri 5" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(5)"><img src="../../asset/img/pre4.jpeg" alt="Galeri 6" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIGHTBOX -->
+        <div class="lb" id="lb-backdrop" onclick="closeLbOutside(event)">
+            <div class="lb-inner"><img id="lb-img" src="" alt="Foto galeri"></div>
+            <span class="lb-counter" id="lb-counter">01 / 06</span>
+            <button type="button" class="lb-btn lb-close" onclick="closeLb()" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
+            <button type="button" class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Sebelumnya"><i class="fas fa-arrow-left"></i></button>
+            <button type="button" class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Berikutnya"><i class="fas fa-arrow-right"></i></button>
         </div>
-      </article>
-    </div>
-  </div>
-</section>
 
-<!-- ACARA -->
-<section class="section" id="acara" style="padding-top:2rem">
-  <div class="container acara">
-    <div class="acara-side" data-aos="fade-right">
-      <div class="big-date">14</div>
-      <div class="m">Minggu,<br>Juni <i>2026</i></div>
-    </div>
-    <div data-aos="fade-up" data-aos-duration="1200">
-      <h2 style="margin-bottom:2rem">Rangkaian Acara</h2>
-      <div class="ev"><time>08.00</time><div><h4>Akad Nikah</h4><span>WIB — Selesai</span></div></div>
-      <div class="ev"><time>11.00</time><div><h4>Resepsi</h4><span>WIB — Selesai</span></div></div>
-      <div class="addr">
-        <i class="fas fa-location-dot"></i>
-        <p>Lokasi acara belum diisi</p>
-      </div>
-      <div class="actions">
-        <a href="#acara" target="_blank" rel="noopener" class="btn btn-plum" id="btn-maps"><i class="fas fa-map-location-dot"></i> Petunjuk Lokasi</a>
-        <a class="btn btn-line" id="btn-calendar" target="_blank" rel="noopener"><i class="far fa-calendar-plus"></i> Simpan ke Kalender</a>
-      </div>
-    </div>
-  </div>
-</section>
+        <!-- ================= 9. TANDA KASIH ================= -->
+        <section class="section" id="gift">
+            <div class="container">
+                <div class="head c rv">
+                    <span class="eyebrow">Amplop Digital</span>
+                    <h2>Tanda Kasih</h2>
+                    <p class="sub">Doa restu Anda merupakan karunia terindah bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:</p>
+                </div>
 
-<!-- LOVE STORY -->
-<section class="section story-wrap" id="story">
-  <div class="container head" data-aos="fade-up">
-    <h2>Kisah Cinta Kami</h2>
-    <p class="sub">Perjalanan dua hati menuju satu tujuan.</p>
-    <p class="rail-hint"><i class="fas fa-arrow-right-long"></i> Geser untuk membaca</p>
-  </div>
-  <div class="rail" data-aos="fade-up">
-    <article class="chapter">
-      <img src="../../asset/img/pre2.jpeg" alt="Awal bertemu" loading="lazy">
-      <div><small>Bab satu</small><h4>Awal Bertemu</h4>
-        <p>Cerita perjalanan cinta belum diisi.</p></div>
-    </article>
-    <article class="chapter">
-      <img src="../../asset/img/pre4.jpeg" alt="Menyatakan cinta" loading="lazy">
-      <div><small>Bab dua</small><h4>Menyatakan Cinta</h4>
-        <p>Cerita perjalanan cinta belum diisi.</p></div>
-    </article>
-    <article class="chapter">
-      <img src="../../asset/img/pre7.jpeg" alt="Lamaran" loading="lazy">
-      <div><small>Bab tiga, Januari 2026</small><h4>Lamaran</h4>
-        <p>Cerita perjalanan cinta belum diisi.</p></div>
-    </article>
-  </div>
-</section>
+                <div class="gift-grid rv">
+                    <div class="gift-card">
+                        <div class="gift-head">
+                            <img src="../../asset/img/bca.png" alt="BCA">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="gift-number">Nomor rekening belum diisi</div>
+                        <div class="gift-owner">a.n. Unnamed (Mempelai Wanita)</div>
+                        <button type="button" class="btn btn-line btn-sm" onclick="copyText('', this)">
+                            <i class="far fa-copy"></i>
+                            <span>Salin Nomor</span>
+                        </button>
+                    </div>
 
-<!-- GALLERY -->
-<section class="section" id="galeri">
-  <div class="container">
-    <div class="head c" data-aos="fade-up">
-      <h2>Galeri Kenangan</h2>
-      <p class="sub">Potongan cerita yang kami abadikan bersama.</p>
-    </div>
-    <div class="masonry" id="gallery" data-aos="fade-up" data-aos-duration="1000"></div>
-  </div>
-</section>
+                    <div class="gift-card">
+                        <div class="gift-head">
+                            <img src="../../asset/img/bca.png" alt="BCA">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="gift-number">Nomor rekening belum diisi</div>
+                        <div class="gift-owner">a.n. Unnamed (Mempelai Pria)</div>
+                        <button type="button" class="btn btn-line btn-sm" onclick="copyText('', this)">
+                            <i class="far fa-copy"></i>
+                            <span>Salin Nomor</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<div class="lb" id="lb-backdrop" onclick="closeLbOutside(event)">
-  <div class="lb-inner"><img id="lb-img" src="" alt="Foto galeri"></div>
-  <span class="lb-counter" id="lb-counter">1 / 8</span>
-  <button class="lb-btn lb-close" onclick="closeLb()" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
-  <button class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Sebelumnya"><i class="fas fa-arrow-left"></i></button>
-  <button class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Berikutnya"><i class="fas fa-arrow-right"></i></button>
-  <div class="lb-strip" id="lb-strip"></div>
-</div>
+        <!-- ================= 10. UCAPAN & DOA ================= -->
+        <section class="section" id="ucapan">
+            <div class="container">
+                <div class="head c rv">
+                    <span class="eyebrow">Wishes</span>
+                    <h2>Ucapan &amp; Doa</h2>
+                    <p class="sub">Titipkan doa hangat dan pesan terbaik untuk perjalanan baru kami.</p>
+                </div>
 
-<!-- COUNTDOWN -->
-<section class="section countdown-wrap" id="countdown-section">
-  <div class="container" data-aos="fade-up">
-    <div class="head c" style="margin-bottom:3.5rem">
-      <h2>Hitung Mundur</h2>
-      <p class="sub">Siang dan malam berganti, kami nantikan kehadiran Anda menjadi saksi ikrar suci kami.</p>
-    </div>
-    <div id="countdown">
-      <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Hari</div></div>
-      <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Jam</div></div>
-      <div class="cd-box"><div class="cd-num" id="cd-min">00</div><div class="cd-label">Menit</div></div>
-      <div class="cd-box"><div class="cd-num" id="cd-sec">00</div><div class="cd-label">Detik</div></div>
-    </div>
-    <a class="btn btn-line" id="btn-calendar-cd" target="_blank" rel="noopener"><i class="far fa-bell"></i> Ingatkan Saya</a>
-  </div>
-</section>
+                <div class="ucapan-grid rv">
+                    <div class="panel">
+                        <h3>Kirim Ucapan</h3>
+                        <p>Untaian doa Anda menjadi berkah bagi kami berdua.</p>
+                        <label class="field-label" for="uc-name">Nama</label>
+                        <input type="text" class="field" id="uc-name" placeholder="Nama lengkap Anda..." maxlength="60">
+                        <label class="field-label" for="uc-msg">Ucapan &amp; Doa</label>
+                        <textarea class="field" id="uc-msg" placeholder="Tulis ucapan dan doa terbaikmu..." maxlength="400"></textarea>
+                        <button type="button" class="btn btn-plum" id="btn-kirim" onclick="kirimUcapan()" style="width:100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Kirim Ucapan</span>
+                        </button>
+                    </div>
 
-<!-- GIFT -->
-<section class="section" id="gift">
-  <div class="container">
-    <div class="head c" data-aos="fade-up">
-      <h2>Tanda Kasih</h2>
-      <p class="sub">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya melalui:</p>
-    </div>
-    <div class="gift-grid" data-aos="fade-up" data-aos-delay="100">
-      <div class="gift-card">
-        <div class="gift-head"><img src="../../asset/img/bca.png" alt="BCA"><i class="fas fa-gift"></i></div>
-        <div class="gift-number">Nomor rekening belum diisi</div>
-        <div class="gift-owner">a.n. Unnamed (Mempelai Wanita)</div>
-        <button class="btn btn-line btn-sm" id="copy-bride" onclick="copyText('Nomor rekening belum diisi', this)"><i class="far fa-copy"></i> Salin Nomor</button>
-      </div>
-      <div class="gift-card">
-        <div class="gift-head"><img src="../../asset/img/bca.png" alt="BCA"><i class="fas fa-gift"></i></div>
-        <div class="gift-number">Nomor rekening belum diisi</div>
-        <div class="gift-owner">a.n. Unnamed (Mempelai Pria)</div>
-        <button class="btn btn-line btn-sm" id="copy-groom" onclick="copyText('Nomor rekening belum diisi', this)"><i class="far fa-copy"></i> Salin Nomor</button>
-      </div>
-    </div>
-  </div>
-</section>
+                    <div class="panel">
+                        <h3>Ucapan Tamu</h3>
+                        <p>Doa-doa indah dari keluarga dan sahabat tersayang.</p>
+                        <div class="ucapan-list" id="ucapan-list">
+                            <div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Jadilah yang pertama mengirimkan doa terbaik!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
-<!-- FAQ -->
-<section class="section faq-wrap" id="faq">
-  <div class="container" style="max-width:780px">
-    <div class="head" data-aos="fade-up"><h2>Informasi Tambahan</h2></div>
-    <div data-aos="fade-up">
-      <details name="faq" id="faq-1">
-        <summary>Apakah tersedia area parkir?</summary>
-        <p>Ya, tempat kami memiliki area parkir yang cukup luas untuk mobil dan motor, serta dibantu petugas parkir di lokasi.</p>
-      </details>
-      <details name="faq" id="faq-2">
-        <summary>Apakah ada ketentuan pakaian?</summary>
-        <p>Untuk keselarasan acara, kami merekomendasikan pakaian bernuansa ungu, lilac, plum, atau warna netral yang senada.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- UCAPAN -->
-<section class="section" id="ucapan">
-  <div class="container">
-    <div class="head c" data-aos="fade-up">
-      <h2>Ucapan &amp; Doa</h2>
-      <p class="sub">Sampaikan doa dan ucapan terbaik untuk kami.</p>
-    </div>
-    <div class="ucapan-grid">
-      <div class="panel" data-aos="fade-up">
-        <h3>Kirim Ucapan</h3>
-        <p>Konfirmasi kehadiran sekaligus titipkan doa terbaikmu.</p>
-        <label class="field-label" for="uc-name">Nama</label>
-        <input type="text" class="field" id="uc-name" placeholder="Nama kamu" maxlength="60">
-        <span class="field-label">Kehadiran</span>
-        <div class="attend-opts">
-          <input type="radio" name="attend" id="att-hadir" value="hadir"><label for="att-hadir"><i class="fas fa-check"></i>Hadir</label>
-          <input type="radio" name="attend" id="att-mungkin" value="mungkin"><label for="att-mungkin"><i class="fas fa-question"></i>Mungkin</label>
-          <input type="radio" name="attend" id="att-tidak" value="tidak"><label for="att-tidak"><i class="fas fa-xmark"></i>Tidak</label>
+    <!-- ================= 11. CLOSING FOOTER ================= -->
+    <footer>
+        <div class="horizon-curve horizon-top" aria-hidden="true">
+            <svg viewBox="0 0 1440 68" preserveAspectRatio="none">
+                <path fill="#f2ebf8" d="M0,0 L1440,0 L1440,14 Q720,64 0,14 Z" />
+                <path fill="none" stroke="rgba(243,184,108,0.45)" stroke-width="1.4" d="M0,18 Q720,68 1440,18" />
+            </svg>
         </div>
 
-                        <label class="field-label" for="uc-msg">Ucapan</label>
-        <textarea class="field" id="uc-msg" placeholder="Tulis ucapan dan doa terbaikmu..." maxlength="300"></textarea>
-        <button class="btn btn-plum" id="btn-kirim" onclick="kirimUcapan()" style="width:100%"><i class="fas fa-paper-plane"></i> Kirim Ucapan</button>
-      </div>
-      <div class="panel" data-aos="fade-up" data-aos-delay="120">
-        <h3>Ucapan Tamu</h3>
-        <p>Doa-doa baik dari orang tersayang.</p>
-        <div class="stats">
-          <div class="stat"><b id="st-hadir">0</b><span>Hadir</span></div>
-          <div class="stat"><b id="st-mungkin">0</b><span>Mungkin</span></div>
-          <div class="stat"><b id="st-tidak">0</b><span>Tidak</span></div>
+        <div class="stars" data-stars="22"></div>
+
+        <div class="footer-in rv">
+            <div class="footer-photo">
+                <img src="../../asset/img/pre5.jpeg" alt="Unnamed &amp; Unnamed">
+            </div>
+            <div class="wassalam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</div>
+            <div class="footer-thanks">Terima Kasih</div>
+            <p class="footer-note">Atas kehadiran dan doa restu yang Bapak/Ibu/Saudara/i berikan, kami ucapkan terima kasih yang sebesar-besarnya.</p>
+            <div class="footer-names">Unnamed &amp; Unnamed</div>
+            <div class="footer-date">-- · -- · ----</div>
         </div>
-        <div class="ucapan-list" id="ucapan-list"><div class="ucapan-empty">Belum ada ucapan. Jadilah yang pertama!</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+    </footer>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container" data-aos="fade-up">
-    <div class="footer-thanks">Terima<br>Kasih</div>
-    <p>Atas kehadiran dan doa restu yang Bapak/Ibu/Saudara/i berikan, kami ucapkan terima kasih yang sebesar-besarnya.</p>
-    <div class="footer-names">Unnamed &amp; Unnamed</div>
-    <div class="footer-date">-- · -- · ----</div>
-  </div>
-</footer>
+    <!-- FLOATING TWILIGHT DOCK -->
+    <nav class="dock" id="dock" aria-label="Navigasi undangan">
+        <a href="#home" data-target="home" aria-label="Beranda"><i class="fas fa-house"></i></a>
+        <a href="#mempelai" data-target="mempelai" aria-label="Mempelai"><i class="fas fa-heart"></i></a>
+        <a href="#acara" data-target="acara" aria-label="Acara"><i class="far fa-calendar"></i></a>
+        <a href="#galeri" data-target="galeri" aria-label="Galeri"><i class="far fa-images"></i></a>
+        <a href="#ucapan" data-target="ucapan" aria-label="Ucapan"><i class="far fa-comment-dots"></i></a>
+        <span class="sep"></span>
+        <button type="button" id="audioControl" onclick="toggleAudio()" aria-label="Putar / jeda musik">
+            <i class="fas fa-compact-disc"></i>
+        </button>
+    </nav>
 
-<!-- DOCK -->
-<nav class="dock" id="dock" aria-label="Navigasi undangan">
-  <a href="#home" data-target="home" aria-label="Beranda"><i class="fas fa-house"></i></a>
-  <a href="#mempelai" data-target="mempelai" aria-label="Mempelai"><i class="fas fa-heart"></i></a>
-  <a href="#acara" data-target="acara" aria-label="Acara"><i class="far fa-calendar"></i></a>
-  <a href="#galeri" data-target="galeri" aria-label="Galeri"><i class="far fa-images"></i></a>
-  <a href="#ucapan" data-target="ucapan" aria-label="Ucapan"><i class="far fa-comment-dots"></i></a>
-  <span class="sep"></span>
-  <button id="audioControl" onclick="toggleAudio()" aria-label="Putar / jeda musik"><i class="fas fa-compact-disc"></i></button>
-</nav>
+    <script>
+        var CONFIG = {
+            couple: 'Unnamed & Unnamed',
+            audioStart: 0,
+            gallery: [
+                '../../asset/img/pre1.jpeg',
+                '../../asset/img/pre3.jpeg',
+                '../../asset/img/pre6.jpeg',
+                '../../asset/img/pre8.jpeg',
+                '../../asset/img/pre2.jpeg',
+                '../../asset/img/pre4.jpeg'
+            ]
+        };
 
-<script>
-/* CONFIG — ubah data di sini untuk klien lain */
-const CONFIG = {
-  couple: 'Unnamed &amp; Unnamed',
-  eventStart: '2026-06-14T08:00:00+07:00',
-  eventEnd: '2026-06-14T14:00:00+07:00',
-  location: 'Lokasi acara belum diisi',
-  apiUrl: '',
-  audioStart: 60,
-  gallery: ['pre1','pre3','pre6','pre8','pre2','pre4','pre7','pre9'].map(n => '../../asset/img/' + n + '.jpeg')
-};
-const $ = id => document.getElementById(id);
+        var params = new URLSearchParams(window.location.search);
+        var toName = params.get('to');
+        var guestEl = document.getElementById('guest-name');
+        if (toName && guestEl) {
+            guestEl.textContent = toName;
+        }
 
-const toName = new URLSearchParams(location.search).get('to');
-if (toName) $('guest-name').textContent = toName;
+        /* Spawn delicate twilight stars */
+        (function initStars() {
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            document.querySelectorAll('[data-stars]').forEach(function (box) {
+                var count = parseInt(box.getAttribute('data-stars'), 10) || 18;
+                for (var i = 0; i < count; i++) {
+                    var el = document.createElement('span');
+                    el.className = 'star';
+                    var size = (2.2 + Math.random() * 3.4).toFixed(1) + 'px';
+                    el.style.width = size;
+                    el.style.height = size;
+                    el.style.left = (Math.random() * 98).toFixed(1) + '%';
+                    el.style.top = (4 + Math.random() * 62).toFixed(1) + '%';
+                    el.style.animationDuration = (3.2 + Math.random() * 4.5).toFixed(1) + 's';
+                    el.style.animationDelay = (-Math.random() * 6).toFixed(1) + 's';
+                    box.appendChild(el);
+                }
+            });
+        })();
 
-(function () {
-  const fmt = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + '&text=' + encodeURIComponent('Pernikahan ' + CONFIG.couple)
-    + '&dates=' + fmt(CONFIG.eventStart) + '/' + fmt(CONFIG.eventEnd)
-    + '&details=' + encodeURIComponent('Akad 08.00 WIB · Resepsi 11.00 WIB')
-    + '&location=' + encodeURIComponent(CONFIG.location);
-  ['btn-calendar', 'btn-calendar-hero', 'btn-calendar-cd'].forEach(id => $(id).href = url);
-})();
+        var toastTimer = null;
+        function showToast(msg) {
+            var el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                el.classList.remove('show');
+            }, 2500);
+        }
 
-/* Open invitation + audio */
-let isPlaying = false, opened = false;
-function openInvitation() {
-  if (opened) return;
-  opened = true;
-  const audio = $('myAudio');
-  audio.currentTime = CONFIG.audioStart;
-  audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
-  $('cover').classList.add('gone');
-  document.body.classList.remove('locked');
-  window.scrollTo(0, 0);
-  $('dock').classList.add('show');
-  setTimeout(() => AOS.refresh(), 300);
-}
-function setPlaying(s) {
-  isPlaying = s;
-  const c = $('audioControl');
-  c.classList.toggle('playing', s);
-  c.innerHTML = s ? '<i class="fas fa-compact-disc"></i>' : '<i class="fas fa-volume-xmark"></i>';
-}
-function toggleAudio() {
-  const a = $('myAudio');
-  if (isPlaying) { a.pause(); setPlaying(false); } else { a.play(); setPlaying(true); }
-}
+        /* Split Curtain Reveal + Audio */
+        var isPlaying = false;
+        var opened = false;
+        function openInvitation() {
+            if (opened) return;
+            opened = true;
+            var cover = document.getElementById('cover');
+            var audio = document.getElementById('myAudio');
+            var dock = document.getElementById('dock');
 
-/* Progress + dock */
-addEventListener('scroll', () => {
-  const h = document.documentElement.scrollHeight - innerHeight;
-  $('progress').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
-}, { passive: true });
-const dockLinks = document.querySelectorAll('.dock a');
-const io = new IntersectionObserver(es => es.forEach(en => {
-  if (en.isIntersecting) dockLinks.forEach(a => a.classList.toggle('active', a.dataset.target === en.target.id));
-}), { rootMargin: '-45% 0px -50% 0px' });
-dockLinks.forEach(a => { const s = $(a.dataset.target); if (s) io.observe(s); });
+            document.body.classList.remove('locked');
+            if (cover) cover.classList.add('gone');
+            if (dock) dock.classList.add('show');
+            window.scrollTo(0, 0);
 
-/* Gallery + lightbox */
-const lbImages = CONFIG.gallery, lbEl = $('lb-backdrop');
-let lbCurrent = 0;
-lbImages.forEach((src, i) => {
-  const it = document.createElement('div');
-  it.className = 'g-item';
-  it.onclick = () => openLb(i);
-  it.innerHTML = '<img src="' + src + '" alt="Galeri ' + (i + 1) + '" loading="lazy">';
-  $('gallery').appendChild(it);
-  const d = document.createElement('span');
-  d.className = 'lb-dot' + (i === 0 ? ' active' : '');
-  d.onclick = e => { e.stopPropagation(); lbCurrent = i; updateLb(false); };
-  $('lb-strip').appendChild(d);
-});
-function openLb(i) { lbCurrent = i; lbEl.classList.add('active'); document.body.style.overflow = 'hidden'; updateLb(true); }
-function closeLb() { lbEl.classList.remove('active'); document.body.style.overflow = ''; }
-function closeLbOutside(e) { if (e.target === lbEl || e.target.classList.contains('lb-inner')) closeLb(); }
-function lbNav(d) { lbCurrent = (lbCurrent + d + lbImages.length) % lbImages.length; updateLb(false); }
-function updateLb(instant) {
-  const img = $('lb-img');
-  if (!instant) { img.style.opacity = '0'; img.style.transform = 'scale(.97)'; }
-  setTimeout(() => { img.src = lbImages[lbCurrent]; img.style.opacity = '1'; img.style.transform = 'scale(1)'; }, instant ? 0 : 200);
-  $('lb-counter').textContent = (lbCurrent + 1) + ' / ' + lbImages.length;
-  document.querySelectorAll('.lb-dot').forEach((d, i) => d.classList.toggle('active', i === lbCurrent));
-}
-let tx = 0;
-lbEl.addEventListener('touchstart', e => tx = e.changedTouches[0].screenX, { passive: true });
-lbEl.addEventListener('touchend', e => { const dx = e.changedTouches[0].screenX - tx; if (Math.abs(dx) > 50) lbNav(dx < 0 ? 1 : -1); }, { passive: true });
-document.addEventListener('keydown', e => {
-  if (!lbEl.classList.contains('active')) return;
-  if (e.key === 'ArrowRight') lbNav(1);
-  if (e.key === 'ArrowLeft') lbNav(-1);
-  if (e.key === 'Escape') closeLb();
-});
+            if (audio) {
+                try {
+                    if (CONFIG.audioStart > 0 && audio.duration > CONFIG.audioStart) {
+                        audio.currentTime = CONFIG.audioStart;
+                    }
+                    var p = audio.play();
+                    if (p && typeof p.then === 'function') {
+                        p.then(function () { setPlaying(true); }).catch(function () { setPlaying(false); });
+                    }
+                } catch (e) {
+                    setPlaying(false);
+                }
+            }
+        }
 
-/* Toast + copy */
-function showToast(m) {
-  const t = $('toast');
-  t.textContent = m; t.classList.add('show');
-  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2200);
-}
-function copyText(text, btn) {
-  const done = () => {
-    showToast('Nomor rekening berhasil disalin');
-    if (btn) {
-      const o = btn.innerHTML;
-      btn.classList.add('copied'); btn.innerHTML = '<i class="fas fa-check"></i> Tersalin';
-      setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = o; }, 2000);
-    }
-  };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
-  else {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
-  }
-}
+        function setPlaying(s) {
+            isPlaying = s;
+            var c = document.getElementById('audioControl');
+            if (!c) return;
+            c.classList.toggle('playing', s);
+            c.innerHTML = s ? '<i class="fas fa-compact-disc"></i>' : '<i class="fas fa-volume-xmark"></i>';
+        }
 
-/* Ucapan */
-const AVATAR_COLORS = ['#34183c', '#6b4a85', '#b9a3d4', '#c78a00', '#4d2b5c', '#8a6aa8'];
-const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        function toggleAudio() {
+            var audio = document.getElementById('myAudio');
+            if (!audio) return;
+            if (isPlaying) {
+                audio.pause();
+                setPlaying(false);
+            } else {
+                audio.play().then(function () { setPlaying(true); }).catch(function () {});
+            }
+        }
 
-function renderUcapan(data) {
-  const list = $('ucapan-list'), count = { hadir: 0, mungkin: 0, tidak: 0 };
-  if (!Array.isArray(data) || !data.length) {
-    list.innerHTML = '<div class="ucapan-empty">Belum ada ucapan. Jadilah yang pertama!</div>';
-  } else {
-    list.innerHTML = '';
-    data.forEach((u, idx) => {
-      const key = u.kehadiran === 'hadir' ? 'hadir' : u.kehadiran === 'mungkin' ? 'mungkin' : 'tidak';
-      count[key]++;
-      const label = { hadir: 'Hadir', mungkin: 'Mungkin Hadir', tidak: 'Tidak Hadir' }[key];
-      const initial = (String(u.nama || '?').trim()[0] || '?').toUpperCase();
-      const color = AVATAR_COLORS[initial.charCodeAt(0) % AVATAR_COLORS.length];
-      const el = document.createElement('div');
-      el.className = 'wish';
-      el.style.animationDelay = Math.min(idx * 0.05, 0.6) + 's';
-      el.innerHTML = '<div class="wish-avatar" style="background:' + color + '">' + escHtml(initial) + '</div>'
-        + '<div><div class="wish-head"><span class="wish-name">' + escHtml(u.nama) + '</span>'
-        + '<span class="wish-attend ' + key + '">' + label + '</span></div>'
-        + '<p>' + escHtml(u.pesan) + '</p></div>';
-      list.appendChild(el);
-    });
-  }
-  $('st-hadir').textContent = count.hadir;
-  $('st-mungkin').textContent = count.mungkin;
-  $('st-tidak').textContent = count.tidak;
-}
-async function fetchUcapan() {
-  try { renderUcapan(await (await fetch(CONFIG.apiUrl)).json()); }
-  catch (err) { console.error('Gagal mengambil ucapan:', err); }
-}
-async function kirimUcapan() {
-  const name = $('uc-name').value.trim(), att = document.querySelector('input[name="attend"]:checked'), msg = $('uc-msg').value.trim();
-  if (!name) return showToast('Mohon isi nama kamu dulu ya');
-  if (!att) return showToast('Mohon pilih konfirmasi kehadiran');
-  if (!msg) return showToast('Mohon tulis ucapannya dulu ya');
-  const btn = $('btn-kirim');
-  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
-  try {
-    const res = await fetch(CONFIG.apiUrl, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nama: name, kehadiran: att.value, pesan: msg })
-    });
-    if (res.ok) {
-      await fetchUcapan();
-      $('uc-name').value = ''; $('uc-msg').value = ''; att.checked = false;
-      $('ucapan-list').scrollTop = 0;
-      showToast('Terima kasih atas ucapan & doanya');
-    } else showToast('Gagal mengirim, coba lagi nanti');
-  } catch (err) { console.error(err); showToast('Terjadi kesalahan jaringan'); }
-  finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Ucapan'; }
-}
-if (toName) $('uc-name').value = toName;
-fetchUcapan();
+        /* Scroll Progress & Active Dock */
+        window.addEventListener('scroll', function () {
+            var h = document.documentElement.scrollHeight - window.innerHeight;
+            var p = document.getElementById('progress');
+            if (p) p.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+        }, { passive: true });
 
-/* Countdown */
-const target = new Date(CONFIG.eventStart).getTime();
-let cdTimer;
-function tick() {
-  const diff = target - Date.now();
-  if (diff < 0) {
-    $('countdown').innerHTML = '<p class="cd-done">Hari bahagia telah tiba</p>';
-    clearInterval(cdTimer); return;
-  }
-  const pad = n => String(n).padStart(2, '0');
-  $('cd-days').textContent = pad(Math.floor(diff / 86400000));
-  $('cd-hours').textContent = pad(Math.floor(diff % 86400000 / 3600000));
-  $('cd-min').textContent = pad(Math.floor(diff % 3600000 / 60000));
-  $('cd-sec').textContent = pad(Math.floor(diff % 60000 / 1000));
-}
-tick(); cdTimer = setInterval(tick, 1000);
-</script>
-<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-<script>AOS.init({ once: true, offset: 60, duration: 1000, easing: 'ease-out-cubic' });</script>
+        var dockLinks = document.querySelectorAll('.dock a');
+        if ('IntersectionObserver' in window) {
+            var dockIo = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (en.isIntersecting) {
+                        dockLinks.forEach(function (a) {
+                            a.classList.toggle('active', a.getAttribute('data-target') === en.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            dockLinks.forEach(function (a) {
+                var sec = document.getElementById(a.getAttribute('data-target'));
+                if (sec) dockIo.observe(sec);
+            });
+        }
+
+        /* Copy Gift */
+        function copyText(text, btn) {
+            if (!text) {
+                showToast('Nomor rekening belum tersedia');
+                return;
+            }
+            var done = function () {
+                showToast('Nomor rekening berhasil disalin');
+                if (btn) {
+                    var orig = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check"></i><span>Tersalin</span>';
+                    setTimeout(function () { btn.innerHTML = orig; }, 1800);
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function () {
+                    fallbackCopy(text);
+                    done();
+                });
+            } else {
+                fallbackCopy(text);
+                done();
+            }
+        }
+
+        function fallbackCopy(text) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+        }
+
+        /* Lightbox */
+        var lbCurrent = 0;
+        function openLb(idx) {
+            var list = CONFIG.gallery || [];
+            if (!list.length) return;
+            lbCurrent = ((idx % list.length) + list.length) % list.length;
+            var bd = document.getElementById('lb-backdrop');
+            if (bd) bd.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            updateLb(true);
+        }
+
+        function closeLb() {
+            var bd = document.getElementById('lb-backdrop');
+            if (bd) bd.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeLbOutside(e) {
+            if (e.target.id === 'lb-backdrop' || e.target.classList.contains('lb-inner')) {
+                closeLb();
+            }
+        }
+
+        function lbNav(dir) {
+            var list = CONFIG.gallery || [];
+            if (!list.length) return;
+            lbCurrent = (lbCurrent + dir + list.length) % list.length;
+            updateLb(false);
+        }
+
+        function updateLb(instant) {
+            var list = CONFIG.gallery || [];
+            var img = document.getElementById('lb-img');
+            var counter = document.getElementById('lb-counter');
+            if (!img || !list.length) return;
+            if (!instant) img.style.opacity = '0';
+            setTimeout(function () {
+                img.src = list[lbCurrent];
+                img.style.opacity = '1';
+            }, instant ? 0 : 140);
+            if (counter) {
+                counter.textContent = String(lbCurrent + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+            }
+        }
+
+        var touchStartX = 0;
+        var lbBackdrop = document.getElementById('lb-backdrop');
+        if (lbBackdrop) {
+            lbBackdrop.addEventListener('touchstart', function (e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            lbBackdrop.addEventListener('touchend', function (e) {
+                var dx = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(dx) > 50) lbNav(dx < 0 ? 1 : -1);
+            }, { passive: true });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (!lbBackdrop || !lbBackdrop.classList.contains('active')) return;
+            if (e.key === 'ArrowRight') lbNav(1);
+            if (e.key === 'ArrowLeft') lbNav(-1);
+            if (e.key === 'Escape') closeLb();
+        });
+
+        /* Ucapan & Doa */
+        function escHtml(s) {
+            return String(s || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderUcapan(data) {
+            var list = document.getElementById('ucapan-list');
+            if (!list) return;
+            if (!data || data.length === 0) {
+                list.innerHTML = '<div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Jadilah yang pertama mengirimkan doa terbaik!</div>';
+                return;
+            }
+            list.innerHTML = '';
+            data.forEach(function (u) {
+                var initial = (u.nama || '?').trim().charAt(0).toUpperCase();
+                var el = document.createElement('div');
+                el.className = 'wish';
+                el.innerHTML = '<div class="wish-avatar">' + escHtml(initial) + '</div>'
+                    + '<div><div class="wish-name">' + escHtml(u.nama) + '</div>'
+                    + '<p>' + escHtml(u.pesan) + '</p></div>';
+                list.appendChild(el);
+            });
+        }
+
+        var localWishes = [];
+        function kirimUcapan() {
+            var nameEl = document.getElementById('uc-name');
+            var msgEl = document.getElementById('uc-msg');
+            var nama = (nameEl && nameEl.value || '').trim();
+            var pesan = (msgEl && msgEl.value || '').trim();
+            if (!nama || !pesan) {
+                showToast('Mohon lengkapi nama dan ucapan');
+                return;
+            }
+            localWishes.unshift({ nama: nama, pesan: pesan });
+            renderUcapan(localWishes);
+            if (nameEl) nameEl.value = '';
+            if (msgEl) msgEl.value = '';
+            showToast('Terima kasih atas ucapan & doanya');
+        }
+
+        /* Scroll Reveal Observer */
+        (function () {
+            var els = document.querySelectorAll('.rv');
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                els.forEach(function (el) { io.observe(el); });
+            } else {
+                els.forEach(function (el) { el.classList.add('in'); });
+            }
+        })();
+    </script>
 </body>
+
 </html>

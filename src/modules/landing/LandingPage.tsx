@@ -220,8 +220,10 @@ export default function LandingPage() {
       const matchQuery =
         !q ||
         t.title.toLowerCase().includes(q) ||
+        t.tagline.toLowerCase().includes(q) ||
         t.categoryName.toLowerCase().includes(q) ||
-        (t.tag || "").toLowerCase().includes(q)
+        (t.tag || "").toLowerCase().includes(q) ||
+        (t.tags || []).some((tg) => tg.toLowerCase().includes(q))
       return matchCat && matchQuery
     })
   }, [themes, themeCat, themeSearch])

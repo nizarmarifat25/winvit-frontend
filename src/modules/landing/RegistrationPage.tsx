@@ -1,6 +1,15 @@
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useMemo, useRef } from "react"
 import { Link, useLocation, useSearchParams } from "react-router-dom"
-import { ArrowLeft, ArrowRight, CheckCircle2, Loader2 } from "lucide-react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Loader2,
+  Search,
+  X,
+} from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { getPublicThemesApi, placeOrderApi } from "@/lib/api"
@@ -22,6 +31,11 @@ export default function RegistrationPage() {
   const [apiThemes, setApiThemes] = useState<PublicThemeItem[]>([])
   const [loadingThemes, setLoadingThemes] = useState(true)
   const [selectedThemeId, setSelectedThemeId] = useState("")
+  const [themeDropdownOpen, setThemeDropdownOpen] = useState(false)
+  const [themeQuery, setThemeQuery] = useState("")
+  const [highlightedIndex, setHighlightedIndex] = useState(0)
+  const themePickerRef = useRef<HTMLDivElement>(null)
+  const themeSearchInputRef = useRef<HTMLInputElement>(null)
   const [customerName, setCustomerName] = useState("")
   const [email, setEmail] = useState("")
   const [whatsapp, setWhatsapp] = useState("")
@@ -36,7 +50,7 @@ export default function RegistrationPage() {
     let isMounted = true
     setLoadingThemes(true)
 
-    getPublicThemesApi({ page: 1, per_page: 50 })
+    getPublicThemesApi({ page: 1, per_page: 100 })
       .then((res) => {
         if (!isMounted) return
         const list: PublicThemeItem[] = Array.isArray(res)
@@ -69,6 +83,49 @@ export default function RegistrationPage() {
       isMounted = false
     }
   }, [routeState?.themeId])
+
+  const filteredThemes = useMemo(() => {
+    const q = themeQuery.trim().toLowerCase()
+    if (!q) return apiThemes
+    return apiThemes.filter(
+      (t) =>
+        t.name.toLowerCase().includes(q) ||
+        (t.tag && t.tag.toLowerCase().includes(q))
+    )
+  }, [apiThemes, themeQuery])
+
+  useEffect(() => {
+    setHighlightedIndex(0)
+  }, [themeQuery, themeDropdownOpen])
+
+  useEffect(() => {
+    if (!themeDropdownOpen) return
+    const timer = window.setTimeout(() => {
+      themeSearchInputRef.current?.focus()
+    }, 10)
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        themePickerRef.current &&
+        !themePickerRef.current.contains(event.target as Node)
+      ) {
+        setThemeDropdownOpen(false)
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener("mousedown", handleClickOutside)
+    }
+  }, [themeDropdownOpen])
+
+  const selectTheme = (themeId: string) => {
+    setSelectedThemeId(themeId)
+    setThemeDropdownOpen(false)
+    setThemeQuery("")
+    if (errorMsg) setErrorMsg("")
+  }
 
   const chosenTheme =
     apiThemes.find((theme) => theme.id === selectedThemeId) ?? apiThemes[0]
@@ -150,32 +207,155 @@ export default function RegistrationPage() {
               </header>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <Label htmlFor="theme" className="text-xs text-[#6B5B4E]">
+                <div ref={themePickerRef} className="relative">
+                  <Label htmlFor="theme-trigger" className="text-xs text-[#6B5B4E]">
                     Tema Undangan
                   </Label>
-                  <select
-                    id="theme"
+                  <button
+                    id="theme-trigger"
+                    type="button"
+                    role="combobox"
+                    aria-expanded={themeDropdownOpen}
+                    aria-controls="theme-listbox"
                     disabled={loadingThemes || apiThemes.length === 0}
-                    value={selectedThemeId}
-                    onChange={(event) => {
-                      setSelectedThemeId(event.target.value)
-                      if (errorMsg) setErrorMsg("")
-                    }}
-                    className="mt-1 flex h-11 w-full rounded-xl border border-[#E5DDD5] bg-[#FAF6F1] px-3.5 py-2 text-sm font-semibold text-[#2C2018] disabled:opacity-60"
+                    onClick={() => setThemeDropdownOpen((open) => !open)}
+                    className="mt-1 flex h-11 w-full items-center justify-between gap-2 rounded-xl border border-[#E5DDD5] bg-[#FAF6F1] px-3.5 py-2 text-left text-sm font-semibold text-[#2C2018] transition-colors hover:border-[#C9B7A6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A8763E]/40 disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    {loadingThemes ? (
-                      <option value="">Memuat daftar tema dari server...</option>
-                    ) : apiThemes.length === 0 ? (
-                      <option value="">Tidak ada tema aktif</option>
-                    ) : (
-                      apiThemes.map((theme) => (
-                        <option key={theme.id} value={theme.id}>
-                          {theme.name} — Rp {Number(theme.price).toLocaleString("id-ID")}
-                        </option>
-                      ))
-                    )}
-                  </select>
+                    <span className="truncate">
+                      {loadingThemes ? (
+                        <span className="inline-flex items-center gap-2 font-normal text-[#6B5B4E]">
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          Memuat daftar tema dari server...
+                        </span>
+                      ) : apiThemes.length === 0 ? (
+                        "Tidak ada tema aktif"
+                      ) : chosenTheme ? (
+                        <>
+                          {chosenTheme.name}{" "}
+                          <span className="font-normal text-[#6B5B4E]">
+                            — Rp {Number(chosenTheme.price).toLocaleString("id-ID")}
+                          </span>
+                        </>
+                      ) : (
+                        "Pilih tema undangan..."
+                      )}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[#6B5B4E] transition-transform duration-200 ${
+                        themeDropdownOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {themeDropdownOpen && !loadingThemes && apiThemes.length > 0 && (
+                    <div
+                      id="theme-listbox"
+                      role="listbox"
+                      className="absolute left-0 right-0 z-40 mt-1.5 overflow-hidden rounded-2xl border border-[#E5DDD5] bg-white shadow-xl"
+                    >
+                      <div className="border-b border-[#EFE7DF] p-2.5">
+                        <div className="relative">
+                          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A796B]" />
+                          <input
+                            ref={themeSearchInputRef}
+                            type="text"
+                            value={themeQuery}
+                            onChange={(e) => setThemeQuery(e.target.value)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Escape") {
+                                e.preventDefault()
+                                setThemeDropdownOpen(false)
+                              } else if (e.key === "ArrowDown") {
+                                e.preventDefault()
+                                setHighlightedIndex((prev) =>
+                                  filteredThemes.length
+                                    ? (prev + 1) % filteredThemes.length
+                                    : 0
+                                )
+                              } else if (e.key === "ArrowUp") {
+                                e.preventDefault()
+                                setHighlightedIndex((prev) =>
+                                  filteredThemes.length
+                                    ? (prev - 1 + filteredThemes.length) %
+                                      filteredThemes.length
+                                    : 0
+                                )
+                              } else if (e.key === "Enter" && filteredThemes.length > 0) {
+                                e.preventDefault()
+                                const picked =
+                                  filteredThemes[highlightedIndex] || filteredThemes[0]
+                                if (picked) selectTheme(picked.id)
+                              }
+                            }}
+                            placeholder="Cari nama tema undangan..."
+                            className="h-9 w-full rounded-xl border border-[#E5DDD5] bg-[#FAF6F1] pl-9 pr-8 text-xs sm:text-sm text-[#2C2018] placeholder:text-[#8A796B] focus:border-[#A8763E] focus:outline-none"
+                          />
+                          {themeQuery && (
+                            <button
+                              type="button"
+                              aria-label="Hapus pencarian"
+                              onClick={() => {
+                                setThemeQuery("")
+                                themeSearchInputRef.current?.focus()
+                              }}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-[#8A796B] hover:bg-[#EFE7DF] hover:text-[#2C2018]"
+                            >
+                              <X className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="max-h-60 overflow-y-auto p-1.5">
+                        {filteredThemes.length === 0 ? (
+                          <div className="px-3 py-6 text-center text-xs text-[#8A796B]">
+                            Tema &ldquo;{themeQuery}&rdquo; tidak ditemukan.
+                          </div>
+                        ) : (
+                          filteredThemes.map((theme, idx) => {
+                            const isSelected = theme.id === selectedThemeId
+                            const isHighlighted = idx === highlightedIndex
+                            return (
+                              <button
+                                key={theme.id}
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                onMouseEnter={() => setHighlightedIndex(idx)}
+                                onClick={() => selectTheme(theme.id)}
+                                className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                                  isSelected
+                                    ? "bg-[#F5ECE2] text-[#2C2018]"
+                                    : isHighlighted
+                                      ? "bg-[#FAF6F1] text-[#2C2018]"
+                                      : "text-[#2C2018] hover:bg-[#FAF6F1]"
+                                }`}
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-2">
+                                    <span className="truncate text-sm font-semibold">
+                                      {theme.name}
+                                    </span>
+                                    {theme.tag && (
+                                      <span className="shrink-0 rounded-full bg-[#EFE5D8] px-2 py-0.5 text-[10px] font-semibold text-[#8A5A2B]">
+                                        {theme.tag}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-xs text-[#6B5B4E]">
+                                    Rp {Number(theme.price).toLocaleString("id-ID")}
+                                  </p>
+                                </div>
+                                {isSelected && (
+                                  <Check className="h-4 w-4 shrink-0 text-[#A8763E]" />
+                                )}
+                              </button>
+                            )
+                          })
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div>

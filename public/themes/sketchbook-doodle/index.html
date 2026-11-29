@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../../asset/img/pre1.jpeg">
+    <title>Save The Date — Unnamed &amp; Unnamed</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* =========================================================
+           THEME: SKETCHBOOK DOODLE — Hand-Drawn Monochrome Zine
+           Warm Sketch Paper, Fine-Liner Black Ink, Wavy Scallop Frame,
+           Playful Wedding Doodles & Taped Polaroid Scrapbook
+        ========================================================== */
+        :root {
+            --paper: #fcfbf8;
+            --paper-warm: #f5f2eb;
+            --paper-card: #ffffff;
+            --ink: #1a1a1a;
+            --ink-soft: #4e4b46;
+            --ink-mute: #858078;
+            --line: #222222;
+            --line-soft: rgba(26, 26, 26, 0.16);
+            --tape: rgba(235, 226, 206, 0.78);
+            --blush: #d96b70;
+            --ink-shadow: 4px 4px 0 #1a1a1a;
+            --ink-shadow-sm: 3px 3px 0 #1a1a1a;
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--paper);
+            background-image:
+                radial-gradient(rgba(26, 26, 26, 0.09) 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--ink);
+            line-height: 1.75;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Subtle sketchbook paper texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9990;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 0 1.35rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .container.narrow {
+            max-width: 720px;
+        }
+
+        /* ── REVEAL ANIMATION ── */
+        .rv {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+        }
+
+        .rv.in,
+        .rv.aos-animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── HAND-DRAWN TYPOGRAPHY ── */
+        .hand {
+            font-family: 'Caveat', cursive;
+            font-weight: 600;
+        }
+
+        .sketch {
+            font-family: 'Patrick Hand', cursive;
+            font-weight: 400;
+        }
+
+        .section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-warm {
+            background-color: var(--paper-warm);
+            background-image:
+                linear-gradient(rgba(26, 26, 26, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 26, 26, 0.045) 1px, transparent 1px);
+            background-size: 28px 28px;
+            border-top: 1.5px dashed rgba(26, 26, 26, 0.25);
+            border-bottom: 1.5px dashed rgba(26, 26, 26, 0.25);
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.92rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            padding: 0.15rem 0.85rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--paper-card);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-head h2 {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(2.4rem, 7vw, 3.6rem);
+            color: var(--ink);
+            line-height: 1.05;
+            margin-bottom: 0.35rem;
+        }
+
+        .section-head .sub {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.05rem;
+            color: var(--ink-soft);
+        }
+
+        .doodle-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            margin: 1.25rem auto;
+            color: var(--ink);
+        }
+
+        .doodle-divider svg {
+            width: 82px;
+            height: 16px;
+        }
+
+        .doodle-divider i {
+            font-size: 0.82rem;
+            color: var(--ink);
+        }
+
+        /* ── HAND-DRAWN TACTILE BUTTONS ── */
+        .btn-ink {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.72rem 1.75rem;
+            border-radius: 999px;
+            border: 1.75px solid var(--ink);
+            background: var(--paper-card);
+            color: var(--ink);
+            font-family: 'Caveat', cursive;
+            font-size: 1.28rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            box-shadow: var(--ink-shadow-sm);
+            transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-ink:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0 var(--ink);
+            background: var(--ink);
+            color: var(--paper-card);
+        }
+
+        .btn-ink:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .btn-ink:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-ink-solid {
+            background: var(--ink);
+            color: var(--paper-card);
+        }
+
+        .btn-ink-solid:hover {
+            background: #2f2f2f;
+            color: var(--paper-card);
+        }
+
+        /* Washi masking tape ornament */
+        .tape {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2.5deg);
+            width: 82px;
+            height: 22px;
+            background: var(--tape);
+            border: 1px dashed rgba(26, 26, 26, 0.25);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* Gentle playful doodle animations */
+        @keyframes floatBob {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-4deg); }
+            50% { transform: rotate(4deg); }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        .anim-bob { animation: floatBob 4.2s ease-in-out infinite; }
+        .anim-wiggle { animation: wiggle 5s ease-in-out infinite; }
+        .anim-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+
+        /* =========================================================
+           COVER — SIGNATURE WAVY HAND-DRAWN DOODLE FRAME
+        ========================================================== */
+        #cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.15rem 1rem 1.4rem;
+            background-color: var(--paper);
+            background-image: radial-gradient(rgba(26, 26, 26, 0.08) 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow-y: auto;
+            transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.85s ease;
+        }
+
+        #cover.open {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #cover.gone {
+            display: none;
+        }
+
+        .cover-wrap {
+            width: 100%;
+            max-width: 390px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: auto;
+        }
+
+        /* Double wavy scallop frame matching the reference */
+        .wavy-stage {
+            position: relative;
+            width: 100%;
+            padding: 2.3rem 1.8rem 2.1rem;
+            margin-bottom: 1.05rem;
+        }
+
+        .wavy-frame-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .wavy-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .save-title {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(2.15rem, 8.5vw, 2.75rem);
+            color: var(--ink);
+            line-height: 1;
+            margin-bottom: 0.95rem;
+        }
+
+        /* Polaroid-style cover photo + tilted hand-drawn Heart Date badge */
+        .cover-photo-zone {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0.35rem 0 0.85rem;
+        }
+
+        .cover-polaroid {
+            position: relative;
+            width: min(195px, 52vw);
+            background: #ffffff;
+            padding: 8px 8px 22px;
+            border: 1.75px solid var(--ink);
+            border-radius: 8px;
+            box-shadow: 4px 4px 0 var(--ink);
+            transform: rotate(-2deg);
+            transition: transform 0.35s var(--ease);
+        }
+
+        .cover-polaroid:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .cover-polaroid img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border: 1px solid rgba(26, 26, 26, 0.16);
+            border-radius: 4px;
+        }
+
+        /* Tilted Heart Date Badge like reference (30 / 08 / 26) */
+        .heart-date {
+            position: absolute;
+            right: 2px;
+            top: -14px;
+            width: 78px;
+            height: 74px;
+            display: grid;
+            place-items: center;
+            transform: rotate(10deg);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .heart-date svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .heart-date-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.02;
+            padding-top: 2px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        /* Floating Doodles inside Cover Wavy Frame */
+        .doodle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 3;
+            color: var(--ink);
+        }
+
+        .d-letter { top: 22px; left: 26px; width: 34px; }
+        .d-spark-tr { top: 18px; right: 24px; width: 34px; }
+        .d-rose { top: 82px; left: 24px; width: 32px; }
+        .d-rings { top: 52%; left: 18px; width: 28px; }
+        .d-balloon { top: 56%; right: 20px; width: 28px; }
+        .d-gift { bottom: 72px; left: 24px; width: 30px; }
+        .d-spark-bl { bottom: 26px; left: 24px; width: 30px; }
+        .d-cake { bottom: 26px; right: 24px; width: 34px; }
+
+        .cover-names {
+            font-family: 'Patrick Hand', cursive;
+            font-size: clamp(1.9rem, 7.2vw, 2.35rem);
+            color: var(--ink);
+            line-height: 1.15;
+            margin-top: 0.15rem;
+        }
+
+        .cover-swirl {
+            width: 130px;
+            height: 18px;
+            margin: 0.25rem auto 0;
+        }
+
+        .cover-guest {
+            margin-bottom: 0.85rem;
+        }
+
+        .cover-guest small {
+            display: block;
+            font-family: 'Caveat', cursive;
+            font-size: 1.15rem;
+            color: var(--ink-soft);
+        }
+
+        #guest-name {
+            display: block;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.35rem;
+            color: var(--ink);
+            margin-top: 0.05rem;
+        }
+
+        /* =========================================================
+           HERO SECTION — EDITORIAL SKETCHBOOK SPREAD
+        ========================================================== */
+        header.hero {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5rem 1.25rem 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card {
+            position: relative;
+            width: 100%;
+            max-width: 780px;
+            background: var(--paper-card);
+            border: 2px solid var(--ink);
+            border-radius: 24px;
+            box-shadow: 7px 7px 0 var(--ink);
+            padding: 3rem 2rem 2.8rem;
+            text-align: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.2rem;
+            align-items: center;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-photo {
+            position: relative;
+            width: min(280px, 76vw);
+            background: #ffffff;
+            padding: 10px 10px 30px;
+            border: 1.75px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 5px 5px 0 var(--ink);
+            transform: rotate(-2deg);
+        }
+
+        .hero-photo img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border: 1px solid rgba(26, 26, 26, 0.16);
+            border-radius: 5px;
+        }
+
+        .hero-text {
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.95rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        .hero-names {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(2.8rem, 9vw, 4.5rem);
+            color: var(--ink);
+            line-height: 1.02;
+            margin: 0.45rem 0 0.6rem;
+        }
+
+        .hero-date {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.38rem 1.15rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--paper-warm);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            color: var(--ink);
+            margin-bottom: 1.4rem;
+        }
+
+        .hero-date b {
+            font-weight: 600;
+        }
+
+        .hero-date > span:first-child:empty,
+        .hero-date > span:first-child:empty + .sep {
+            display: none;
+        }
+
+        /* =========================================================
+           QUOTE / AYAT — PINNED NOTEBOOK CARD
+        ========================================================== */
+        .ayat-card {
+            position: relative;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 20px;
+            padding: 2.8rem 2.2rem 2.4rem;
+            text-align: center;
+            box-shadow: var(--ink-shadow);
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.38rem, 3.6vw, 1.8rem);
+            line-height: 2.25;
+            direction: rtl;
+            color: var(--ink);
+            margin-bottom: 0.4rem;
+        }
+
+        .ayat-quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.08rem, 2.5vw, 1.24rem);
+            color: var(--ink-soft);
+            line-height: 1.8;
+            max-width: 58ch;
+            margin: 0 auto 1rem;
+        }
+
+        .ayat-src {
+            display: inline-block;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.96rem;
+            letter-spacing: 0.1em;
+            color: var(--ink);
+            padding: 0.15rem 0.9rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--paper-warm);
+        }
+
+        /* =========================================================
+           MEMPELAI (#mempelai) — TAPED POLAROID CARDS
+        ========================================================== */
+        .salam-wrap {
+            text-align: center;
+            max-width: 580px;
+            margin: 0 auto 3.2rem;
+        }
+
+        .salam {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(1.85rem, 5vw, 2.5rem);
+            color: var(--ink);
+            margin-bottom: 0.4rem;
+        }
+
+        .salam-wrap p {
+            font-size: 0.92rem;
+            color: var(--ink-soft);
+        }
+
+        .couple {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 1.8rem;
+        }
+
+        .person {
+            position: relative;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 18px;
+            padding: 1.8rem 1.4rem 1.7rem;
+            text-align: center;
+            box-shadow: var(--ink-shadow);
+            transition: transform 0.3s var(--ease);
+        }
+
+        .person:first-of-type {
+            transform: rotate(-1.2deg);
+        }
+
+        .person:last-of-type {
+            transform: rotate(1.2deg);
+        }
+
+        .person:hover {
+            transform: rotate(0deg) translateY(-3px);
+        }
+
+        .person-photo {
+            width: 176px;
+            height: 176px;
+            margin: 0.4rem auto 1.25rem;
+            padding: 6px;
+            background: var(--paper-warm);
+            border: 1.75px solid var(--ink);
+            border-radius: 50%;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .person-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(26, 26, 26, 0.2);
+        }
+
+        .person-tag {
+            display: inline-block;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.85rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 0.2rem;
+        }
+
+        .person-name {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(1.85rem, 4.5vw, 2.3rem);
+            color: var(--ink);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .person p {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            max-width: 28ch;
+            margin: 0 auto;
+        }
+
+        .couple-amp {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(3.4rem, 7vw, 4.6rem);
+            color: var(--ink);
+            line-height: 1;
+            text-align: center;
+        }
+
+        /* =========================================================
+           ACARA (#acara) — HAND-DRAWN TICKET CARDS
+        ========================================================== */
+        .event-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .event-card {
+            position: relative;
+            flex: 1 1 280px;
+            max-width: 390px;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 18px;
+            padding: 2rem 1.6rem;
+            text-align: center;
+            box-shadow: var(--ink-shadow);
+        }
+
+        .ev-doodle {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 0.85rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 50%;
+            background: var(--paper-warm);
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
+            color: var(--ink);
+        }
+
+        .event-card h4 {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--ink);
+            line-height: 1.1;
+            margin-bottom: 0.35rem;
+        }
+
+        .event-day {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1rem;
+            color: var(--ink-soft);
+            margin-bottom: 0.8rem;
+        }
+
+        .event-time {
+            display: inline-block;
+            padding: 0.35rem 1.05rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--paper-warm);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.95rem;
+            color: var(--ink);
+        }
+
+        .venue-box {
+            position: relative;
+            max-width: 620px;
+            margin: 0 auto;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 18px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--ink-shadow);
+        }
+
+        .event-address p {
+            font-size: 0.94rem;
+            color: var(--ink-soft);
+            margin-bottom: 1.35rem;
+        }
+
+        .venue-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        /* =========================================================
+           COUNTDOWN — PINNED SKETCH CALENDAR SQUARES
+        ========================================================== */
+        #countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            max-width: 620px;
+            margin: 0 auto 2rem;
+        }
+
+        .cd-box {
+            position: relative;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 16px;
+            padding: 1.35rem 0.6rem 1.1rem;
+            text-align: center;
+            box-shadow: var(--ink-shadow-sm);
+        }
+
+        .cd-box:nth-child(odd) {
+            transform: rotate(-1.5deg);
+        }
+
+        .cd-box:nth-child(even) {
+            transform: rotate(1.5deg);
+        }
+
+        .cd-num {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            color: var(--ink);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cd-label {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.88rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-top: 0.3rem;
+        }
+
+        /* =========================================================
+           LOVE STORY (#story) — SCRAPBOOK TIMELINE
+        ========================================================== */
+        .timeline {
+            position: relative;
+            max-width: 640px;
+            margin: 0 auto;
+            padding-left: 36px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 8px;
+            bottom: 8px;
+            width: 0;
+            border-left: 2px dashed var(--ink);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.65rem;
+            padding: 1.5rem 1.6rem;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: var(--ink-shadow-sm);
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -35px;
+            top: 1.55rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            display: grid;
+            place-items: center;
+            font-size: 0.6rem;
+            color: var(--blush);
+        }
+
+        .story-date {
+            display: inline-block;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            padding: 0.1rem 0.7rem;
+            border: 1.25px solid var(--ink);
+            border-radius: 999px;
+            background: var(--paper-warm);
+            color: var(--ink);
+            margin-bottom: 0.45rem;
+        }
+
+        .timeline-item h4 {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: var(--ink);
+            line-height: 1.15;
+            margin-bottom: 0.35rem;
+        }
+
+        .timeline-item p {
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+        }
+
+        /* =========================================================
+           GALLERY (#galeri) — SCATTERED POLAROID WALL
+        ========================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.35rem;
+        }
+
+        .g-item {
+            position: relative;
+            background: var(--paper-card);
+            padding: 9px 9px 26px;
+            border: 1.75px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: var(--ink-shadow-sm);
+            cursor: pointer;
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+        }
+
+        .g-item:nth-child(4n+1) { transform: rotate(-1.5deg); }
+        .g-item:nth-child(4n+2) { transform: rotate(1.3deg); }
+        .g-item:nth-child(4n+3) { transform: rotate(-0.9deg); }
+        .g-item:nth-child(4n+4) { transform: rotate(1.5deg); }
+
+        .g-item:hover {
+            transform: rotate(0deg) translateY(-4px);
+            box-shadow: 6px 6px 0 var(--ink);
+            z-index: 3;
+        }
+
+        .g-item img {
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border: 1px solid rgba(26, 26, 26, 0.16);
+            border-radius: 4px;
+        }
+
+        /* Lightbox */
+        .lb-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 20, 18, 0.92);
+            backdrop-filter: blur(8px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lb-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lb-inner {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem 1.2rem;
+        }
+
+        #lb-img {
+            max-width: min(92vw, 860px);
+            max-height: 82vh;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 8px;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+            transition: opacity 0.2s ease;
+        }
+
+        .lb-counter-tag {
+            position: fixed;
+            top: 1.2rem;
+            left: 1.2rem;
+            background: var(--paper-card);
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            color: var(--ink);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.92rem;
+            padding: 0.25rem 0.85rem;
+        }
+
+        .lb-close,
+        .lb-nav {
+            position: fixed;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid var(--ink);
+            background: var(--paper-card);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        .lb-close:hover,
+        .lb-nav:hover {
+            background: var(--ink);
+            color: var(--paper-card);
+        }
+
+        .lb-close { top: 1.1rem; right: 1.2rem; }
+        .lb-nav { top: 50%; transform: translateY(-50%); }
+        .lb-prev { left: 1rem; }
+        .lb-next { right: 1rem; }
+
+        /* =========================================================
+           WEDDING GIFT (#gift) — SKETCH ENVELOPE CARDS
+        ========================================================== */
+        .gift-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .gift-card {
+            position: relative;
+            flex: 1 1 280px;
+            max-width: 360px;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 18px;
+            padding: 2rem 1.6rem;
+            text-align: center;
+            box-shadow: var(--ink-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .gift-bank-logo {
+            height: 28px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .gift-number {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 0.08em;
+            color: var(--ink);
+        }
+
+        .gift-owner {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+        }
+
+        .btn-copy {
+            margin-top: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.48rem 1.2rem;
+            border-radius: 999px;
+            border: 1.5px solid var(--ink);
+            background: var(--paper-warm);
+            color: var(--ink);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.95rem;
+            box-shadow: 2px 2px 0 var(--ink);
+            transition: all 0.2s ease;
+        }
+
+        .btn-copy:hover {
+            background: var(--ink);
+            color: var(--paper-card);
+        }
+
+        /* =========================================================
+           FAQ
+        ========================================================== */
+        .faq-list {
+            max-width: 660px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .faq-item {
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 3px 3px 0 var(--ink);
+            overflow: hidden;
+        }
+
+        .faq-q {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 1.05rem 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.08rem;
+            color: var(--ink);
+        }
+
+        .faq-q i {
+            font-size: 0.8rem;
+            transition: transform 0.25s ease;
+        }
+
+        .faq-item.open .faq-q {
+            background: var(--paper-warm);
+            border-bottom: 1.5px dashed rgba(26, 26, 26, 0.25);
+        }
+
+        .faq-item.open .faq-q i {
+            transform: rotate(180deg);
+        }
+
+        .faq-a {
+            display: none;
+            padding: 0.95rem 1.3rem 1.15rem;
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+        }
+
+        .faq-item.open .faq-a {
+            display: block;
+        }
+
+        /* =========================================================
+           UCAPAN & DOA (#ucapan) — GUESTBOOK NOTES
+        ========================================================== */
+        .ucapan-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .ucapan-card {
+            position: relative;
+            background: var(--paper-card);
+            border: 1.75px solid var(--ink);
+            border-radius: 18px;
+            padding: 1.9rem 1.6rem;
+            box-shadow: var(--ink-shadow);
+        }
+
+        .ucapan-card h3 {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 1.95rem;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .ucapan-input {
+            width: 100%;
+            border: 1.5px solid var(--ink);
+            border-radius: 12px;
+            padding: 0.78rem 1rem;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--ink);
+            background: var(--paper);
+            outline: none;
+            margin-bottom: 0.85rem;
+            transition: box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .ucapan-input:focus {
+            background: #ffffff;
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        textarea.ucapan-input {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .ucapan-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            max-height: 360px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .ucapan-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .ucapan-list::-webkit-scrollbar-thumb {
+            background: rgba(26, 26, 26, 0.25);
+            border-radius: 999px;
+        }
+
+        .ucapan-bubble {
+            background: var(--paper-warm);
+            border: 1.5px solid var(--ink);
+            border-radius: 14px 14px 14px 4px;
+            padding: 0.95rem 1.1rem;
+        }
+
+        .uc-name {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: var(--ink);
+            line-height: 1.15;
+            margin-bottom: 0.2rem;
+        }
+
+        .uc-msg {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        .ucapan-empty {
+            text-align: center;
+            color: var(--ink-mute);
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1rem;
+            padding: 2rem 0.5rem;
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================== */
+        footer {
+            background: var(--paper-card);
+            border-top: 2px dashed rgba(26, 26, 26, 0.3);
+            text-align: center;
+            padding: 4.5rem 1.4rem 6.5rem;
+            position: relative;
+        }
+
+        .footer-polaroid {
+            position: relative;
+            width: 156px;
+            margin: 0 auto 1.6rem;
+            background: #ffffff;
+            padding: 7px 7px 20px;
+            border: 1.75px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 4px 4px 0 var(--ink);
+            transform: rotate(2deg);
+        }
+
+        .footer-polaroid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid rgba(26, 26, 26, 0.16);
+        }
+
+        .wassalam {
+            font-family: 'Caveat', cursive;
+            font-weight: 600;
+            font-size: clamp(1.5rem, 4.2vw, 2rem);
+            color: var(--ink-soft);
+        }
+
+        .footer-thanks {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(3rem, 9vw, 4.4rem);
+            color: var(--ink);
+            line-height: 1.05;
+            margin: 0.25rem 0 0.55rem;
+        }
+
+        .footer-names {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.35rem;
+            color: var(--ink);
+        }
+
+        .footer-date {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.95rem;
+            letter-spacing: 0.14em;
+            color: var(--ink-mute);
+            margin-top: 0.25rem;
+        }
+
+        /* =========================================================
+           FLOATING AUDIO, DOCK & TOAST
+        ========================================================== */
+        .floating-audio {
+            position: fixed;
+            bottom: 5.1rem;
+            right: 1.1rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1.75px solid var(--ink);
+            background: var(--paper-card);
+            color: var(--ink);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 0 var(--ink);
+            z-index: 900;
+        }
+
+        .floating-audio.audio-paused {
+            background: var(--paper-warm);
+            color: var(--ink-mute);
+        }
+
+        .dock {
+            position: fixed;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 900;
+            display: none;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.35rem 0.55rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.75px solid var(--ink);
+            box-shadow: 3px 3px 0 var(--ink);
+        }
+
+        .dock.show {
+            display: flex;
+        }
+
+        .dock a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+            font-size: 0.88rem;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .dock a:hover {
+            background: var(--ink);
+            color: var(--paper-card);
+        }
+
+        #toast {
+            position: fixed;
+            top: 1.2rem;
+            left: 50%;
+            transform: translate(-50%, -20px);
+            background: var(--ink);
+            color: var(--paper-card);
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            padding: 0.55rem 1.25rem;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.98rem;
+            box-shadow: 3px 3px 0 rgba(26, 26, 26, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100000;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            white-space: nowrap;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================== */
+        @media (max-width: 768px) {
+            .section {
+                padding: 3.8rem 0;
+            }
+
+            .hero-card {
+                padding: 2.2rem 1.25rem 2rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 1.6rem;
+            }
+
+            .couple {
+                grid-template-columns: 1fr;
+                gap: 1.15rem;
+            }
+
+            .person:first-of-type,
+            .person:last-of-type {
+                transform: rotate(0deg);
+            }
+
+            .ayat-card {
+                padding: 2.2rem 1.35rem;
+            }
+
+            #countdown {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 310px;
+            }
+
+            .ucapan-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ucapan-card {
+                padding: 1.5rem 1.2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.85rem;
+            }
+
+            .g-item {
+                padding: 6px 6px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .anim-bob, .anim-wiggle, .anim-twinkle {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="locked">
+
+    <!-- Reusable Hand-Drawn Fine-Liner Doodle SVG Symbols -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <!-- Double Wavy Scallop Frame with Corner Hearts -->
+            <symbol id="wavy-frame" viewBox="0 0 360 470" preserveAspectRatio="none">
+                <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
+                    <!-- Outer wavy top/bottom/left/right -->
+                    <path stroke-width="2.1" d="M22,22 Q45,10 68,22 T114,22 T160,22 T206,22 T252,22 T298,22 T338,22
+                        Q348,46 338,70 T338,118 T338,166 T338,214 T338,262 T338,310 T338,358 T338,406 T338,448
+                        Q315,460 292,448 T246,448 T200,448 T154,448 T108,448 T62,448 T22,448
+                        Q12,424 22,400 T22,352 T22,304 T22,256 T22,208 T22,160 T22,112 T22,64 T22,22 Z" />
+                    <!-- Inner parallel wavy line -->
+                    <path stroke-width="1.35" d="M29,29 Q50,18 71,29 T115,29 T159,29 T203,29 T247,29 T291,29 T331,29
+                        Q340,51 331,73 T331,120 T331,167 T331,214 T331,261 T331,308 T331,355 T331,402 T331,441
+                        Q310,452 289,441 T245,441 T201,441 T157,441 T113,441 T69,441 T29,441
+                        Q20,419 29,397 T29,350 T29,303 T29,256 T29,209 T29,162 T29,115 T29,68 T29,29 Z" />
+                    <!-- Corner tiny hearts -->
+                    <path stroke-width="1.6" fill="#fcfbf8" d="M16,18 C13,12 6,14 8,20 C9,24 16,28 16,28 C16,28 23,24 24,20 C26,14 19,12 16,18 Z" />
+                    <path stroke-width="1.6" fill="#fcfbf8" d="M344,18 C341,12 334,14 336,20 C337,24 344,28 344,28 C344,28 351,24 352,20 C354,14 347,12 344,18 Z" />
+                    <path stroke-width="1.6" fill="#fcfbf8" d="M16,448 C13,442 6,444 8,450 C9,454 16,458 16,458 C16,458 23,454 24,450 C26,444 19,442 16,448 Z" />
+                    <path stroke-width="1.6" fill="#fcfbf8" d="M344,448 C341,442 334,444 336,450 C337,454 344,458 344,458 C344,458 351,454 352,450 C354,444 347,442 344,448 Z" />
+                </g>
+            </symbol>
+
+            <!-- Hand-drawn Heart Date Bubble -->
+            <symbol id="doodle-heart-bubble" viewBox="0 0 96 90">
+                <path d="M48,22 C38,4 10,8 10,30 C10,54 34,70 48,82 C62,70 86,54 86,30 C86,8 58,4 48,22 Z"
+                    fill="#ffffff" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M48,27 C40,12 17,15 17,32 C17,50 36,64 48,74 C60,64 79,50 79,32 C79,15 56,12 48,27 Z"
+                    fill="none" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+            </symbol>
+
+            <!-- Love Envelope Doodle -->
+            <symbol id="doodle-letter" viewBox="0 0 48 38">
+                <g fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="6" width="40" height="26" rx="3" fill="#ffffff" transform="rotate(-7 24 19)" />
+                    <path d="M5,9 L24,22 L43,7" transform="rotate(-7 24 19)" />
+                    <path d="M24,18 C22.5,15.5 19.5,16.5 20.5,19 C21.2,20.5 24,22.2 24,22.2 C24,22.2 26.8,20.5 27.5,19 C28.5,16.5 25.5,15.5 24,18 Z"
+                        fill="#d96b70" stroke-width="1.2" transform="rotate(-7 24 19)" />
+                </g>
+            </symbol>
+
+            <!-- Fireworks / Sparkles Doodle -->
+            <symbol id="doodle-sparks" viewBox="0 0 48 48">
+                <g fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24,6 L24,14 M24,34 L24,42 M6,24 L14,24 M34,24 L42,24 M11,11 L17,17 M31,31 L37,37 M37,11 L31,17 M17,31 L11,37" />
+                    <path d="M36,30 L38,34 L42,35 L38.5,38 L39.5,42 L36,40 L32.5,42 L33.5,38 L30,35 L34,34 Z" fill="#ffffff" stroke-width="1.4" />
+                    <circle cx="13" cy="36" r="2" fill="#1a1a1a" />
+                </g>
+            </symbol>
+
+            <!-- Little Rose Stem Doodle -->
+            <symbol id="doodle-rose" viewBox="0 0 44 44">
+                <g fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24,14 C24,9 30,9 30,14 C30,19 22,20 20,15 C18,10 26,6 32,11 C36,15 32,23 24,23" />
+                    <path d="M23,23 Q19,31 12,38" />
+                    <path d="M18,30 Q11,29 12,24 Q17,24 18,30 Z" fill="#ffffff" />
+                    <path d="M19,31 Q26,31 25,36 Q20,36 19,31 Z" fill="#ffffff" />
+                </g>
+            </symbol>
+
+            <!-- Twin Hearts Doodle -->
+            <symbol id="doodle-rings" viewBox="0 0 44 32">
+                <g fill="#ffffff" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15,12 C12,6 4,8 6,15 C7,20 15,25 15,25 C15,25 23,20 24,15 C26,8 18,6 15,12 Z" />
+                    <path d="M29,14 C26.5,9 20,10.5 21.5,16.5 C22.5,20.5 29,25 29,25 C29,25 35.5,20.5 36.5,16.5 C38,10.5 31.5,9 29,14 Z" />
+                </g>
+            </symbol>
+
+            <!-- Heart Balloon Doodle -->
+            <symbol id="doodle-balloon" viewBox="0 0 40 62">
+                <g fill="none" stroke="#1a1a1a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20,13 C16,5 5,7 7,17 C8.5,25 20,32 20,32 C20,32 31.5,25 33,17 C35,7 24,5 20,13 Z" fill="#ffffff" />
+                    <path d="M18,33 L22,33 L20,36 Z" fill="#1a1a1a" />
+                    <path d="M20,36 Q25,43 18,49 T21,60" />
+                </g>
+            </symbol>
+
+            <!-- Cute Gift Box Doodle -->
+            <symbol id="doodle-gift" viewBox="0 0 44 44">
+                <g fill="none" stroke="#1a1a1a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="18" width="28" height="20" rx="2" fill="#ffffff" />
+                    <rect x="6" y="13" width="32" height="6" rx="1.5" fill="#ffffff" />
+                    <line x1="22" y1="13" x2="22" y2="38" />
+                    <path d="M22,13 C17,6 11,8 14,13 M22,13 C27,6 33,8 30,13" />
+                </g>
+            </symbol>
+
+            <!-- Cute Wedding Cake Doodle -->
+            <symbol id="doodle-cake" viewBox="0 0 48 48">
+                <g fill="none" stroke="#1a1a1a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="28" width="32" height="12" rx="2" fill="#ffffff" />
+                    <rect x="13" y="18" width="22" height="10" rx="2" fill="#ffffff" />
+                    <path d="M8,32 Q12,35 16,32 T24,32 T32,32 T40,32" stroke-width="1.3" />
+                    <path d="M13,22 Q17,24.5 21,22 T29,22 T35,22" stroke-width="1.3" />
+                    <path d="M24,11 C22,8 18,9.5 19.5,12.5 C20.5,14.5 24,16.5 24,16.5 C24,16.5 27.5,14.5 28.5,12.5 C30,9.5 26,8 24,11 Z" fill="#d96b70" stroke-width="1.4" />
+                    <line x1="5" y1="40" x2="43" y2="40" />
+                </g>
+            </symbol>
+
+            <!-- Swirl Underline with Tiny Hearts -->
+            <symbol id="doodle-swirl" viewBox="0 0 180 24">
+                <g fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M44,12 Q72,7 90,12 T136,12" />
+                    <path d="M56,16 Q90,11 124,16" stroke-width="1.2" opacity="0.7" />
+                    <path d="M24,10 C22,6 17,7.5 18.5,11.5 C19.5,14 24,16.5 24,16.5 C24,16.5 28.5,14 29.5,11.5 C31,7.5 26,6 24,10 Z" fill="#ffffff" />
+                    <path d="M156,10 C154,6 149,7.5 150.5,11.5 C151.5,14 156,16.5 156,16.5 C156,16.5 160.5,14 161.5,11.5 C163,7.5 158,6 156,10 Z" fill="#ffffff" />
+                </g>
+            </symbol>
+
+            <!-- Simple wavy divider line -->
+            <symbol id="doodle-wave" viewBox="0 0 90 16">
+                <path d="M3,8 Q15,2 27,8 T51,8 T75,8 T87,8" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <audio src="../../asset/audio/audio.mp3" id="myAudio" loop></audio>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <button type="button" class="floating-audio" id="audioControl" onclick="toggleAudio()" aria-label="Putar atau jeda musik">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <nav class="dock" id="dock" aria-label="Navigasi Undangan">
+        <a href="#mempelai" title="Mempelai"><i class="fas fa-heart"></i></a>
+        <a href="#acara" title="Acara"><i class="far fa-calendar-alt"></i></a>
+        <a href="#story" title="Kisah"><i class="fas fa-book-open"></i></a>
+        <a href="#galeri" title="Galeri"><i class="far fa-images"></i></a>
+        <a href="#ucapan" title="Ucapan"><i class="far fa-comment-dots"></i></a>
+    </nav>
+
+    <!-- ================= COVER (SIGNATURE WAVY DOODLE FRAME) ================= -->
+    <div id="cover">
+        <div class="cover-wrap">
+            <div class="wavy-stage">
+                <svg class="wavy-frame-svg" aria-hidden="true"><use href="#wavy-frame" /></svg>
+
+                <!-- Floating Hand-Drawn Doodles Around Frame -->
+                <svg class="doodle d-letter anim-wiggle" viewBox="0 0 48 38" aria-hidden="true"><use href="#doodle-letter" /></svg>
+                <svg class="doodle d-spark-tr anim-twinkle" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-sparks" /></svg>
+                <svg class="doodle d-rose" viewBox="0 0 44 44" aria-hidden="true"><use href="#doodle-rose" /></svg>
+                <svg class="doodle d-rings" viewBox="0 0 44 32" aria-hidden="true"><use href="#doodle-rings" /></svg>
+                <svg class="doodle d-balloon anim-bob" viewBox="0 0 40 62" aria-hidden="true"><use href="#doodle-balloon" /></svg>
+                <svg class="doodle d-gift" viewBox="0 0 44 44" aria-hidden="true"><use href="#doodle-gift" /></svg>
+                <svg class="doodle d-spark-bl anim-twinkle" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-sparks" /></svg>
+                <svg class="doodle d-cake" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-cake" /></svg>
+
+                <div class="wavy-content">
+                    <p class="save-title">Save the Date</p>
+
+                    <div class="cover-photo-zone">
+                        <div class="cover-polaroid">
+                            <span class="tape"></span>
+                            <img src="../../asset/img/pre9.jpeg" alt="Unnamed &amp; Unnamed">
+                        </div>
+
+                        <div class="heart-date anim-wiggle" aria-label="Tanggal Pernikahan">
+                            <svg viewBox="0 0 96 90" aria-hidden="true"><use href="#doodle-heart-bubble" /></svg>
+                            <div class="heart-date-inner">
+                                <span class="doodle-date-d">--</span>
+                                <span class="doodle-date-m">--</span>
+                                <span class="doodle-date-y">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cover-names">Unnamed &amp; Unnamed</div>
+                    <svg class="cover-swirl" viewBox="0 0 180 24" aria-hidden="true"><use href="#doodle-swirl" /></svg>
+                </div>
+            </div>
+
+            <div class="cover-guest">
+                <small>Kepada Yth.</small>
+                <span id="guest-name">Bapak / Ibu / Saudara/i</span>
+            </div>
+
+            <button type="button" class="btn-ink" onclick="openInvitation()">
+                <i class="far fa-envelope"></i>
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+        <div class="hero-card">
+            <span class="tape"></span>
+            <div class="hero-grid">
+                <div class="hero-visual">
+                    <div class="hero-photo">
+                        <span class="tape"></span>
+                        <img src="../../asset/img/pre3.jpeg" alt="Unnamed &amp; Unnamed">
+                    </div>
+                    <div class="heart-date anim-wiggle" style="right: -6px; top: -18px;">
+                        <svg viewBox="0 0 96 90" aria-hidden="true"><use href="#doodle-heart-bubble" /></svg>
+                        <div class="heart-date-inner">
+                            <span class="doodle-date-d">--</span>
+                            <span class="doodle-date-m">--</span>
+                            <span class="doodle-date-y">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-text">
+                    <p class="hero-eyebrow">We Are Getting Married!</p>
+                    <h1 class="hero-names">Unnamed &amp; Unnamed</h1>
+                    <svg class="cover-swirl" style="margin-bottom:0.9rem;" viewBox="0 0 180 24" aria-hidden="true"><use href="#doodle-swirl" /></svg>
+                    <div>
+                        <p class="hero-date">
+                            <span>Tanggal</span>
+                            <span class="sep">·</span>
+                            <b>--.--.----</b>
+                        </p>
+                    </div>
+                    <a id="btn-calendar-hero" href="#acara" target="_blank" rel="noopener" class="btn-ink">
+                        <i class="far fa-calendar-plus"></i>
+                        <span>Save The Date</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= QUOTE / AYAT ================= -->
+    <section class="section">
+        <div class="container narrow">
+            <div class="ayat-card rv">
+                <span class="tape"></span>
+                <p class="arabic">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+                <div class="doodle-divider">
+                    <svg viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
+                    <i class="fas fa-star-and-crescent"></i>
+                    <svg viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
+                </div>
+                <p class="ayat-quote">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+                <p class="ayat-src">Q.S. Ar-Rum : 21</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MEMPELAI ================= -->
+    <section id="mempelai" class="section section-warm">
+        <div class="container">
+            <div class="salam-wrap rv">
+                <div class="salam">Assalamu'alaikum Wr. Wb.</div>
+                <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+            </div>
+
+            <div class="couple rv">
+                <article class="person">
+                    <span class="tape"></span>
+                    <div class="person-photo">
+                        <img src="../../asset/img/crop1.jpeg" alt="Mempelai Wanita">
+                    </div>
+                    <span class="person-tag">The Bride</span>
+                    <h3 class="person-name">Unnamed (Mempelai Wanita)</h3>
+                    <div class="doodle-divider" style="margin: 0.65rem auto;">
+                        <svg style="width:52px;" viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
+                        <i class="far fa-heart"></i>
+                        <svg style="width:52px;" viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
+                    </div>
+                    <p>Info orang tua mempelai wanita belum diisi</p>
+                </article>
+
+                <div class="couple-amp" aria-hidden="true">&amp;</div>
+
+                <article class="person">
+                    <span class="tape"></span>
+                    <div class="person-photo">
+                        <img src="../../asset/img/crop2.jpeg" alt="Mempelai Pria">
+                    </div>
+                    <span class="person-tag">The Groom</span>
+                    <h3 class="person-name">Unnamed (Mempelai Pria)</h3>
+                    <div class="doodle-divider" style="margin: 0.65rem auto;">
+                        <svg style="width:52px;" viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
+                        <i class="far fa-heart"></i>
+                        <svg style="width:52px;" viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
+                    </div>
+                    <p>Info orang tua mempelai pria belum diisi</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ACARA ================= -->
+    <section id="acara" class="section">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="eyebrow">Save The Date</span>
+                <h2>Rangkaian Acara</h2>
+                <p class="sub">Tanggal acara belum diatur</p>
+            </div>
+
+            <div class="event-grid rv">
+                <div class="event-card">
+                    <span class="tape"></span>
+                    <div class="ev-doodle"><i class="fas fa-ring"></i></div>
+                    <h4>Akad Nikah</h4>
+                    <div class="event-day">Tanggal belum diatur</div>
+                    <span class="event-time">08:00 WIB — 10:00 WIB</span>
+                </div>
+
+                <div class="event-card">
+                    <span class="tape"></span>
+                    <div class="ev-doodle"><i class="fas fa-cake-candles"></i></div>
+                    <h4>Resepsi</h4>
+                    <div class="event-day">Tanggal belum diatur</div>
+                    <span class="event-time">11:00 WIB — Selesai</span>
+                </div>
+            </div>
+
+            <div class="venue-box rv">
+                <div class="doodle-divider" style="margin-top:0;">
+                    <svg viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
+                    <i class="fas fa-location-dot"></i>
+                    <svg viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
+                </div>
+                <div class="event-address">
+                    <p>Lokasi acara belum diisi</p>
+                </div>
+                <div class="venue-actions">
+                    <a id="btn-maps" href="#acara" target="_blank" rel="noopener" class="btn-ink">
+                        <i class="fas fa-map-pin"></i>
+                        <span>Buka Google Maps</span>
+                    </a>
+                    <a id="btn-calendar" href="#acara" target="_blank" rel="noopener" class="btn-ink btn-ink-solid">
+                        <i class="far fa-calendar-plus"></i>
+                        <span>Simpan Tanggal</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= COUNTDOWN ================= -->
+    <section id="countdown-section" class="section section-warm">
+        <div class="container">
+            <div class="section-head rv" style="margin-bottom:2.2rem;">
+                <span class="eyebrow">Counting Days</span>
+                <h2>Hitung Mundur</h2>
+                <p class="sub">Sampai hari bahagia kita tiba!</p>
+            </div>
+
+            <div id="countdown" class="rv">
+                <div class="cd-box">
+                    <div class="cd-num" id="cd-days">00</div>
+                    <div class="cd-label">Hari</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cd-hours">00</div>
+                    <div class="cd-label">Jam</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cd-min">00</div>
+                    <div class="cd-label">Menit</div>
+                </div>
+                <div class="cd-box">
+                    <div class="cd-num" id="cd-sec">00</div>
+                    <div class="cd-label">Detik</div>
+                </div>
+            </div>
+
+            <div class="rv" style="text-align:center;">
+                <a id="btn-calendar-cd" href="#acara" target="_blank" rel="noopener" class="btn-ink">
+                    <i class="far fa-bell"></i>
+                    <span>Ingatkan Saya</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LOVE STORY ================= -->
+    <section id="story" class="section">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="eyebrow">Our Love Note</span>
+                <h2>Kisah Cinta Kami</h2>
+                <p class="sub">Catatan kecil perjalanan kami berdua</p>
+            </div>
+
+            <div class="timeline rv">
+                <div class="timeline-item">
+                    <div class="timeline-dot"><i class="fas fa-heart"></i></div>
+                    <span class="story-date">Bab 01</span>
+                    <h4>Awal Bertemu</h4>
+                    <p>Cerita perjalanan cinta belum diisi.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"><i class="fas fa-heart"></i></div>
+                    <span class="story-date">Bab 02</span>
+                    <h4>Tumbuh Bersama</h4>
+                    <p>Cerita perjalanan cinta belum diisi.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"><i class="fas fa-heart"></i></div>
+                    <span class="story-date">Bab 03</span>
+                    <h4>Melangkah ke Pelaminan</h4>
+                    <p>Cerita perjalanan cinta belum diisi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= GALERI ================= -->
+    <section id="galeri" class="section section-warm">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="eyebrow">Scrapbook</span>
+                <h2>Galeri Foto</h2>
+                <p class="sub">Kumpulan potret manis kenangan kita</p>
+            </div>
+
+            <div id="gallery" class="gallery-grid rv">
+                <div class="g-item" onclick="openLb(0)"><img src="../../asset/img/pre1.jpeg" alt="Galeri 1" loading="lazy"></div>
+                <div class="g-item" onclick="openLb(1)"><img src="../../asset/img/pre3.jpeg" alt="Galeri 2" loading="lazy"></div>
+                <div class="g-item" onclick="openLb(2)"><img src="../../asset/img/pre6.jpeg" alt="Galeri 3" loading="lazy"></div>
+                <div class="g-item" onclick="openLb(3)"><img src="../../asset/img/pre8.jpeg" alt="Galeri 4" loading="lazy"></div>
+                <div class="g-item" onclick="openLb(4)"><img src="../../asset/img/pre2.jpeg" alt="Galeri 5" loading="lazy"></div>
+                <div class="g-item" onclick="openLb(5)"><img src="../../asset/img/pre4.jpeg" alt="Galeri 6" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lb-backdrop" id="lb-backdrop" onclick="closeLbOutside(event)">
+        <div class="lb-inner">
+            <img id="lb-img" src="" alt="Foto Galeri">
+        </div>
+        <span class="lb-counter-tag" id="lb-counter">01 / 06</span>
+        <button type="button" class="lb-close" onclick="closeLb()" aria-label="Tutup"><i class="fas fa-times"></i></button>
+        <button type="button" class="lb-nav lb-prev" onclick="lbNav(-1)" aria-label="Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="lb-nav lb-next" onclick="lbNav(1)" aria-label="Berikutnya"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- ================= WEDDING GIFT ================= -->
+    <section id="gift" class="section">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="eyebrow">Wedding Gift</span>
+                <h2>Tanda Kasih</h2>
+                <p class="sub">Doa restu Anda adalah kado terindah bagi kami</p>
+            </div>
+
+            <div class="gift-grid rv">
+                <div class="gift-card">
+                    <span class="tape"></span>
+                    <img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA">
+                    <div class="gift-number">Nomor rekening belum diisi</div>
+                    <p class="gift-owner">a.n. Unnamed (Mempelai Wanita)</p>
+                    <button type="button" class="btn-copy" onclick="copyText('', this)">
+                        <i class="far fa-copy"></i>
+                        <span>Salin Rekening</span>
+                    </button>
+                </div>
+
+                <div class="gift-card">
+                    <span class="tape"></span>
+                    <img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA">
+                    <div class="gift-number">Nomor rekening belum diisi</div>
+                    <p class="gift-owner">a.n. Unnamed (Mempelai Pria)</p>
+                    <button type="button" class="btn-copy" onclick="copyText('', this)">
+                        <i class="far fa-copy"></i>
+                        <span>Salin Rekening</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section section-warm">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="eyebrow">Good to Know</span>
+                <h2>Informasi Tambahan</h2>
+                <p class="sub">Info singkat biar acara makin nyaman</p>
+            </div>
+
+            <div class="faq-list rv">
+                <div class="faq-item">
+                    <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                        <span>Apakah tersedia area parkir di lokasi acara?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-a">
+                        Ya, tersedia area parkir luas untuk motor &amp; mobil dan dibantu petugas parkir di lokasi.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                        <span>Apakah ada rekomendasi dress code?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-a">
+                        Bebas rapi &amp; nyaman! Nuansa monokrom (hitam, putih, cream, atau beige) bakal cocok banget buat foto bareng.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= UCAPAN & DOA ================= -->
+    <section id="ucapan" class="section">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="eyebrow">Guestbook</span>
+                <h2>Ucapan &amp; Doa</h2>
+                <p class="sub">Tulis pesan manis &amp; doa terbaik buat kami ya!</p>
+            </div>
+
+            <div class="ucapan-grid rv">
+                <div class="ucapan-card">
+                    <span class="tape"></span>
+                    <h3>Tulis Ucapanmu</h3>
+                    <input type="text" class="ucapan-input" id="uc-name" placeholder="Nama kamu..." maxlength="60">
+                    <textarea class="ucapan-input" id="uc-msg" placeholder="Tulis doa dan ucapan terbaikmu di sini..." maxlength="400"></textarea>
+                    <button type="button" id="btn-kirim" class="btn-ink btn-ink-solid" style="width:100%;" onclick="kirimUcapan()">
+                        <i class="far fa-paper-plane"></i>
+                        <span>Kirim Ucapan</span>
+                    </button>
+                </div>
+
+                <div class="ucapan-card">
+                    <span class="tape"></span>
+                    <h3>Buku Tamu</h3>
+                    <div class="ucapan-list" id="ucapan-list">
+                        <div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Yuk jadi yang pertama nulis di buku tamu!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div class="container rv">
+            <div class="footer-polaroid">
+                <span class="tape"></span>
+                <img src="../../asset/img/pre1.jpeg" alt="Unnamed &amp; Unnamed">
+            </div>
+            <div class="wassalam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</div>
+            <div class="footer-thanks">Terima Kasih!</div>
+            <svg class="cover-swirl" style="margin-bottom:0.6rem;" viewBox="0 0 180 24" aria-hidden="true"><use href="#doodle-swirl" /></svg>
+            <div class="footer-names">Unnamed &amp; Unnamed</div>
+            <div class="footer-date">-- · -- · ----</div>
+        </div>
+    </footer>
+
+    <script>
+        var CONFIG = {
+            couple: 'Unnamed & Unnamed',
+            audioStart: 0,
+            gallery: [
+                '../../asset/img/pre1.jpeg',
+                '../../asset/img/pre3.jpeg',
+                '../../asset/img/pre6.jpeg',
+                '../../asset/img/pre8.jpeg',
+                '../../asset/img/pre2.jpeg',
+                '../../asset/img/pre4.jpeg'
+            ]
+        };
+
+        var params = new URLSearchParams(window.location.search);
+        var toName = params.get('to');
+        var guestEl = document.getElementById('guest-name');
+        if (toName && guestEl) {
+            guestEl.textContent = toName;
+        }
+
+        var toastTimer = null;
+        function showToast(msg) {
+            var el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                el.classList.remove('show');
+            }, 2500);
+        }
+
+        var isPlaying = false;
+        function openInvitation() {
+            var cover = document.getElementById('cover');
+            var audio = document.getElementById('myAudio');
+            var ctrl = document.getElementById('audioControl');
+            var dock = document.getElementById('dock');
+
+            document.body.classList.remove('locked');
+            if (cover) {
+                cover.classList.add('open');
+                setTimeout(function () { cover.classList.add('gone'); }, 950);
+            }
+            if (ctrl) ctrl.style.display = 'flex';
+            if (dock) dock.classList.add('show');
+
+            if (audio) {
+                try {
+                    if (CONFIG.audioStart > 0 && audio.duration > CONFIG.audioStart) {
+                        audio.currentTime = CONFIG.audioStart;
+                    }
+                    var p = audio.play();
+                    if (p && typeof p.then === 'function') {
+                        p.then(function () {
+                            isPlaying = true;
+                            if (ctrl) ctrl.classList.remove('audio-paused');
+                        }).catch(function () {
+                            isPlaying = false;
+                            if (ctrl) ctrl.classList.add('audio-paused');
+                        });
+                    }
+                } catch (e) {
+                    isPlaying = false;
+                }
+            }
+        }
+
+        function toggleAudio() {
+            var audio = document.getElementById('myAudio');
+            var ctrl = document.getElementById('audioControl');
+            if (!audio || !ctrl) return;
+
+            if (isPlaying) {
+                audio.pause();
+                ctrl.classList.add('audio-paused');
+                ctrl.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                isPlaying = false;
+            } else {
+                audio.play().catch(function () {});
+                ctrl.classList.remove('audio-paused');
+                ctrl.innerHTML = '<i class="fas fa-music"></i>';
+                isPlaying = true;
+            }
+        }
+
+        function toggleFaq(btn) {
+            var item = btn.closest('.faq-item');
+            if (!item) return;
+            var wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(function (el) {
+                el.classList.remove('open');
+            });
+            if (!wasOpen) item.classList.add('open');
+        }
+
+        function copyText(text, btn) {
+            if (!text) {
+                showToast('Nomor rekening belum tersedia');
+                return;
+            }
+            var done = function () {
+                showToast('Nomor rekening berhasil disalin!');
+                if (btn) {
+                    var orig = btn.innerHTML;
+                    btn.innerHTML = '<i class="fas fa-check"></i><span>Tersalin</span>';
+                    setTimeout(function () { btn.innerHTML = orig; }, 1800);
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(function () {
+                    fallbackCopy(text);
+                    done();
+                });
+            } else {
+                fallbackCopy(text);
+                done();
+            }
+        }
+
+        function fallbackCopy(text) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+        }
+
+        /* Lightbox */
+        var lbCurrent = 0;
+        function openLb(idx) {
+            var list = CONFIG.gallery || [];
+            if (!list.length) return;
+            lbCurrent = ((idx % list.length) + list.length) % list.length;
+            var bd = document.getElementById('lb-backdrop');
+            if (bd) bd.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            updateLb(true);
+        }
+
+        function closeLb() {
+            var bd = document.getElementById('lb-backdrop');
+            if (bd) bd.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function closeLbOutside(e) {
+            if (e.target.id === 'lb-backdrop' || e.target.classList.contains('lb-inner')) {
+                closeLb();
+            }
+        }
+
+        function lbNav(dir) {
+            var list = CONFIG.gallery || [];
+            if (!list.length) return;
+            lbCurrent = (lbCurrent + dir + list.length) % list.length;
+            updateLb(false);
+        }
+
+        function updateLb(instant) {
+            var list = CONFIG.gallery || [];
+            var img = document.getElementById('lb-img');
+            var counter = document.getElementById('lb-counter');
+            if (!img || !list.length) return;
+            if (!instant) img.style.opacity = '0';
+            setTimeout(function () {
+                img.src = list[lbCurrent];
+                img.style.opacity = '1';
+            }, instant ? 0 : 140);
+            if (counter) {
+                counter.textContent = String(lbCurrent + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+            }
+        }
+
+        var touchStartX = 0;
+        var lbBackdrop = document.getElementById('lb-backdrop');
+        if (lbBackdrop) {
+            lbBackdrop.addEventListener('touchstart', function (e) {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            lbBackdrop.addEventListener('touchend', function (e) {
+                var dx = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(dx) > 50) lbNav(dx < 0 ? 1 : -1);
+            }, { passive: true });
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (!lbBackdrop || !lbBackdrop.classList.contains('active')) return;
+            if (e.key === 'ArrowRight') lbNav(1);
+            if (e.key === 'ArrowLeft') lbNav(-1);
+            if (e.key === 'Escape') closeLb();
+        });
+
+        /* Ucapan & Doa */
+        function escHtml(s) {
+            return String(s || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderUcapan(data) {
+            var list = document.getElementById('ucapan-list');
+            if (!list) return;
+            if (!data || data.length === 0) {
+                list.innerHTML = '<div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Yuk jadi yang pertama nulis di buku tamu!</div>';
+                return;
+            }
+            list.innerHTML = '';
+            data.forEach(function (u) {
+                var el = document.createElement('div');
+                el.className = 'ucapan-bubble';
+                el.innerHTML = '<div class="uc-name">' + escHtml(u.nama) + '</div>'
+                    + '<p class="uc-msg">' + escHtml(u.pesan) + '</p>';
+                list.appendChild(el);
+            });
+        }
+
+        var localWishes = [];
+        function kirimUcapan() {
+            var nameEl = document.getElementById('uc-name');
+            var msgEl = document.getElementById('uc-msg');
+            var nama = (nameEl && nameEl.value || '').trim();
+            var pesan = (msgEl && msgEl.value || '').trim();
+            if (!nama || !pesan) {
+                showToast('Mohon lengkapi nama dan ucapan ya!');
+                return;
+            }
+            localWishes.unshift({ nama: nama, pesan: pesan });
+            renderUcapan(localWishes);
+            if (nameEl) nameEl.value = '';
+            if (msgEl) msgEl.value = '';
+            showToast('Terima kasih atas ucapan & doanya!');
+        }
+
+        /* Reveal observer */
+        (function () {
+            var els = document.querySelectorAll('.rv');
+            if ('IntersectionObserver' in window) {
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08 });
+                els.forEach(function (el) { io.observe(el); });
+            } else {
+                els.forEach(function (el) { el.classList.add('in'); });
+            }
+        })();
+    </script>
+</body>
+
+</html>

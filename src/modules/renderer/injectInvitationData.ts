@@ -652,6 +652,14 @@ export function injectInvitationIntoIframe(
   setDateWidgetText(".stub-month", dateParts ? dateParts.monthName : "")
   setDateWidgetText(".stub-year", dateParts ? dateParts.yearNum : "")
 
+  // Sketchbook Doodle stacked heart date (DD / MM / YY)
+  setDateWidgetText(".doodle-date-d", dateParts ? dateParts.dayNum : "--")
+  setDateWidgetText(".doodle-date-m", dateParts ? dateParts.monthNum : "--")
+  setDateWidgetText(
+    ".doodle-date-y",
+    dateParts ? dateParts.yearNum.slice(-2) : "--"
+  )
+
   // Pantai-frangipani .invite .big & .invite .day
   setDateWidgetText(
     ".invite .big",
@@ -689,7 +697,7 @@ export function injectInvitationIntoIframe(
     dateParts ? `${dateParts.dayName} · ${dateParts.monthYear}` : ""
   )
   setDateWidgetText(
-    ".hero .date, .hero .chip, #acara .section-head .sub, .acara-bg .section-sub",
+    ".hero .date, .hero .chip, #acara .section-head .sub, .acara-bg .section-sub, .pink-scallop-date",
     dateParts ? dateParts.fullDateComma : ""
   )
   setDateWidgetText(
