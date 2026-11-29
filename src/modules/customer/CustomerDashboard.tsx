@@ -37,6 +37,7 @@ import type { DetailSubTab } from "@/modules/customer/types"
 import { getAccessToken, clearTokens } from "@/lib/api"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog"
+import { BrandLogo } from "@/components/BrandLogo"
 
 type SidebarMenu = "detail" | "share" | "profile"
 
@@ -169,8 +170,8 @@ export function CustomerDashboard() {
       {/* MOBILE TOP APP BAR (< lg) */}
       <header className="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#E5DDD5] px-4 h-14 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <Link to="/" className="font-serif text-lg font-bold text-[#2C2018]">
-            In<span className="text-[#C89B57]">vitaa</span>
+          <Link to="/" className="shrink-0" aria-label="Invitaa.id">
+            <BrandLogo variant="light" className="h-7 w-auto" />
           </Link>
           <Badge
             variant={
@@ -219,8 +220,8 @@ export function CustomerDashboard() {
       <aside className="hidden lg:flex w-60 shrink-0 border-r border-[#E5DDD5] bg-white flex-col justify-between p-5 sticky top-0 h-screen">
         <div className="space-y-6">
           <div>
-            <Link to="/" className="font-serif text-xl font-bold text-[#2C2018]">
-              In<span className="text-[#C89B57]">vitaa</span>
+            <Link to="/" className="inline-block" aria-label="Invitaa.id">
+              <BrandLogo variant="light" className="h-9 w-auto" />
             </Link>
             <div className="mt-2">
               <Badge

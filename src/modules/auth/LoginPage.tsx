@@ -1,6 +1,7 @@
 import React, { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { ArrowLeft, Loader2 } from "lucide-react"
+import { BrandLogo } from "@/components/BrandLogo"
 import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { loginApi, getMeApi } from "@/lib/api"
@@ -80,9 +81,9 @@ export default function LoginPage() {
         </Link>
 
         <div className="rounded-3xl border border-[#E5DDD5] bg-white p-6 sm:p-8 shadow-xs space-y-6">
-          <div className="text-center space-y-1.5">
-            <Link to="/" className="font-serif text-2xl font-bold text-[#2C2018]">
-              In<span className="text-[#C89B57]">vitaa</span>
+          <div className="text-center space-y-2">
+            <Link to="/" className="inline-flex justify-center">
+              <BrandLogo variant="light" className="h-10 w-auto" />
             </Link>
             <h1 className="text-xl font-bold">Masuk ke Akun Anda</h1>
             <p className="text-xs text-[#6B5B4E]">

@@ -16,6 +16,7 @@ import { useWinvit } from "@/context/WinvitContext"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
+import { BrandLogo } from "@/components/BrandLogo"
 import {
   DataTable,
   type DataTableColumn,
@@ -384,8 +385,8 @@ export function AdminDashboard() {
       {/* Mobile Top Bar */}
       <header className="lg:hidden sticky top-0 z-30 bg-white border-b border-[#E5DDD5] px-4 h-14 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Link to="/" className="font-serif text-lg font-bold text-[#2C2018]">
-            In<span className="text-[#C89B57]">vitaa</span>
+          <Link to="/" className="shrink-0" aria-label="Invitaa.id">
+            <BrandLogo variant="light" className="h-7 w-auto" />
           </Link>
           <span className="text-xs text-[#6B5B4E]">Admin</span>
         </div>
@@ -407,10 +408,10 @@ export function AdminDashboard() {
       <aside className="hidden lg:flex w-60 shrink-0 border-r border-[#E5DDD5] bg-white flex-col justify-between p-5 sticky top-0 h-screen">
         <div className="space-y-6">
           <div>
-            <Link to="/" className="font-serif text-xl font-bold text-[#2C2018]">
-              In<span className="text-[#C89B57]">vitaa</span>
+            <Link to="/" className="inline-block" aria-label="Invitaa.id">
+              <BrandLogo variant="light" className="h-9 w-auto" />
             </Link>
-            <p className="text-xs text-[#6B5B4E] mt-0.5">Admin Panel</p>
+            <p className="text-xs text-[#6B5B4E] mt-1">Admin Panel</p>
           </div>
 
           <nav className="space-y-1">

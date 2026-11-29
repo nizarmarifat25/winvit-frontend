@@ -7,6 +7,7 @@ import type { ThemeItem } from "@/types/winvit"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog"
 import { InvitationLoader } from "@/components/InvitationLoader"
+import { BrandLogo } from "@/components/BrandLogo"
 import { Button } from "@/components/ui/button"
 import {
   Accordion,
@@ -22,7 +23,6 @@ import {
   CheckCircle2,
   Clock,
   Copy,
-  Crown,
   ExternalLink,
   Eye,
   Gem,
@@ -273,23 +273,17 @@ export default function LandingPage() {
       {/* ==================== NAVBAR ==================== */}
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${scrolled
-            ? "bg-[#FAF6F1]/92 backdrop-blur-xl border-b border-[#E5DDD5] shadow-[0_6px_24px_rgba(44,32,24,0.05)]"
-            : "bg-transparent border-b border-transparent"
+          ? "bg-[#FAF6F1]/92 backdrop-blur-xl border-b border-[#E5DDD5] shadow-[0_6px_24px_rgba(44,32,24,0.05)]"
+          : "bg-transparent border-b border-transparent"
           }`}
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-6 h-[74px] flex items-center justify-between gap-4">
-          <a href="#home" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 rounded-xl bg-[#2C2018] text-[#E5C27A] grid place-items-center shadow-xs group-hover:bg-[#A8763E] group-hover:text-white transition-colors">
-              <Crown className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-serif-display text-xl font-bold tracking-tight text-[#2C2018]">
-                In<span className="text-[#C89B57]">vitaa</span>
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C7868] mt-0.5">
-                Wedding Invitation
-              </span>
-            </div>
+          <a
+            href="#home"
+            className="flex items-center group shrink-0 transition-opacity hover:opacity-90"
+            aria-label="Invitaa.id Beranda"
+          >
+            <BrandLogo variant="light" className="h-9 sm:h-10 w-auto" />
           </a>
 
           <ul className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#6B5B4E]">
@@ -506,36 +500,7 @@ export default function LandingPage() {
             </div>
 
             {/* Refined Trust Stats */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="290"
-              className="pt-4 border-t border-[#E5DDD5] grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0"
-            >
-              <div>
-                <p className="font-serif-display text-2xl sm:text-3xl font-bold text-[#2C2018]">
-                  {themes.length}+
-                </p>
-                <p className="text-[11px] sm:text-xs text-[#6B5B4E]">
-                  Desain Kurasi
-                </p>
-              </div>
-              <div className="border-x border-[#E5DDD5] px-3">
-                <p className="font-serif-display text-2xl sm:text-3xl font-bold text-[#2C2018]">
-                  0%
-                </p>
-                <p className="text-[11px] sm:text-xs text-[#6B5B4E]">
-                  Potongan Amplop
-                </p>
-              </div>
-              <div>
-                <p className="font-serif-display text-2xl sm:text-3xl font-bold text-[#2C2018]">
-                  &infin;
-                </p>
-                <p className="text-[11px] sm:text-xs text-[#6B5B4E]">
-                  Tamu Undangan
-                </p>
-              </div>
-            </div>
+
           </div>
 
           {/* Right High-Fashion Contrast Stage + 3-Device Depth Fan Showcase */}
@@ -550,20 +515,6 @@ export default function LandingPage() {
               {/* Architectural Gold Hairline Grid + Warm Champagne Spotlight */}
               <div className="pointer-events-none absolute inset-0 hero-stage-grid opacity-75 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_78%)]" />
               <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 sm:w-[420px] sm:h-[420px] rounded-full bg-[radial-gradient(circle,_rgba(229,194,122,0.22)_0%,_rgba(168,118,62,0.08)_42%,_transparent_70%)] blur-2xl animate-aura-pulse" />
-
-              {/* Top Editorial Stage Bar */}
-              <div className="relative z-20 flex items-center justify-between gap-2 pb-4 text-white/80">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#E5C27A] shadow-[0_0_10px_#E5C27A]" />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#E5C27A]">
-                    Showcase Tema Pilihan
-                  </span>
-                </div>
-                <span className="font-mono text-[11px] text-white/50">
-                  {String(heroThemeIdx + 1).padStart(2, "0")} /{" "}
-                  {String(heroThemes.length || 1).padStart(2, "0")}
-                </span>
-              </div>
 
               {/* 3-Device Depth Fan Stage */}
               <div className="relative flex items-center justify-center py-2 sm:py-3 min-h-[420px] sm:min-h-[455px]">
@@ -631,20 +582,7 @@ export default function LandingPage() {
                   </button>
                 )}
 
-                {/* Floating Micro-Badge Top-Left (Custom Link Personal) */}
-                <div className="hidden sm:flex items-center gap-2 absolute left-1 top-3 z-30 rounded-2xl border border-white/15 bg-[#1B1410]/85 backdrop-blur-md px-3 py-2 shadow-xl animate-float-left">
-                  <div className="w-7 h-7 rounded-lg bg-[#E5C27A]/15 text-[#E5C27A] grid place-items-center shrink-0">
-                    <Sparkles className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-[10px] font-bold text-white leading-tight">
-                      Link Custom Personal
-                    </p>
-                    <p className="text-[10px] font-mono text-[#E5C27A]/90 truncate max-w-[138px]">
-                      /u/nama-pasangan
-                    </p>
-                  </div>
-                </div>
+
 
                 {/* Center Primary iPhone 17 Pro Hardware Mockup */}
                 <div className="relative z-20 w-[238px] sm:w-[254px] rounded-[44px] p-[3px] bg-gradient-to-b from-[#9c9186] via-[#342f2c] to-[#635b54] shadow-[0_28px_64px_rgba(0,0,0,0.68),0_0_0_1px_rgba(229,194,122,0.18)] transition-transform duration-500 hover:-translate-y-1">
@@ -713,20 +651,6 @@ export default function LandingPage() {
                   </div>
                 </div>
 
-                {/* Floating Micro-Badge Bottom-Right (0% Potongan) */}
-                <div className="hidden sm:flex items-center gap-2 absolute right-1 bottom-4 z-30 rounded-2xl border border-white/15 bg-[#1B1410]/85 backdrop-blur-md px-3 py-2 shadow-xl animate-float-right">
-                  <div className="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 grid place-items-center shrink-0">
-                    <Wallet className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="text-left">
-                    <p className="text-[10px] font-bold text-white leading-tight">
-                      Amplop Digital 0%
-                    </p>
-                    <p className="text-[10px] text-white/65">
-                      Langsung ke rekeningmu
-                    </p>
-                  </div>
-                </div>
               </div>
 
               {/* Interactive Theme Switcher Dock with Palette Dots & Auto-Cycle Progress */}
@@ -740,11 +664,10 @@ export default function LandingPage() {
                         key={t.id}
                         type="button"
                         onClick={() => setHeroThemeIdx(idx)}
-                        className={`relative overflow-hidden rounded-xl px-2.5 py-2 text-left transition cursor-pointer ${
-                          active
-                            ? "bg-white/14 text-white ring-1 ring-[#E5C27A]/45"
-                            : "text-white/60 hover:text-white hover:bg-white/[0.06]"
-                        }`}
+                        className={`relative overflow-hidden rounded-xl px-2.5 py-2 text-left transition cursor-pointer ${active
+                          ? "bg-white/14 text-white ring-1 ring-[#E5C27A]/45"
+                          : "text-white/60 hover:text-white hover:bg-white/[0.06]"
+                          }`}
                       >
                         <div className="flex items-center gap-1.5">
                           <span
@@ -790,10 +713,6 @@ export default function LandingPage() {
                 Siap Sebar dalam 3 Langkah Simpel
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#6B5B4E] max-w-md">
-              Tanpa ribet coding atau tunggu lama. Begitu pesanan aktif, kamu
-              bebas kelola seluruh isi undangan langsung dari dashboard.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
@@ -837,10 +756,6 @@ export default function LandingPage() {
               Pilih Desain Undangan{" "}
               <em className="text-[#A8763E] italic font-semibold">Impianmu</em>
             </h2>
-            <p className="text-[#6B5B4E] text-sm sm:text-base">
-              Coba simulasi nama tamu dan lihat tampilan setiap tema di HP,
-              Tablet, maupun Laptop sebelum memesan.
-            </p>
           </div>
 
           {/* Unified Search + Guest Simulation Toolbar */}
@@ -910,8 +825,8 @@ export default function LandingPage() {
                   type="button"
                   onClick={() => setThemeCat(id)}
                   className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer inline-flex items-center gap-1.5 ${active
-                      ? "bg-[#2C2018] text-white border-[#2C2018] shadow-xs"
-                      : "bg-white text-[#6B5B4E] border-[#E5DDD5] hover:border-[#C89B57] hover:text-[#2C2018]"
+                    ? "bg-[#2C2018] text-white border-[#2C2018] shadow-xs"
+                    : "bg-white text-[#6B5B4E] border-[#E5DDD5] hover:border-[#C89B57] hover:text-[#2C2018]"
                     }`}
                 >
                   <Icon
@@ -988,8 +903,8 @@ export default function LandingPage() {
                             }))
                           }
                           className={`w-8 h-7 rounded-full inline-flex items-center justify-center transition cursor-pointer ${activeDev === "trio"
-                              ? "bg-[#2C2018] text-white"
-                              : "text-[#8C7868] hover:text-[#2C2018]"
+                            ? "bg-[#2C2018] text-white"
+                            : "text-[#8C7868] hover:text-[#2C2018]"
                             }`}
                         >
                           <Smartphone className="w-3.5 h-3.5" />
@@ -1004,8 +919,8 @@ export default function LandingPage() {
                             }))
                           }
                           className={`w-8 h-7 rounded-full inline-flex items-center justify-center transition cursor-pointer ${activeDev === "tablet"
-                              ? "bg-[#2C2018] text-white"
-                              : "text-[#8C7868] hover:text-[#2C2018]"
+                            ? "bg-[#2C2018] text-white"
+                            : "text-[#8C7868] hover:text-[#2C2018]"
                             }`}
                         >
                           <Tablet className="w-3.5 h-3.5" />
@@ -1020,8 +935,8 @@ export default function LandingPage() {
                             }))
                           }
                           className={`w-8 h-7 rounded-full inline-flex items-center justify-center transition cursor-pointer ${activeDev === "desktop"
-                              ? "bg-[#2C2018] text-white"
-                              : "text-[#8C7868] hover:text-[#2C2018]"
+                            ? "bg-[#2C2018] text-white"
+                            : "text-[#8C7868] hover:text-[#2C2018]"
                             }`}
                         >
                           <Laptop className="w-3.5 h-3.5" />
@@ -1273,7 +1188,7 @@ export default function LandingPage() {
                 <button
                   type="button"
                   onClick={() => {
-                    navigator.clipboard?.writeText("1234567890").catch(() => {})
+                    navigator.clipboard?.writeText("1234567890").catch(() => { })
                     setCopiedDemoBank(true)
                     triggerToast("Contoh nomor rekening berhasil disalin!")
                     window.setTimeout(() => setCopiedDemoBank(false), 1800)
@@ -1505,10 +1420,6 @@ export default function LandingPage() {
               <h2 className="font-serif-display text-3xl font-bold text-[#2C2018]">
                 Pertanyaan yang Sering Diajukan
               </h2>
-              <p className="text-sm text-[#6B5B4E] leading-relaxed">
-                Masih ada hal yang ingin ditanyakan seputar pemesanan atau cara
-                mengelola undangan digital di Invitaa?
-              </p>
             </div>
 
             <div
@@ -1597,10 +1508,6 @@ export default function LandingPage() {
               <h2 className="font-serif-display text-2xl sm:text-4xl font-bold leading-tight">
                 Siap Membuat Undangan Pernikahan Impian?
               </h2>
-              <p className="text-white/75 text-sm sm:text-base max-w-xl">
-                Pilih dari {themes.length} tema eksklusif Invitaa dan mulai
-                personalisasi undanganmu hari ini.
-              </p>
             </div>
             <div className="relative z-10 flex flex-wrap gap-3 shrink-0">
               <Button
@@ -1624,14 +1531,9 @@ export default function LandingPage() {
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-5 space-y-2.5">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-[#2C2018] text-[#E5C27A] grid place-items-center">
-                <Crown className="w-4 h-4" />
-              </div>
-              <span className="font-serif-display text-xl font-bold text-[#2C2018]">
-                In<span className="text-[#C89B57]">vitaa</span>
-              </span>
-            </div>
+            <a href="#home" className="inline-flex items-center" aria-label="Invitaa.id">
+              <BrandLogo variant="light" className="h-9 w-auto" />
+            </a>
             <p className="text-xs sm:text-sm text-[#6B5B4E] max-w-sm leading-relaxed">
               Platform undangan pernikahan digital dengan desain adat Nusantara
               hingga modern luxury. Praktis dikelola, elegan dibagikan.
@@ -1688,7 +1590,7 @@ export default function LandingPage() {
         </div>
 
         <div className="border-t border-[#E5DDD5] py-4 text-center text-xs text-[#8C7868]">
-          &copy; 2026 <strong className="text-[#2C2018]">Invitaa</strong>.
+          &copy; 2026 <strong className="text-[#2C2018]">Invitaa.id</strong>.
           Seluruh hak cipta dilindungi.
         </div>
       </footer>
@@ -1718,8 +1620,8 @@ export default function LandingPage() {
                 <div className="space-y-5 min-w-0">
                   <div
                     className={`flex items-center ${modalSidebarCollapsed
-                        ? "justify-center"
-                        : "justify-between gap-2"
+                      ? "justify-center"
+                      : "justify-between gap-2"
                       }`}
                   >
                     {!modalSidebarCollapsed && (
@@ -1788,8 +1690,8 @@ export default function LandingPage() {
                             title={`${itemSpec.label} (${itemSpec.screenLabel})`}
                             onClick={() => setModalDevice(id)}
                             className={`w-full flex items-center ${modalSidebarCollapsed
-                                ? "justify-center h-10 rounded-xl"
-                                : "justify-between px-3 py-2.5 rounded-xl"
+                              ? "justify-center h-10 rounded-xl"
+                              : "justify-between px-3 py-2.5 rounded-xl"
                               } text-xs font-semibold transition cursor-pointer ${active
                                 ? "bg-[#C89B57] text-slate-950 shadow-sm"
                                 : "text-slate-300 hover:text-white hover:bg-white/10"
@@ -1806,8 +1708,8 @@ export default function LandingPage() {
                             {!modalSidebarCollapsed && (
                               <span
                                 className={`text-[10px] font-mono ${active
-                                    ? "text-slate-900/75"
-                                    : "text-slate-500"
+                                  ? "text-slate-900/75"
+                                  : "text-slate-500"
                                   }`}
                               >
                                 {itemSpec.screenLabel}
@@ -1830,8 +1732,8 @@ export default function LandingPage() {
                           type="button"
                           onClick={() => setModalZoomMode("fit")}
                           className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${modalZoomMode === "fit"
-                              ? "bg-white text-slate-950 shadow-xs"
-                              : "text-slate-300 hover:text-white"
+                            ? "bg-white text-slate-950 shadow-xs"
+                            : "text-slate-300 hover:text-white"
                             }`}
                         >
                           Fit ({modalFitPct}%)
@@ -1840,8 +1742,8 @@ export default function LandingPage() {
                           type="button"
                           onClick={() => setModalZoomMode("actual")}
                           className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${modalZoomMode === "actual"
-                              ? "bg-white text-slate-950 shadow-xs"
-                              : "text-slate-300 hover:text-white"
+                            ? "bg-white text-slate-950 shadow-xs"
+                            : "text-slate-300 hover:text-white"
                             }`}
                         >
                           100% Asli
@@ -1886,8 +1788,8 @@ export default function LandingPage() {
                     title="Tutup preview"
                     onClick={() => setPreviewTheme(null)}
                     className={`w-full flex items-center ${modalSidebarCollapsed
-                        ? "justify-center h-10 rounded-xl"
-                        : "justify-center gap-1.5 py-2 rounded-xl"
+                      ? "justify-center h-10 rounded-xl"
+                      : "justify-center gap-1.5 py-2 rounded-xl"
                       } bg-white/10 hover:bg-red-500 text-white text-xs font-semibold transition cursor-pointer`}
                   >
                     <X className="w-4 h-4" />
@@ -1926,8 +1828,8 @@ export default function LandingPage() {
             <div
               ref={modalStageRef}
               className={`flex-1 h-full min-w-0 flex ${isModalPhone
-                  ? "p-0 overflow-hidden bg-black"
-                  : `${modalZoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} p-4 bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#090d16_65%,_#03050a_100%)]`
+                ? "p-0 overflow-hidden bg-black"
+                : `${modalZoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} p-4 bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#090d16_65%,_#03050a_100%)]`
                 }`}
             >
               <div
@@ -1936,9 +1838,9 @@ export default function LandingPage() {
                   isModalPhone
                     ? undefined
                     : {
-                        width: spec.width * modalScale,
-                        height: spec.height * modalScale,
-                      }
+                      width: spec.width * modalScale,
+                      height: spec.height * modalScale,
+                    }
                 }
               >
                 <div
@@ -1947,41 +1849,41 @@ export default function LandingPage() {
                     isModalPhone
                       ? { width: "100%", height: "100%" }
                       : {
-                          width: spec.width,
-                          height: spec.height,
-                          transform: `scale(${modalScale})`,
-                          transformOrigin: "top left",
-                        }
+                        width: spec.width,
+                        height: spec.height,
+                        transform: `scale(${modalScale})`,
+                        transformOrigin: "top left",
+                      }
                   }
                 >
                   <div
                     className={`relative flex-1 min-h-0 flex flex-col transition-all duration-300 ${isModalPhone
-                        ? "w-full h-full bg-black"
-                        : effectiveModalDevice === "mobile"
-                          ? "w-full rounded-[50px] p-[3px] bg-gradient-to-b from-[#635e59] via-[#2b2927] to-[#4b4743] shadow-2xl"
-                          : effectiveModalDevice === "tablet"
-                            ? "w-full rounded-[32px] p-[3px] bg-gradient-to-b from-[#51555e] via-[#22242a] to-[#3a3d45] shadow-2xl"
-                            : "w-[93%] rounded-t-[20px] p-[2.5px] pb-0 bg-gradient-to-b from-[#626670] via-[#2c2f36] to-[#1c1e24] shadow-2xl"
+                      ? "w-full h-full bg-black"
+                      : effectiveModalDevice === "mobile"
+                        ? "w-full rounded-[50px] p-[3px] bg-gradient-to-b from-[#635e59] via-[#2b2927] to-[#4b4743] shadow-2xl"
+                        : effectiveModalDevice === "tablet"
+                          ? "w-full rounded-[32px] p-[3px] bg-gradient-to-b from-[#51555e] via-[#22242a] to-[#3a3d45] shadow-2xl"
+                          : "w-[93%] rounded-t-[20px] p-[2.5px] pb-0 bg-gradient-to-b from-[#626670] via-[#2c2f36] to-[#1c1e24] shadow-2xl"
                       }`}
                   >
                     <div
                       className={`relative w-full h-full flex flex-col ${isModalPhone
-                          ? "bg-black"
-                          : effectiveModalDevice === "mobile"
-                            ? "rounded-[47px] bg-[#08080a] p-[10px]"
-                            : effectiveModalDevice === "tablet"
-                              ? "rounded-[29px] bg-[#08080a] p-[14px]"
-                              : "rounded-t-[18px] bg-[#08080a] p-[10px] pb-[6px]"
+                        ? "bg-black"
+                        : effectiveModalDevice === "mobile"
+                          ? "rounded-[47px] bg-[#08080a] p-[10px]"
+                          : effectiveModalDevice === "tablet"
+                            ? "rounded-[29px] bg-[#08080a] p-[14px]"
+                            : "rounded-t-[18px] bg-[#08080a] p-[10px] pb-[6px]"
                         }`}
                     >
                       <div
                         className={`relative w-full flex-1 min-h-0 overflow-hidden bg-black ${isModalPhone
-                            ? ""
-                            : effectiveModalDevice === "mobile"
-                              ? "rounded-[38px]"
-                              : effectiveModalDevice === "tablet"
-                                ? "rounded-[18px]"
-                                : "rounded-[8px]"
+                          ? ""
+                          : effectiveModalDevice === "mobile"
+                            ? "rounded-[38px]"
+                            : effectiveModalDevice === "tablet"
+                              ? "rounded-[18px]"
+                              : "rounded-[8px]"
                           }`}
                       >
                         {!isModalPhone && effectiveModalDevice === "mobile" && (
@@ -2007,9 +1909,8 @@ export default function LandingPage() {
                               setModalIframeReady(true)
                             })
                           }}
-                          className={`w-full h-full border-0 block transition-opacity duration-500 ${
-                            modalIframeReady ? "opacity-100" : "opacity-0"
-                          }`}
+                          className={`w-full h-full border-0 block transition-opacity duration-500 ${modalIframeReady ? "opacity-100" : "opacity-0"
+                            }`}
                         />
                         <InvitationLoader
                           visible={!modalIframeReady}
@@ -2023,8 +1924,8 @@ export default function LandingPage() {
                             effectiveModalDevice === "tablet") && (
                             <div
                               className={`pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 z-20 h-[4px] rounded-full bg-white/70 ${effectiveModalDevice === "mobile"
-                                  ? "w-[120px]"
-                                  : "w-[144px]"
+                                ? "w-[120px]"
+                                : "w-[144px]"
                                 }`}
                             />
                           )}

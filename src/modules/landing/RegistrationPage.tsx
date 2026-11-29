@@ -12,6 +12,7 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
+import { BrandLogo } from "@/components/BrandLogo"
 import { getPublicThemesApi, placeOrderApi } from "@/lib/api"
 
 interface PublicThemeItem {
@@ -195,6 +196,9 @@ export default function RegistrationPage() {
           ) : (
             <>
               <header className="mb-6">
+                <Link to="/" className="inline-block mb-3" aria-label="Invitaa.id">
+                  <BrandLogo variant="light" className="h-8 w-auto" />
+                </Link>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A8763E]">
                   Invitaa Order
                 </p>
