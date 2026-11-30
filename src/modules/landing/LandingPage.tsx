@@ -280,11 +280,10 @@ export default function LandingPage() {
     <div className="min-h-screen flex flex-col bg-[#FAF6F1] text-[#2C2018] overflow-x-clip">
       {/* ==================== NAVBAR ==================== */}
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
-          scrolled || mobileMenuOpen
+        className={`sticky top-0 z-40 w-full transition-all duration-300 ${scrolled || mobileMenuOpen
             ? "bg-[#FAF6F1]/95 backdrop-blur-xl border-b border-[#E5DDD5] shadow-[0_6px_24px_rgba(44,32,24,0.06)]"
             : "bg-transparent border-b border-transparent"
-        }`}
+          }`}
       >
         <div className="max-w-[1320px] mx-auto px-5 sm:px-6 h-[74px] flex items-center justify-between gap-4">
           <a
@@ -380,18 +379,16 @@ export default function LandingPage() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
           >
             <Menu
-              className={`w-6 h-6 absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                mobileMenuOpen
+              className={`w-6 h-6 absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen
                   ? "opacity-0 rotate-90 scale-75"
                   : "opacity-100 rotate-0 scale-100"
-              }`}
+                }`}
             />
             <X
-              className={`w-6 h-6 absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                mobileMenuOpen
+              className={`w-6 h-6 absolute transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen
                   ? "opacity-100 rotate-0 scale-100"
                   : "opacity-0 -rotate-90 scale-75"
-              }`}
+                }`}
             />
           </button>
         </div>
@@ -400,17 +397,15 @@ export default function LandingPage() {
         <div
           id="mobile-nav-drawer"
           aria-hidden={!mobileMenuOpen}
-          className={`md:hidden absolute inset-x-0 top-full grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            mobileMenuOpen
+          className={`md:hidden absolute inset-x-0 top-full grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen
               ? "grid-rows-[1fr] opacity-100 pointer-events-auto"
               : "grid-rows-[0fr] opacity-0 pointer-events-none"
-          }`}
+            }`}
         >
           <div className="overflow-hidden">
             <div
-              className={`bg-[#FAF6F1]/98 backdrop-blur-xl border-b border-[#E5DDD5] px-6 pt-3 pb-5 flex flex-col gap-1 shadow-[0_24px_48px_-12px_rgba(44,32,24,0.18)] text-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                mobileMenuOpen ? "translate-y-0" : "-translate-y-3"
-              }`}
+              className={`bg-[#FAF6F1]/98 backdrop-blur-xl border-b border-[#E5DDD5] px-6 pt-3 pb-5 flex flex-col gap-1 shadow-[0_24px_48px_-12px_rgba(44,32,24,0.18)] text-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen ? "translate-y-0" : "-translate-y-3"
+                }`}
             >
               {[
                 { href: "#cara-kerja", label: "Cara Kerja" },
@@ -427,11 +422,10 @@ export default function LandingPage() {
                   style={{
                     transitionDelay: mobileMenuOpen ? `${idx * 35}ms` : "0ms",
                   }}
-                  className={`font-medium py-2.5 px-2 -mx-2 rounded-xl border-b border-[#ECE3D8]/80 text-[#2C2018] hover:bg-white/70 hover:text-[#A8763E] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    mobileMenuOpen
+                  className={`font-medium py-2.5 px-2 -mx-2 rounded-xl border-b border-[#ECE3D8]/80 text-[#2C2018] hover:bg-white/70 hover:text-[#A8763E] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 -translate-y-2"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </a>
@@ -441,11 +435,10 @@ export default function LandingPage() {
                 style={{
                   transitionDelay: mobileMenuOpen ? "185ms" : "0ms",
                 }}
-                className={`pt-2 flex flex-col gap-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                  mobileMenuOpen
+                className={`pt-2 flex flex-col gap-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 -translate-y-2"
-                }`}
+                  }`}
               >
                 {authUser ? (
                   <div className="flex items-center justify-between gap-2 py-1">
@@ -505,11 +498,10 @@ export default function LandingPage() {
       <div
         aria-hidden="true"
         onClick={() => setMobileMenuOpen(false)}
-        className={`md:hidden fixed inset-0 z-30 bg-[#2C2018]/28 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${
-          mobileMenuOpen
+        className={`md:hidden fixed inset-0 z-30 bg-[#2C2018]/28 backdrop-blur-[2px] transition-opacity duration-300 ease-out ${mobileMenuOpen
             ? "opacity-100 pointer-events-auto"
             : "opacity-0 pointer-events-none"
-        }`}
+          }`}
       />
 
       <main className="max-w-[1320px] mx-auto px-5 sm:px-6 w-full flex-1">
@@ -1175,10 +1167,6 @@ export default function LandingPage() {
                 Satu Undangan
               </em>
             </h2>
-            <p className="text-[#6B5B4E] text-sm sm:text-base">
-              Dirancang detail agar pengalaman tamu undangan terasa personal,
-              hangat, dan praktis di perangkat apa pun.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-6 gap-4 sm:gap-5">

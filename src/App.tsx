@@ -6,6 +6,8 @@ import LoginPage from "@/modules/auth/LoginPage"
 import { CustomerDashboard } from "@/modules/customer/CustomerDashboard"
 import { AdminDashboard } from "@/modules/admin/AdminDashboard"
 import InvitationRenderer from "@/modules/renderer/InvitationRenderer"
+import PaymentSuccessPage from "@/modules/payment/PaymentSuccessPage"
+import PaymentFailedPage from "@/modules/payment/PaymentFailedPage"
 
 export function App() {
   return (
@@ -15,6 +17,8 @@ export function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/daftar" element={<RegistrationPage />} />
+          <Route path="/payment/success" element={<PaymentSuccessPage />} />
+          <Route path="/payment/failed" element={<PaymentFailedPage />} />
           <Route path="/customer" element={<CustomerDashboard />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/u/:slug" element={<InvitationRenderer mode="public" />} />
