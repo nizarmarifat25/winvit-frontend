@@ -6,14 +6,21 @@ import {
   Check,
   CheckCircle2,
   ChevronDown,
+  Copy,
+  ExternalLink,
   Loader2,
+  QrCode,
   Search,
   X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
 import { BrandLogo } from "@/components/BrandLogo"
-import { getPublicThemesApi, placeOrderApi } from "@/lib/api"
+import {
+  getPublicThemesApi,
+  placeOrderApi,
+  type PlaceOrderResponse,
+} from "@/lib/api"
 
 interface PublicThemeItem {
   id: string
@@ -46,6 +53,8 @@ export default function RegistrationPage() {
   const [submitting, setSubmitting] = useState(false)
   const [errorMsg, setErrorMsg] = useState("")
   const [orderSuccess, setOrderSuccess] = useState(false)
+  const [orderResult, setOrderResult] = useState<PlaceOrderResponse | null>(null)
+  const [copiedOrderNumber, setCopiedOrderNumber] = useState(false)
 
   useEffect(() => {
     let isMounted = true
@@ -133,6 +142,17 @@ export default function RegistrationPage() {
 
   const amount = Number(chosenTheme?.price) || 0
 
+  const formatExpiry = (iso?: string | null) => {
+    if (!iso) return null
+    const normalized = iso.replace(/(\.\d{3})\d+/, "$1")
+    const d = new Date(normalized)
+    if (Number.isNaN(d.getTime())) return null
+    return new Intl.DateTimeFormat("id-ID", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(d)
+  }
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!selectedThemeId) return
@@ -140,9 +160,21 @@ export default function RegistrationPage() {
     setErrorMsg("")
     setSubmitting(true)
 
+    // Pre-open tab synchronously during submit gesture so browser popup blockers don't block the payment tab
+    const paymentWindow = window.open("", "_blank")
+    if (paymentWindow && !paymentWindow.closed) {
+      try {
+        paymentWindow.document.title = "Menyiapkan Pembayaran QRIS — Invitaa"
+        paymentWindow.document.body.innerHTML =
+          '<div style="font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAF6F1;color:#2C2018;margin:0;padding:24px;text-align:center;"><div><p style="font-weight:600;font-size:16px;margin:0 0 6px;">Menyiapkan halaman pembayaran QRIS...</p><p style="font-size:13px;color:#6B5B4E;margin:0;">Mohon tunggu sebentar, Anda akan diarahkan otomatis.</p></div></div>'
+      } catch {
+        // ignore cross-origin restriction
+      }
+    }
+
     try {
       const trimmedReferral = referralCode.trim().toUpperCase()
-      await placeOrderApi({
+      const result = await placeOrderApi({
         theme_id: selectedThemeId,
         customer_name: customerName.trim(),
         email: email.trim(),
@@ -150,12 +182,47 @@ export default function RegistrationPage() {
         ...(trimmedReferral ? { referral_code: trimmedReferral } : {}),
       })
 
+      setOrderResult(result)
       setOrderSuccess(true)
+
+      const paymentLinkUrl = result?.payment?.payment_link_url?.trim()
+      if (paymentLinkUrl) {
+        if (paymentWindow && !paymentWindow.closed) {
+          paymentWindow.location.replace(paymentLinkUrl)
+          try {
+            paymentWindow.opener = null
+          } catch {
+            // ignore
+          }
+        } else {
+          window.open(paymentLinkUrl, "_blank", "noopener,noreferrer")
+        }
+      } else if (paymentWindow && !paymentWindow.closed) {
+        paymentWindow.close()
+      }
     } catch (err: any) {
+      if (paymentWindow && !paymentWindow.closed) {
+        paymentWindow.close()
+      }
       setErrorMsg(err?.message || "")
     } finally {
       setSubmitting(false)
     }
+  }
+
+  const paymentLinkUrl = orderResult?.payment?.payment_link_url?.trim() || ""
+  const finalPayAmount =
+    Number(
+      orderResult?.final_amount ?? orderResult?.payment?.amount ?? amount
+    ) || 0
+  const discountAmount = Number(orderResult?.discount_amount) || 0
+  const paymentExpiresAt = formatExpiry(orderResult?.payment?.expires_at)
+
+  const handleCopyOrderNumber = () => {
+    if (!orderResult?.order_number) return
+    navigator.clipboard?.writeText(orderResult.order_number).catch(() => {})
+    setCopiedOrderNumber(true)
+    window.setTimeout(() => setCopiedOrderNumber(false), 2200)
   }
 
   return (
@@ -171,26 +238,136 @@ export default function RegistrationPage() {
 
         <section className="rounded-3xl border border-[#E5DDD5] bg-white p-6 shadow-xs sm:p-8">
           {orderSuccess ? (
-            <div className="py-6 text-center space-y-4">
+            <div className="py-4 text-center space-y-5">
               <div className="mx-auto w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h2 className="text-xl font-bold text-[#2C2018]">
-                Pesanan Berhasil Dikirim!
-              </h2>
-              <p className="text-xs sm:text-sm text-[#6B5B4E] max-w-md mx-auto leading-relaxed">
-                Terima kasih <strong>{customerName}</strong>! Pesanan tema{" "}
-                <strong>{chosenTheme?.name}</strong> telah kami terima. Tim Admin
-                Invitaa akan segera memverifikasi pesanan Anda dan menghubungi nomor
-                WhatsApp <strong>{whatsapp}</strong>.
-              </p>
-              <div className="pt-4 flex flex-col sm:flex-row gap-2.5 justify-center">
-                <Button variant="outline" className="rounded-xl" asChild>
-                  <Link to="/">Kembali ke Katalog</Link>
-                </Button>
-                <Button variant="gold" className="rounded-xl" asChild>
-                  <Link to="/login">Masuk ke Akun (Login)</Link>
-                </Button>
+
+              <div className="space-y-2">
+                <h2 className="text-xl font-bold text-[#2C2018]">
+                  {paymentLinkUrl
+                    ? "Pesanan Dibuat — Silakan Selesaikan Pembayaran"
+                    : "Pesanan Berhasil Dikirim!"}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#6B5B4E] max-w-md mx-auto leading-relaxed">
+                  {paymentLinkUrl ? (
+                    <>
+                      Terima kasih <strong>{customerName}</strong>! Halaman
+                      pembayaran <strong>{orderResult?.payment?.payment_method || "QRIS"}</strong>{" "}
+                      telah dibuka di tab baru. Jika belum terbuka otomatis,
+                      klik tombol bayar di bawah ini.
+                    </>
+                  ) : (
+                    <>
+                      Terima kasih <strong>{customerName}</strong>! Pesanan tema{" "}
+                      <strong>{chosenTheme?.name}</strong> telah kami terima. Tim
+                      Admin Invitaa akan segera memverifikasi pesanan Anda dan
+                      menghubungi nomor WhatsApp <strong>{whatsapp}</strong>.
+                    </>
+                  )}
+                </p>
+              </div>
+
+              {orderResult && (
+                <div className="text-left rounded-2xl border border-[#ECE3D8] bg-[#FAF6F1]/85 p-4 space-y-2 text-xs sm:text-sm">
+                  <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8C7868] pb-1.5 border-b border-[#E5DDD5]">
+                    <span>Ringkasan Pesanan</span>
+                    <span className="inline-flex items-center gap-1 text-[#A8763E]">
+                      <QrCode className="w-3.5 h-3.5" />
+                      {orderResult.payment?.payment_method || "QRIS"}
+                    </span>
+                  </div>
+
+                  {orderResult.order_number && (
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[#6B5B4E]">Nomor Pesanan</span>
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono text-xs font-semibold text-[#2C2018]">
+                          {orderResult.order_number}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleCopyOrderNumber}
+                          title="Salin nomor pesanan"
+                          className="p-1 rounded-lg border border-[#E5DDD5] bg-white text-[#6B5B4E] hover:text-[#2C2018] hover:border-[#C89B57] transition cursor-pointer"
+                        >
+                          {copiedOrderNumber ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#6B5B4E]">Tema</span>
+                    <span className="font-semibold text-[#2C2018] text-right">
+                      {orderResult.theme_name || chosenTheme?.name || "-"}
+                    </span>
+                  </div>
+
+                  {discountAmount > 0 && (
+                    <div className="flex items-center justify-between gap-2 text-emerald-700">
+                      <span>Diskon Referral</span>
+                      <span className="font-semibold">
+                        -Rp {discountAmount.toLocaleString("id-ID")}
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-dashed border-[#E5DDD5]">
+                    <span className="text-[#6B5B4E]">Total Pembayaran</span>
+                    <span className="font-bold text-base text-[#2C2018]">
+                      Rp {finalPayAmount.toLocaleString("id-ID")}
+                    </span>
+                  </div>
+
+                  {paymentExpiresAt && (
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#8C7868]">
+                      <span>Batas Waktu Bayar</span>
+                      <span>{paymentExpiresAt}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              <div className="pt-1 flex flex-col gap-2.5">
+                {paymentLinkUrl && (
+                  <Button
+                    variant="gold"
+                    className="h-11 w-full rounded-xl gap-2"
+                    asChild
+                  >
+                    <a
+                      href={paymentLinkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Bayar Sekarang via{" "}
+                      {orderResult?.payment?.payment_method || "QRIS"}
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </Button>
+                )}
+
+                <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
+                  <Button
+                    variant="outline"
+                    className="flex-1 rounded-xl"
+                    asChild
+                  >
+                    <Link to="/">Kembali ke Katalog</Link>
+                  </Button>
+                  <Button
+                    variant={paymentLinkUrl ? "outline" : "gold"}
+                    className="flex-1 rounded-xl"
+                    asChild
+                  >
+                    <Link to="/login">Masuk ke Akun (Login)</Link>
+                  </Button>
+                </div>
               </div>
             </div>
           ) : (

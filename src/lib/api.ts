@@ -584,9 +584,46 @@ export interface PlaceOrderPayload {
   referral_code?: string
 }
 
+export interface OrderPaymentInfo {
+  id: string
+  order_id: string
+  provider?: string
+  provider_payment_id?: string
+  payment_method?: string
+  amount: number
+  fee?: number
+  net_amount?: number
+  currency?: string
+  payment_link_url?: string | null
+  status?: string
+  expires_at?: string | null
+  paid_at?: string | null
+  created_at?: string
+}
+
+export interface PlaceOrderResponse {
+  id: string
+  theme_id: string
+  theme_name?: string | null
+  customer_name: string
+  email: string
+  whatsapp: string
+  status: string
+  order_number?: string
+  base_amount?: number
+  discount_amount?: number
+  final_amount?: number
+  payment_status?: string
+  paid_at?: string | null
+  created_at?: string
+  approval_at?: string | null
+  reason?: string | null
+  payment?: OrderPaymentInfo | null
+}
+
 export async function placeOrderApi(payload: PlaceOrderPayload) {
   const res = await apiClient.post("/api/v1/public/place-order", payload)
-  return unwrap<any>(res.data)
+  return unwrap<PlaceOrderResponse>(res.data)
 }
 
 export async function getOrdersApi(params?: {
