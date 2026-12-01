@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react"
+import { useEffect, useState, useMemo } from "react"
 import { Link, useSearchParams } from "react-router-dom"
 import {
   ArrowRight,
@@ -13,6 +13,7 @@ import {
 import { BrandLogo } from "@/components/BrandLogo"
 import { Button } from "@/components/ui/button"
 import { parsePaymentRedirectParams } from "./paymentParams"
+import { clearPendingOrder, loadPendingOrder } from "./pendingOrderStorage"
 
 const NEXT_STEPS = [
   "Detail akses akun dikirim ke WhatsApp atau email yang Anda daftarkan.",
@@ -23,11 +24,39 @@ const NEXT_STEPS = [
 export default function PaymentSuccessPage() {
   const [searchParams] = useSearchParams()
   const [copiedId, setCopiedId] = useState(false)
+  const [storedOrder] = useState(() => loadPendingOrder())
 
-  const info = useMemo(
-    () => parsePaymentRedirectParams(searchParams),
-    [searchParams]
-  )
+  useEffect(() => {
+    clearPendingOrder()
+  }, [])
+
+  const info = useMemo(() => {
+    const fromParams = parsePaymentRedirectParams(searchParams)
+    const saved = storedOrder?.order
+    const savedAmount = Number(saved?.final_amount ?? saved?.payment?.amount) || 0
+    const savedAmountFormatted =
+      savedAmount > 0
+        ? new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            maximumFractionDigits: 0,
+          }).format(savedAmount)
+        : null
+
+    return {
+      ...fromParams,
+      orderId: fromParams.orderId || saved?.order_number || saved?.id || null,
+      amountFormatted: fromParams.amountFormatted || savedAmountFormatted,
+      customerName: fromParams.customerName || saved?.customer_name || null,
+      themeName:
+        fromParams.themeName ||
+        saved?.theme_name ||
+        storedOrder?.themeName ||
+        null,
+      paymentMethod:
+        fromParams.paymentMethod || saved?.payment?.payment_method || null,
+    }
+  }, [searchParams, storedOrder])
 
   const hasSummaryRows = Boolean(
     info.orderId ||

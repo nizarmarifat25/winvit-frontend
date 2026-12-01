@@ -1,10 +1,11 @@
-import { useState, useMemo } from "react"
-import { Link, useSearchParams } from "react-router-dom"
+import { useEffect, useState, useMemo } from "react"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import {
   AlertCircle,
   Check,
   Clock,
   Copy,
+  ExternalLink,
   Home,
   QrCode,
   RefreshCw,
@@ -13,6 +14,7 @@ import {
 import { BrandLogo } from "@/components/BrandLogo"
 import { Button } from "@/components/ui/button"
 import { parsePaymentRedirectParams } from "./paymentParams"
+import { clearPendingOrder, loadPendingOrder } from "./pendingOrderStorage"
 
 function resolveFailureCopy(status: string | null) {
   const normalized = (status || "").toLowerCase()
@@ -41,14 +43,60 @@ function resolveFailureCopy(status: string | null) {
 }
 
 export default function PaymentFailedPage() {
+  const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const [copiedId, setCopiedId] = useState(false)
+  const [storedOrder] = useState(() => loadPendingOrder())
 
-  const info = useMemo(
+  const rawParams = useMemo(
     () => parsePaymentRedirectParams(searchParams),
     [searchParams]
   )
-  const copy = useMemo(() => resolveFailureCopy(info.status), [info.status])
+  const copy = useMemo(() => resolveFailureCopy(rawParams.status), [rawParams.status])
+  const isFinalFailure =
+    copy.isExpired || (rawParams.status || "").toLowerCase().includes("cancel")
+
+  useEffect(() => {
+    if (isFinalFailure) {
+      clearPendingOrder()
+    }
+  }, [isFinalFailure])
+
+  const info = useMemo(() => {
+    const saved = storedOrder?.order
+    const savedAmount = Number(saved?.final_amount ?? saved?.payment?.amount) || 0
+    const savedAmountFormatted =
+      savedAmount > 0
+        ? new Intl.NumberFormat("id-ID", {
+            style: "currency",
+            currency: "IDR",
+            maximumFractionDigits: 0,
+          }).format(savedAmount)
+        : null
+
+    return {
+      ...rawParams,
+      orderId: rawParams.orderId || saved?.order_number || saved?.id || null,
+      amountFormatted: rawParams.amountFormatted || savedAmountFormatted,
+      customerName: rawParams.customerName || saved?.customer_name || null,
+      themeName:
+        rawParams.themeName ||
+        saved?.theme_name ||
+        storedOrder?.themeName ||
+        null,
+      paymentMethod:
+        rawParams.paymentMethod || saved?.payment?.payment_method || null,
+    }
+  }, [rawParams, storedOrder])
+
+  const retryPaymentUrl = !isFinalFailure
+    ? storedOrder?.order?.payment?.payment_link_url?.trim() || ""
+    : ""
+
+  const handleStartFreshOrder = () => {
+    clearPendingOrder()
+    navigate("/daftar")
+  }
 
   const hasDetailRows = Boolean(
     info.orderId ||
@@ -187,27 +235,41 @@ export default function PaymentFailedPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <Button
-                variant="gold"
-                className="flex-1 h-11 rounded-xl gap-1.5"
-                asChild
-              >
-                <Link to="/daftar">
+            <div className="flex flex-col gap-2.5 pt-1">
+              {retryPaymentUrl && (
+                <Button
+                  variant="gold"
+                  className="h-11 w-full rounded-xl gap-2"
+                  asChild
+                >
+                  <a href={retryPaymentUrl}>
+                    Coba Bayar Lagi via {info.paymentMethod || "QRIS"}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </Button>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <Button
+                  type="button"
+                  variant={retryPaymentUrl ? "outline" : "gold"}
+                  className="flex-1 h-11 rounded-xl gap-1.5"
+                  onClick={handleStartFreshOrder}
+                >
                   <RefreshCw className="w-4 h-4" />
-                  Coba Pesan Lagi
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                className="flex-1 h-11 rounded-xl border-[#E5DDD5] bg-white text-[#2C2018] hover:bg-[#FAF6F1] gap-1.5"
-                asChild
-              >
-                <Link to="/">
-                  <Home className="w-4 h-4 text-[#8C7868]" />
-                  Kembali ke Beranda
-                </Link>
-              </Button>
+                  {retryPaymentUrl ? "Buat Pesanan Baru" : "Coba Pesan Lagi"}
+                </Button>
+                <Button
+                  variant="outline"
+                  className="flex-1 h-11 rounded-xl border-[#E5DDD5] bg-white text-[#2C2018] hover:bg-[#FAF6F1] gap-1.5"
+                  asChild
+                >
+                  <Link to="/">
+                    <Home className="w-4 h-4 text-[#8C7868]" />
+                    Kembali ke Beranda
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
         </section>

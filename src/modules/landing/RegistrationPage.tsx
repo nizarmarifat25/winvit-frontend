@@ -10,6 +10,7 @@ import {
   ExternalLink,
   Loader2,
   QrCode,
+  RotateCcw,
   Search,
   X,
 } from "lucide-react"
@@ -21,6 +22,12 @@ import {
   placeOrderApi,
   type PlaceOrderResponse,
 } from "@/lib/api"
+import {
+  clearPendingOrder,
+  loadPendingOrder,
+  normalizeIsoTimestamp,
+  savePendingOrder,
+} from "@/modules/payment/pendingOrderStorage"
 
 interface PublicThemeItem {
   id: string
@@ -50,10 +57,17 @@ export default function RegistrationPage() {
   const [referralCode, setReferralCode] = useState(
     () => (searchParams.get("ref") || searchParams.get("referral_code") || "").trim().toUpperCase()
   )
+  const initialPending = useMemo(() => loadPendingOrder(), [])
   const [submitting, setSubmitting] = useState(false)
+  const [redirectingToPayment, setRedirectingToPayment] = useState(false)
   const [errorMsg, setErrorMsg] = useState("")
-  const [orderSuccess, setOrderSuccess] = useState(false)
-  const [orderResult, setOrderResult] = useState<PlaceOrderResponse | null>(null)
+  const [orderSuccess, setOrderSuccess] = useState(() => Boolean(initialPending))
+  const [orderResult, setOrderResult] = useState<PlaceOrderResponse | null>(
+    () => initialPending?.order ?? null
+  )
+  const [savedThemeName, setSavedThemeName] = useState(
+    () => initialPending?.themeName ?? ""
+  )
   const [copiedOrderNumber, setCopiedOrderNumber] = useState(false)
 
   useEffect(() => {
@@ -143,8 +157,8 @@ export default function RegistrationPage() {
   const amount = Number(chosenTheme?.price) || 0
 
   const formatExpiry = (iso?: string | null) => {
-    if (!iso) return null
-    const normalized = iso.replace(/(\.\d{3})\d+/, "$1")
+    const normalized = normalizeIsoTimestamp(iso)
+    if (!normalized) return null
     const d = new Date(normalized)
     if (Number.isNaN(d.getTime())) return null
     return new Intl.DateTimeFormat("id-ID", {
@@ -153,100 +167,21 @@ export default function RegistrationPage() {
     }).format(d)
   }
 
+  const handleStartNewOrder = () => {
+    clearPendingOrder()
+    setOrderResult(null)
+    setSavedThemeName("")
+    setOrderSuccess(false)
+    setRedirectingToPayment(false)
+    setErrorMsg("")
+  }
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!selectedThemeId) return
 
     setErrorMsg("")
     setSubmitting(true)
-
-    // Pre-open tab synchronously during submit gesture so browser popup blockers don't block the payment tab
-    const paymentWindow = window.open("", "_blank")
-    if (paymentWindow && !paymentWindow.closed) {
-      try {
-        const logoUrl = `${window.location.origin}/brand/invitaa-logo-light.png`
-        paymentWindow.document.open()
-        paymentWindow.document.write(`<!doctype html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menyiapkan Pembayaran QRIS — Invitaa</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100dvh;
-      background: #FAF6F1;
-      color: #2C2018;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: #FFFFFF;
-      border: 1px solid #E5DDD5;
-      border-radius: 24px;
-      padding: 36px 24px;
-      text-align: center;
-      box-shadow: 0 20px 50px -24px rgba(44, 32, 24, 0.16);
-    }
-    .logo {
-      height: 36px;
-      width: auto;
-      margin: 0 auto 24px;
-      display: block;
-      object-fit: contain;
-    }
-    .spinner {
-      width: 44px;
-      height: 44px;
-      margin: 0 auto 20px;
-      border-radius: 999px;
-      border: 3px solid #EFE5D8;
-      border-top-color: #C89B57;
-      animation: spin 0.85s linear infinite;
-    }
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(18px, 4.8vw, 21px);
-      font-weight: 700;
-      line-height: 1.35;
-      color: #2C2018;
-    }
-    p {
-      margin: 0;
-      font-size: clamp(14px, 3.8vw, 15px);
-      line-height: 1.6;
-      color: #6B5B4E;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <img class="logo" src="${logoUrl}" alt="Invitaa.id" />
-    <div class="spinner" aria-hidden="true"></div>
-    <h1>Menyiapkan Pembayaran QRIS</h1>
-    <p>Mohon tunggu sebentar, Anda akan segera diarahkan otomatis ke halaman pembayaran.</p>
-  </div>
-</body>
-</html>`)
-        paymentWindow.document.close()
-      } catch {
-        // ignore cross-origin restriction
-      }
-    }
 
     try {
       const trimmedReferral = referralCode.trim().toUpperCase()
@@ -258,28 +193,18 @@ export default function RegistrationPage() {
         ...(trimmedReferral ? { referral_code: trimmedReferral } : {}),
       })
 
+      const resolvedThemeName = result?.theme_name || chosenTheme?.name || ""
       setOrderResult(result)
+      setSavedThemeName(resolvedThemeName)
       setOrderSuccess(true)
 
-      const paymentLinkUrl = result?.payment?.payment_link_url?.trim()
-      if (paymentLinkUrl) {
-        if (paymentWindow && !paymentWindow.closed) {
-          paymentWindow.location.replace(paymentLinkUrl)
-          try {
-            paymentWindow.opener = null
-          } catch {
-            // ignore
-          }
-        } else {
-          window.open(paymentLinkUrl, "_blank", "noopener,noreferrer")
-        }
-      } else if (paymentWindow && !paymentWindow.closed) {
-        paymentWindow.close()
+      const nextPaymentUrl = result?.payment?.payment_link_url?.trim()
+      if (nextPaymentUrl) {
+        savePendingOrder(result, resolvedThemeName)
+        setRedirectingToPayment(true)
+        window.location.assign(nextPaymentUrl)
       }
     } catch (err: any) {
-      if (paymentWindow && !paymentWindow.closed) {
-        paymentWindow.close()
-      }
       setErrorMsg(err?.message || "")
     } finally {
       setSubmitting(false)
@@ -287,6 +212,8 @@ export default function RegistrationPage() {
   }
 
   const paymentLinkUrl = orderResult?.payment?.payment_link_url?.trim() || ""
+  const displayThemeName =
+    orderResult?.theme_name || savedThemeName || chosenTheme?.name || "-"
   const finalPayAmount =
     Number(
       orderResult?.final_amount ?? orderResult?.payment?.amount ?? amount
@@ -316,15 +243,53 @@ export default function RegistrationPage() {
           {orderSuccess ? (
             <div className="py-4 text-center space-y-5">
               <div className="mx-auto w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <CheckCircle2 className="w-8 h-8" />
+                {redirectingToPayment ? (
+                  <Loader2 className="w-7 h-7 animate-spin text-[#A8763E]" />
+                ) : (
+                  <CheckCircle2 className="w-8 h-8" />
+                )}
               </div>
 
               <div className="space-y-2">
                 <h2 className="text-xl font-bold text-[#2C2018]">
-                  {paymentLinkUrl
-                    ? "Pesanan Dibuat — Silakan Selesaikan Pembayaran"
-                    : "Pesanan Berhasil Dikirim!"}
+                  {redirectingToPayment
+                    ? "Mengarahkan ke Halaman Pembayaran..."
+                    : paymentLinkUrl
+                      ? "Pesanan Menunggu Pembayaran"
+                      : "Pesanan Berhasil Dikirim!"}
                 </h2>
+                <p className="text-xs sm:text-sm text-[#6B5B4E] max-w-md mx-auto leading-relaxed">
+                  {redirectingToPayment ? (
+                    <>
+                      Mohon tunggu sebentar, Anda sedang diarahkan otomatis ke
+                      halaman pembayaran{" "}
+                      <strong>
+                        {orderResult?.payment?.payment_method || "QRIS"}
+                      </strong>
+                      .
+                    </>
+                  ) : paymentLinkUrl ? (
+                    <>
+                      Pesanan Anda sudah tersimpan aman. Klik tombol di bawah
+                      untuk melanjutkan pembayaran{" "}
+                      <strong>
+                        {orderResult?.payment?.payment_method || "QRIS"}
+                      </strong>{" "}
+                      sebelum batas waktu berakhir.
+                    </>
+                  ) : (
+                    <>
+                      Terima kasih{" "}
+                      <strong>
+                        {orderResult?.customer_name || customerName}
+                      </strong>
+                      ! Pesanan tema <strong>{displayThemeName}</strong> telah
+                      kami terima. Tim Admin Invitaa akan segera menghubungi
+                      Anda via WhatsApp{" "}
+                      <strong>{orderResult?.whatsapp || whatsapp}</strong>.
+                    </>
+                  )}
+                </p>
               </div>
 
               {orderResult && (
@@ -363,7 +328,7 @@ export default function RegistrationPage() {
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[#6B5B4E]">Tema</span>
                     <span className="font-semibold text-[#2C2018] text-right">
-                      {orderResult.theme_name || chosenTheme?.name || "-"}
+                      {displayThemeName}
                     </span>
                   </div>
 
@@ -399,18 +364,26 @@ export default function RegistrationPage() {
                     className="h-11 w-full rounded-xl gap-2"
                     asChild
                   >
-                    <a
-                      href={paymentLinkUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Bayar Sekarang via{" "}
+                    <a href={paymentLinkUrl}>
+                      Lanjutkan Pembayaran{" "}
+                      {orderResult?.payment?.payment_method || "QRIS"}
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   </Button>
                 )}
 
                 <div className="flex flex-col sm:flex-row gap-2.5 justify-center">
+                  {paymentLinkUrl && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="flex-1 rounded-xl gap-1.5"
+                      onClick={handleStartNewOrder}
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      Buat Pesanan Baru
+                    </Button>
+                  )}
                   <Button
                     variant="outline"
                     className="flex-1 rounded-xl"
@@ -418,13 +391,15 @@ export default function RegistrationPage() {
                   >
                     <Link to="/">Kembali ke Katalog</Link>
                   </Button>
-                  <Button
-                    variant={paymentLinkUrl ? "outline" : "gold"}
-                    className="flex-1 rounded-xl"
-                    asChild
-                  >
-                    <Link to="/login">Masuk ke Akun (Login)</Link>
-                  </Button>
+                  {!paymentLinkUrl && (
+                    <Button
+                      variant="gold"
+                      className="flex-1 rounded-xl"
+                      asChild
+                    >
+                      <Link to="/login">Masuk ke Akun (Login)</Link>
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
