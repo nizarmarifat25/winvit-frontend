@@ -164,9 +164,85 @@ export default function RegistrationPage() {
     const paymentWindow = window.open("", "_blank")
     if (paymentWindow && !paymentWindow.closed) {
       try {
-        paymentWindow.document.title = "Menyiapkan Pembayaran QRIS — Invitaa"
-        paymentWindow.document.body.innerHTML =
-          '<div style="font-family:system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FAF6F1;color:#2C2018;margin:0;padding:24px;text-align:center;"><div><p style="font-weight:600;font-size:16px;margin:0 0 6px;">Menyiapkan halaman pembayaran QRIS...</p><p style="font-size:13px;color:#6B5B4E;margin:0;">Mohon tunggu sebentar, Anda akan diarahkan otomatis.</p></div></div>'
+        const logoUrl = `${window.location.origin}/brand/invitaa-logo-light.png`
+        paymentWindow.document.open()
+        paymentWindow.document.write(`<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menyiapkan Pembayaran QRIS — Invitaa</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: #FAF6F1;
+      color: #2C2018;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border: 1px solid #E5DDD5;
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px -24px rgba(44, 32, 24, 0.16);
+    }
+    .logo {
+      height: 36px;
+      width: auto;
+      margin: 0 auto 24px;
+      display: block;
+      object-fit: contain;
+    }
+    .spinner {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 20px;
+      border-radius: 999px;
+      border: 3px solid #EFE5D8;
+      border-top-color: #C89B57;
+      animation: spin 0.85s linear infinite;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(18px, 4.8vw, 21px);
+      font-weight: 700;
+      line-height: 1.35;
+      color: #2C2018;
+    }
+    p {
+      margin: 0;
+      font-size: clamp(14px, 3.8vw, 15px);
+      line-height: 1.6;
+      color: #6B5B4E;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="${logoUrl}" alt="Invitaa.id" />
+    <div class="spinner" aria-hidden="true"></div>
+    <h1>Menyiapkan Pembayaran QRIS</h1>
+    <p>Mohon tunggu sebentar, Anda akan segera diarahkan otomatis ke halaman pembayaran.</p>
+  </div>
+</body>
+</html>`)
+        paymentWindow.document.close()
       } catch {
         // ignore cross-origin restriction
       }
@@ -220,7 +296,7 @@ export default function RegistrationPage() {
 
   const handleCopyOrderNumber = () => {
     if (!orderResult?.order_number) return
-    navigator.clipboard?.writeText(orderResult.order_number).catch(() => {})
+    navigator.clipboard?.writeText(orderResult.order_number).catch(() => { })
     setCopiedOrderNumber(true)
     window.setTimeout(() => setCopiedOrderNumber(false), 2200)
   }
@@ -249,23 +325,6 @@ export default function RegistrationPage() {
                     ? "Pesanan Dibuat — Silakan Selesaikan Pembayaran"
                     : "Pesanan Berhasil Dikirim!"}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#6B5B4E] max-w-md mx-auto leading-relaxed">
-                  {paymentLinkUrl ? (
-                    <>
-                      Terima kasih <strong>{customerName}</strong>! Halaman
-                      pembayaran <strong>{orderResult?.payment?.payment_method || "QRIS"}</strong>{" "}
-                      telah dibuka di tab baru. Jika belum terbuka otomatis,
-                      klik tombol bayar di bawah ini.
-                    </>
-                  ) : (
-                    <>
-                      Terima kasih <strong>{customerName}</strong>! Pesanan tema{" "}
-                      <strong>{chosenTheme?.name}</strong> telah kami terima. Tim
-                      Admin Invitaa akan segera memverifikasi pesanan Anda dan
-                      menghubungi nomor WhatsApp <strong>{whatsapp}</strong>.
-                    </>
-                  )}
-                </p>
               </div>
 
               {orderResult && (
@@ -346,7 +405,6 @@ export default function RegistrationPage() {
                       rel="noopener noreferrer"
                     >
                       Bayar Sekarang via{" "}
-                      {orderResult?.payment?.payment_method || "QRIS"}
                       <ExternalLink className="w-4 h-4" />
                     </a>
                   </Button>

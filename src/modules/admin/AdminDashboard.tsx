@@ -132,10 +132,65 @@ export function AdminDashboard() {
     fetchUsers()
   }, [])
 
+  const getOrderPaymentInfo = (ord: any) => {
+    const rawStatus = String(
+      ord.payment_status || ord.payment?.status || "unpaid"
+    ).toLowerCase()
+    const isPaid =
+      rawStatus === "paid" ||
+      rawStatus === "settled" ||
+      rawStatus === "success" ||
+      rawStatus === "completed" ||
+      Boolean(ord.paid_at || ord.payment?.paid_at)
+    const isExpired = rawStatus === "expired"
+    const isFailed =
+      rawStatus === "failed" ||
+      rawStatus === "cancelled" ||
+      rawStatus === "canceled"
+
+    const label = isPaid
+      ? "Sudah Bayar"
+      : isExpired
+        ? "Kedaluwarsa"
+        : isFailed
+          ? "Gagal"
+          : "Belum Bayar"
+
+    const method: string | null = ord.payment?.payment_method || null
+    const matched = resolveThemeById(ord.theme_id || ord.themeId)
+    const finalAmount =
+      Number(
+        ord.final_amount ??
+          ord.payment?.amount ??
+          ord.price ??
+          ord.amount ??
+          ord.theme?.price ??
+          matched?.price ??
+          matched?.priceNumber
+      ) || 0
+
+    return {
+      rawStatus,
+      isPaid,
+      isExpired,
+      isFailed,
+      label,
+      method,
+      finalAmount,
+    }
+  }
+
   const handleApprovalOrder = async (
     orderId: string,
     status: "approved" | "rejected"
   ) => {
+    if (status === "approved") {
+      const target = displayedOrders.find((o) => o.id === orderId)
+      if (target && !getOrderPaymentInfo(target).isPaid) {
+        setOrderError("Order hanya bisa di-approve setelah status pembayaran lunas (Sudah Bayar).")
+        return
+      }
+    }
     setProcessingOrderId(orderId)
     setOrderError("")
     try {
@@ -165,6 +220,11 @@ export function AdminDashboard() {
           whatsapp: lo.phone,
           theme_name: lo.themeTitle,
           price: lo.amount,
+          final_amount: lo.amount,
+          payment_status:
+            lo.status === "APPROVED" || lo.status === "PUBLISHED"
+              ? "paid"
+              : "unpaid",
           status:
             lo.status === "APPROVED" || lo.status === "PUBLISHED"
               ? "approved"
@@ -200,10 +260,12 @@ export function AdminDashboard() {
     const matched = resolveThemeById(o.theme_id || o.themeId)
     const priceVal =
       Number(
-        o.price ||
-          o.amount ||
-          o.theme?.price ||
-          matched?.price ||
+        o.final_amount ??
+          o.payment?.amount ??
+          o.price ??
+          o.amount ??
+          o.theme?.price ??
+          matched?.price ??
           matched?.priceNumber
       ) || 198000
     return acc + priceVal
@@ -277,8 +339,41 @@ export function AdminDashboard() {
       },
     },
     {
+      key: "payment",
+      header: "Pembayaran",
+      render: (ord) => {
+        const pay = getOrderPaymentInfo(ord)
+        return (
+          <div className="space-y-1">
+            <Badge
+              variant={
+                pay.isPaid
+                  ? "success"
+                  : pay.isExpired || pay.isFailed
+                    ? "destructive"
+                    : "warning"
+              }
+              className="whitespace-nowrap"
+            >
+              {pay.label}
+            </Badge>
+            <div className="text-[11px] text-[#6B5B4E] whitespace-nowrap">
+              {pay.finalAmount > 0 && (
+                <span className="font-semibold text-[#2C2018]">
+                  Rp {pay.finalAmount.toLocaleString("id-ID")}
+                </span>
+              )}
+              {pay.method && (
+                <span>{pay.finalAmount > 0 ? ` · ${pay.method}` : pay.method}</span>
+              )}
+            </div>
+          </div>
+        )
+      },
+    },
+    {
       key: "status",
-      header: "Status",
+      header: "Status Order",
       render: (ord) => {
         const st = String(ord.status || "pending").toLowerCase()
         const isPending = st === "pending" || st === "waiting_approval"
@@ -304,26 +399,39 @@ export function AdminDashboard() {
         if (!isPending) {
           return <span className="text-xs text-[#A89B8F]">Selesai</span>
         }
+        const pay = getOrderPaymentInfo(ord)
         return (
-          <div className="flex justify-end gap-2">
-            <Button
-              size="sm"
-              variant="gold"
-              className="h-8 rounded-xl px-3 text-xs"
-              disabled={processingOrderId === ord.id}
-              onClick={() => handleApprovalOrder(ord.id, "approved")}
-            >
-              Approve
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="h-8 rounded-xl px-3 text-xs border-[#E5DDD5]"
-              disabled={processingOrderId === ord.id}
-              onClick={() => handleApprovalOrder(ord.id, "rejected")}
-            >
-              Tolak
-            </Button>
+          <div className="flex flex-col items-end gap-1">
+            <div className="flex justify-end gap-2">
+              <Button
+                size="sm"
+                variant="gold"
+                className="h-8 rounded-xl px-3 text-xs"
+                title={
+                  pay.isPaid
+                    ? "Approve order ini"
+                    : "Menunggu customer menyelesaikan pembayaran"
+                }
+                disabled={!pay.isPaid || processingOrderId === ord.id}
+                onClick={() => handleApprovalOrder(ord.id, "approved")}
+              >
+                Approve
+              </Button>
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-8 rounded-xl px-3 text-xs border-[#E5DDD5]"
+                disabled={processingOrderId === ord.id}
+                onClick={() => handleApprovalOrder(ord.id, "rejected")}
+              >
+                Tolak
+              </Button>
+            </div>
+            {!pay.isPaid && (
+              <span className="text-[10px] text-[#8C7868]">
+                Approve aktif setelah bayar
+              </span>
+            )}
           </div>
         )
       },
@@ -369,10 +477,12 @@ export function AdminDashboard() {
         const matchedTheme = resolveThemeById(o.theme_id || o.themeId)
         const nom =
           Number(
-            o.price ||
-              o.amount ||
-              o.theme?.price ||
-              matchedTheme?.price ||
+            o.final_amount ??
+              o.payment?.amount ??
+              o.price ??
+              o.amount ??
+              o.theme?.price ??
+              matchedTheme?.price ??
               matchedTheme?.priceNumber
           ) || 198000
         return `Rp ${nom.toLocaleString("id-ID")}`
