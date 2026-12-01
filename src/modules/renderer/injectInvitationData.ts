@@ -404,13 +404,22 @@ export function injectInvitationIntoIframe(
       "--wv-footer-photo",
       `url('${closingPhoto}')`
     )
-    // Replace ALL closing/footer portrait images across every theme (blue-water, blush-bloom, emerald, aurora, batik, etc.)
-    doc.querySelectorAll<HTMLImageElement>("footer img").forEach((img) => {
-      const src = (img.getAttribute("src") || "").toLowerCase()
-      if (!src.includes("bca")) {
+    // Replace ALL closing/footer portrait images across every theme (excluding Invitaa watermark & decorative assets)
+    doc
+      .querySelectorAll<HTMLImageElement>("footer img:not(.inv-wm-logo)")
+      .forEach((img) => {
+        if (img.closest("#invitaa-watermark")) return
+        const src = (img.getAttribute("src") || "").toLowerCase()
+        if (
+          src.includes("bca") ||
+          src.includes("/brand/") ||
+          src.includes("invitaa") ||
+          src.includes("assets/")
+        ) {
+          return
+        }
         img.src = closingPhoto
-      }
-    })
+      })
   }
 
   if (invitation.meta.audio.url) {
