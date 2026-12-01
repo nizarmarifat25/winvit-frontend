@@ -8,6 +8,7 @@ import { AdminDashboard } from "@/modules/admin/AdminDashboard"
 import InvitationRenderer from "@/modules/renderer/InvitationRenderer"
 import PaymentSuccessPage from "@/modules/payment/PaymentSuccessPage"
 import PaymentFailedPage from "@/modules/payment/PaymentFailedPage"
+import NotFoundPage from "@/modules/error/NotFoundPage"
 
 export function App() {
   return (
@@ -28,6 +29,7 @@ export function App() {
             path="/preview/:slug"
             element={<InvitationRenderer mode="preview" />}
           />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </WinvitProvider>
