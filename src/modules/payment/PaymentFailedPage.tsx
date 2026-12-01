@@ -11,20 +11,23 @@ function resolveFailureCopy(status: string | null) {
   if (normalized.includes("expire") || normalized.includes("timeout")) {
     return {
       title: "Pembayaran Kedaluwarsa",
-      subtitle: "Batas waktu QRIS telah berakhir.",
+      subtitle:
+        "Batas waktu pembayaran QRIS telah berakhir sebelum transaksi selesai. Silakan buat pesanan baru untuk mendapatkan kode QRIS yang baru.",
       isExpired: true,
     }
   }
   if (normalized.includes("cancel")) {
     return {
       title: "Pembayaran Dibatalkan",
-      subtitle: "Transaksi dibatalkan sebelum selesai.",
+      subtitle:
+        "Transaksi dibatalkan sebelum selesai dan tidak ada biaya yang dikenakan. Anda dapat membuat pesanan kembali kapan saja.",
       isExpired: false,
     }
   }
   return {
     title: "Pembayaran Gagal",
-    subtitle: "Transaksi belum berhasil diproses.",
+    subtitle:
+      "Transaksi belum berhasil diproses. Silakan coba bayar ulang atau buat pesanan baru. Jika saldo sudah terpotong, simpan nomor pesanan dan hubungi tim Invitaa.",
     isExpired: false,
   }
 }
@@ -115,9 +118,9 @@ export default function PaymentFailedPage() {
               )}
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <h1 className="text-xl font-bold text-[#2C2018]">{copy.title}</h1>
-              <p className="text-sm text-[#6B5B4E]">
+              <p className="text-xs sm:text-sm text-[#6B5B4E] leading-relaxed">
                 {info.reason || copy.subtitle}
               </p>
             </div>

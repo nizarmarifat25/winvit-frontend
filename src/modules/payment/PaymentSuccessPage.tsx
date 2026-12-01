@@ -67,12 +67,14 @@ export default function PaymentSuccessPage() {
               <CheckCircle2 className="w-6 h-6" />
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <h1 className="text-xl font-bold text-[#2C2018]">
                 Pembayaran Berhasil
               </h1>
-              <p className="text-sm text-[#6B5B4E]">
-                Akses akun dikirim ke WhatsApp &amp; email Anda.
+              <p className="text-xs sm:text-sm text-[#6B5B4E] leading-relaxed">
+                Pembayaran Anda sudah kami terima dan pesanan sedang diproses.
+                Detail login dashboard akan dikirim ke WhatsApp &amp; email
+                Anda untuk mulai melengkapi undangan.
               </p>
             </div>
           </div>
