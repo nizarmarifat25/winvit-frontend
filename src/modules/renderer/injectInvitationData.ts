@@ -1546,6 +1546,32 @@ export function injectInvitationIntoIframe(
     })
   }
 
+  // Pre-fill default wish sender name (#uc-name) from guest parameter (?to=...) across ALL 24 themes
+  let defaultGuestWishName = ""
+  try {
+    const rawTo =
+      new URLSearchParams(win?.location?.search || "").get("to") ||
+      new URLSearchParams(window.location.search).get("to") ||
+      ""
+    const cleanedTo = rawTo.trim()
+    const lowerTo = cleanedTo.toLowerCase()
+    const isGenericPlaceholder =
+      !cleanedTo ||
+      lowerTo === "bapak / ibu / saudara/i" ||
+      lowerTo === "bapak/ibu/saudara/i" ||
+      lowerTo === "tamu undangan"
+    if (!isGenericPlaceholder) {
+      defaultGuestWishName = cleanedTo
+    }
+  } catch {
+    // ignore URL parse error
+  }
+
+  const ucNameInput = doc.getElementById("uc-name") as HTMLInputElement | null
+  if (ucNameInput && defaultGuestWishName && !ucNameInput.value.trim()) {
+    ucNameInput.value = defaultGuestWishName
+  }
+
   if (win) {
     if (!win.__origRenderUcapan && typeof win.renderUcapan === "function") {
       win.__origRenderUcapan = win.renderUcapan
@@ -1612,7 +1638,7 @@ export function injectInvitationIntoIframe(
           message: msgVal,
         })
 
-        if (nameInput) nameInput.value = ""
+        if (nameInput) nameInput.value = defaultGuestWishName
         if (msgInput) msgInput.value = ""
 
         await syncWishesToIframe()

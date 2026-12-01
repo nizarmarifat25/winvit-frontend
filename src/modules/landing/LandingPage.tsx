@@ -1661,28 +1661,31 @@ export default function LandingPage() {
         const modalFitPct = Math.round(modalFitScale * 100)
 
         return (
-          <div className="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex">
+          <div className="fixed inset-0 z-50 bg-[#FAF6F1]/95 backdrop-blur-md flex">
             {/* Left Sidebar Controls (Tablet & Desktop — zero top navbar stealing height) */}
             {!isModalPhone && (
               <aside
-                className={`relative z-40 h-full shrink-0 bg-slate-900/95 border-r border-white/10 text-white flex flex-col justify-between transition-all duration-300 ${modalSidebarCollapsed ? "w-16 px-2 py-4" : "w-60 px-4 py-5"
+                className={`relative z-40 h-full shrink-0 bg-white/95 backdrop-blur-xl border-r border-[#E5DDD5] text-[#2C2018] shadow-[4px_0_28px_rgba(44,32,24,0.06)] flex flex-col justify-between transition-all duration-300 ${modalSidebarCollapsed ? "w-16 px-2 py-4" : "w-64 px-4 py-5"
                   }`}
               >
                 <div className="space-y-5 min-w-0">
                   <div
-                    className={`flex items-center ${modalSidebarCollapsed
+                    className={`flex items-start ${modalSidebarCollapsed
                       ? "justify-center"
                       : "justify-between gap-2"
                       }`}
                   >
                     {!modalSidebarCollapsed && (
-                      <div className="min-w-0">
-                        <h3 className="font-serif-display font-bold text-base truncate text-white">
-                          {previewTheme.title}
-                        </h3>
-                        <p className="text-[11px] text-slate-400 truncate mt-0.5">
-                          {previewTheme.categoryName}
-                        </p>
+                      <div className="min-w-0 space-y-2">
+                        <BrandLogo variant="light" className="h-7 w-auto" />
+                        <div>
+                          <h3 className="font-serif-display font-bold text-base truncate text-[#2C2018]">
+                            {previewTheme.title}
+                          </h3>
+                          <p className="text-[11px] text-[#8C7868] truncate mt-0.5">
+                            {previewTheme.categoryName}
+                          </p>
+                        </div>
                       </div>
                     )}
                     <button
@@ -1694,7 +1697,7 @@ export default function LandingPage() {
                       aria-label={
                         modalSidebarCollapsed ? "Buka sidebar" : "Lipat sidebar"
                       }
-                      className="w-8 h-8 rounded-lg bg-white/8 hover:bg-white/15 text-slate-300 hover:text-white grid place-items-center transition shrink-0 cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-[#FAF6F1] hover:bg-[#F2ECE4] border border-[#E5DDD5] text-[#6B5B4E] hover:text-[#2C2018] grid place-items-center transition shrink-0 cursor-pointer"
                     >
                       {modalSidebarCollapsed ? (
                         <PanelLeftOpen className="w-4 h-4" />
@@ -1705,11 +1708,11 @@ export default function LandingPage() {
                   </div>
 
                   {!modalSidebarCollapsed && (
-                    <div className="rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-[11px] text-slate-300">
-                      <span className="text-slate-400 block text-[10px] uppercase tracking-wider">
+                    <div className="rounded-xl bg-[#FAF6F1] border border-[#E5DDD5] px-3 py-2.5 text-[11px] text-[#6B5B4E]">
+                      <span className="text-[#8C7868] block text-[10px] font-semibold uppercase tracking-[0.14em]">
                         Simulasi Tamu
                       </span>
-                      <span className="font-semibold text-[#E5C27A] truncate block mt-0.5">
+                      <span className="font-semibold text-[#A8763E] truncate block mt-0.5">
                         {appliedGuest}
                       </span>
                     </div>
@@ -1718,7 +1721,7 @@ export default function LandingPage() {
                   {/* Vertical Device Switcher */}
                   <div className="space-y-1.5">
                     {!modalSidebarCollapsed && (
-                      <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C7868]">
                         Perangkat
                       </p>
                     )}
@@ -1744,12 +1747,16 @@ export default function LandingPage() {
                               ? "justify-center h-10 rounded-xl"
                               : "justify-between px-3 py-2.5 rounded-xl"
                               } text-xs font-semibold transition cursor-pointer ${active
-                                ? "bg-[#C89B57] text-slate-950 shadow-sm"
-                                : "text-slate-300 hover:text-white hover:bg-white/10"
+                                ? "bg-[#2C2018] text-white shadow-sm"
+                                : "text-[#6B5B4E] hover:text-[#2C2018] hover:bg-[#FAF6F1]"
                               }`}
                           >
                             <span className="inline-flex items-center gap-2 min-w-0">
-                              <Icon className="w-4 h-4 shrink-0" />
+                              <Icon
+                                className={`w-4 h-4 shrink-0 ${
+                                  active ? "text-[#E5C27A]" : "text-[#8C7868]"
+                                }`}
+                              />
                               {!modalSidebarCollapsed && (
                                 <span className="truncate">
                                   {itemSpec.label}
@@ -1759,8 +1766,8 @@ export default function LandingPage() {
                             {!modalSidebarCollapsed && (
                               <span
                                 className={`text-[10px] font-mono ${active
-                                  ? "text-slate-900/75"
-                                  : "text-slate-500"
+                                  ? "text-[#E5C27A]/90"
+                                  : "text-[#8C7868]"
                                   }`}
                               >
                                 {itemSpec.screenLabel}
@@ -1775,16 +1782,16 @@ export default function LandingPage() {
                   {/* Scale Mode Toggle */}
                   {!modalSidebarCollapsed && (
                     <div className="space-y-1.5">
-                      <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                      <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C7868]">
                         Skala Frame
                       </p>
-                      <div className="grid grid-cols-2 gap-1 rounded-xl bg-white/8 p-1 border border-white/10">
+                      <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F2ECE4] p-1 border border-[#E5DDD5]">
                         <button
                           type="button"
                           onClick={() => setModalZoomMode("fit")}
                           className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${modalZoomMode === "fit"
-                            ? "bg-white text-slate-950 shadow-xs"
-                            : "text-slate-300 hover:text-white"
+                            ? "bg-white text-[#2C2018] shadow-xs"
+                            : "text-[#6B5B4E] hover:text-[#2C2018]"
                             }`}
                         >
                           Fit ({modalFitPct}%)
@@ -1793,8 +1800,8 @@ export default function LandingPage() {
                           type="button"
                           onClick={() => setModalZoomMode("actual")}
                           className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${modalZoomMode === "actual"
-                            ? "bg-white text-slate-950 shadow-xs"
-                            : "text-slate-300 hover:text-white"
+                            ? "bg-white text-[#2C2018] shadow-xs"
+                            : "text-[#6B5B4E] hover:text-[#2C2018]"
                             }`}
                         >
                           100% Asli
@@ -1804,7 +1811,7 @@ export default function LandingPage() {
                   )}
                 </div>
 
-                <div className="space-y-2 pt-4 border-t border-white/10">
+                <div className="space-y-2 pt-4 border-t border-[#E5DDD5]">
                   {!modalSidebarCollapsed ? (
                     <Button
                       variant="gold"
@@ -1827,7 +1834,7 @@ export default function LandingPage() {
                         setPreviewTheme(null)
                         handleOpenOrder(chosen)
                       }}
-                      className="w-full h-10 rounded-xl bg-[#C89B57] text-slate-950 grid place-items-center cursor-pointer"
+                      className="w-full h-10 rounded-xl bg-[#C89B57] hover:bg-[#B88944] text-white grid place-items-center transition cursor-pointer"
                     >
                       <Heart className="w-4 h-4" />
                     </button>
@@ -1841,7 +1848,7 @@ export default function LandingPage() {
                     className={`w-full flex items-center ${modalSidebarCollapsed
                       ? "justify-center h-10 rounded-xl"
                       : "justify-center gap-1.5 py-2 rounded-xl"
-                      } bg-white/10 hover:bg-red-500 text-white text-xs font-semibold transition cursor-pointer`}
+                      } bg-[#FAF6F1] hover:bg-red-50 border border-[#E5DDD5] hover:border-red-200 text-[#6B5B4E] hover:text-red-600 text-xs font-semibold transition cursor-pointer`}
                   >
                     <X className="w-4 h-4" />
                     {!modalSidebarCollapsed && <span>Tutup Preview</span>}
@@ -1852,7 +1859,7 @@ export default function LandingPage() {
 
             {/* Mobile Screen Floating Close & CTA Pill (full 100dvh canvas) */}
             {isModalPhone && (
-              <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full bg-slate-900/90 backdrop-blur-md border border-white/15 p-1.5 shadow-xl text-white text-xs">
+              <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full bg-[#2C2018]/92 backdrop-blur-md border border-[#C89B57]/35 p-1.5 shadow-xl text-[#FAF6F1] text-xs">
                 <button
                   type="button"
                   onClick={() => {
@@ -1860,7 +1867,7 @@ export default function LandingPage() {
                     setPreviewTheme(null)
                     handleOpenOrder(chosen)
                   }}
-                  className="rounded-full bg-[#C89B57] text-slate-950 px-3.5 py-1.5 font-semibold cursor-pointer"
+                  className="rounded-full bg-[#C89B57] text-[#2C2018] px-3.5 py-1.5 font-semibold cursor-pointer"
                 >
                   Pesan Tema Ini
                 </button>
@@ -1868,7 +1875,7 @@ export default function LandingPage() {
                   type="button"
                   aria-label="Tutup preview"
                   onClick={() => setPreviewTheme(null)}
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-red-500 text-white grid place-items-center cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-red-500 text-white grid place-items-center transition cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1879,8 +1886,8 @@ export default function LandingPage() {
             <div
               ref={modalStageRef}
               className={`flex-1 h-full min-w-0 flex ${isModalPhone
-                ? "p-0 overflow-hidden bg-black"
-                : `${modalZoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} p-4 bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#090d16_65%,_#03050a_100%)]`
+                ? "p-0 overflow-hidden bg-[#FAF6F1]"
+                : `${modalZoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} p-4 bg-[radial-gradient(ellipse_at_top,_#FFFDF9_0%,_#FAF6F1_48%,_#EFE4D5_100%)]`
                 }`}
             >
               <div
@@ -1965,7 +1972,7 @@ export default function LandingPage() {
                         />
                         <InvitationLoader
                           visible={!modalIframeReady}
-                          variant="dark"
+                          variant="light"
                           eyebrow="Preview Tema"
                           title={previewTheme.title}
                           subtitle="Menyiapkan pratinjau undangan..."

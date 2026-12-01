@@ -51,6 +51,7 @@ export function CustomerDashboard() {
   const {
     draft,
     setDraft,
+    hasGenerated,
     generatedNotice,
     isGenerating,
     isPublishing,
@@ -143,6 +144,18 @@ export function CustomerDashboard() {
     () => JSON.stringify(draft) !== JSON.stringify(invitation),
     [draft, invitation]
   )
+  const hasSavedInvitationData = Boolean(
+    hasGenerated ||
+      invitation.couple.groom.fullName.trim() ||
+      invitation.couple.groom.nickname.trim() ||
+      invitation.couple.bride.fullName.trim() ||
+      invitation.couple.bride.nickname.trim()
+  )
+  const canPreview =
+    hasSavedInvitationData && !hasUnsavedChanges && !isGenerating && !isLocked
+  const previewDisabledHint = isLocked
+    ? "Menunggu approval Admin"
+    : "Simpan data terlebih dahulu untuk membuka Preview"
   const isLoggedIn = Boolean(getAccessToken())
 
   const handleLogout = () => {
@@ -203,16 +216,29 @@ export function CustomerDashboard() {
               </Link>
             </Button>
           )}
-          <Button
-            variant="outline"
-            size="sm"
-            className="h-8 px-2.5 text-xs rounded-full"
-            asChild
-          >
-            <Link to={`/preview/${slugPath}`} target="_blank">
+          {canPreview ? (
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-8 px-2.5 text-xs rounded-full"
+              asChild
+            >
+              <Link to={`/preview/${slugPath}`} target="_blank">
+                Preview Web <ExternalLink className="w-3 h-3" />
+              </Link>
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled
+              title={previewDisabledHint}
+              className="h-8 px-2.5 text-xs rounded-full opacity-55"
+            >
               Preview Web <ExternalLink className="w-3 h-3" />
-            </Link>
-          </Button>
+            </Button>
+          )}
         </div>
       </header>
 
@@ -425,18 +451,32 @@ export function CustomerDashboard() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    className="h-9 rounded-xl bg-white gap-1.5"
-                    asChild
-                  >
-                    <Link to={`/preview/${slugPath}`} target="_blank">
-                      <Eye className="w-3.5 h-3.5 text-[#A8763E]" />
+                  {canPreview ? (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-9 rounded-xl bg-white gap-1.5"
+                      asChild
+                    >
+                      <Link to={`/preview/${slugPath}`} target="_blank">
+                        <Eye className="w-3.5 h-3.5 text-[#A8763E]" />
+                        Preview
+                      </Link>
+                    </Button>
+                  ) : (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled
+                      title={previewDisabledHint}
+                      className="h-9 rounded-xl bg-white gap-1.5 opacity-55"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-[#8A796B]" />
                       Preview
-                    </Link>
-                  </Button>
+                    </Button>
+                  )}
 
                   {isPublished ? (
                     <Button

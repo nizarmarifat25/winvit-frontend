@@ -19,6 +19,8 @@ export function App() {
           <Route path="/daftar" element={<RegistrationPage />} />
           <Route path="/payment/success" element={<PaymentSuccessPage />} />
           <Route path="/payment/failed" element={<PaymentFailedPage />} />
+          <Route path="/payment/fail" element={<PaymentFailedPage />} />
+          <Route path="/payment/failure" element={<PaymentFailedPage />} />
           <Route path="/customer" element={<CustomerDashboard />} />
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/u/:slug" element={<InvitationRenderer mode="public" />} />

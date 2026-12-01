@@ -40,6 +40,7 @@ import {
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { injectInvitationIntoIframe } from "./injectInvitationData"
 import { InvitationLoader } from "@/components/InvitationLoader"
+import { BrandLogo } from "@/components/BrandLogo"
 
 interface InvitationRendererProps {
   mode?: "public" | "preview"
@@ -796,28 +797,29 @@ export default function InvitationRenderer({
   const fitPercent = Math.round(fitScale * 100)
 
   return (
-    <div className="relative w-screen h-dvh overflow-hidden bg-slate-950 flex">
+    <div className="relative w-screen h-dvh overflow-hidden bg-[#FAF6F1] text-[#2C2018] flex">
       {/* Left Studio Sidebar (Tablet & Desktop only — zero top navbar stealing height) */}
       {!isPhoneScreen && (
         <aside
-          className={`relative z-40 h-full shrink-0 bg-slate-900/95 backdrop-blur-md border-r border-white/10 text-white flex flex-col justify-between transition-all duration-300 ${sidebarCollapsed ? "w-16 px-2 py-4" : "w-60 px-4 py-5"
+          className={`relative z-40 h-full shrink-0 bg-white/95 backdrop-blur-xl border-r border-[#E5DDD5] text-[#2C2018] shadow-[4px_0_28px_rgba(44,32,24,0.06)] flex flex-col justify-between transition-all duration-300 ${sidebarCollapsed ? "w-16 px-2 py-4" : "w-64 px-4 py-5"
             }`}
         >
           <div className="space-y-5 min-w-0">
             {/* Brand + Collapse Toggle */}
             <div
-              className={`flex items-center ${sidebarCollapsed ? "justify-center" : "justify-between gap-2"
+              className={`flex items-start ${sidebarCollapsed ? "justify-center" : "justify-between gap-2"
                 }`}
             >
               {!sidebarCollapsed && (
                 <div className="min-w-0">
                   <Link
                     to="/"
-                    className="font-serif text-lg font-bold tracking-tight text-white block leading-none"
+                    aria-label="Invitaa.id"
+                    className="inline-flex transition-opacity hover:opacity-85"
                   >
-                    In<span className="text-[#C89B57]">vitaa</span>
+                    <BrandLogo variant="light" className="h-8 w-auto" />
                   </Link>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-slate-400 mt-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A8763E] mt-1.5">
                     Preview Studio
                   </p>
                 </div>
@@ -827,7 +829,7 @@ export default function InvitationRenderer({
                 onClick={() => setSidebarCollapsed((prev) => !prev)}
                 title={sidebarCollapsed ? "Buka sidebar" : "Lipat sidebar"}
                 aria-label={sidebarCollapsed ? "Buka sidebar" : "Lipat sidebar"}
-                className="w-8 h-8 rounded-lg bg-white/8 hover:bg-white/15 text-slate-300 hover:text-white grid place-items-center transition shrink-0 cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[#FAF6F1] hover:bg-[#F2ECE4] border border-[#E5DDD5] text-[#6B5B4E] hover:text-[#2C2018] grid place-items-center transition shrink-0 cursor-pointer"
               >
                 {sidebarCollapsed ? (
                   <PanelLeftOpen className="w-4 h-4" />
@@ -839,25 +841,25 @@ export default function InvitationRenderer({
 
             {/* Active Invitation Info */}
             {!sidebarCollapsed && (
-              <div className="rounded-xl bg-white/5 border border-white/10 p-3 space-y-1.5">
+              <div className="rounded-xl bg-[#FAF6F1] border border-[#E5DDD5] p-3 space-y-1.5">
                 <div className="flex items-center gap-2 min-w-0">
                   <span
-                    className={`inline-block h-2 w-2 rounded-full animate-pulse shrink-0 ${isDraftPreview ? "bg-amber-400" : "bg-emerald-400"
+                    className={`inline-block h-2 w-2 rounded-full animate-pulse shrink-0 ${isDraftPreview ? "bg-amber-500" : "bg-emerald-500"
                       }`}
                   />
-                  <span className="text-xs font-semibold text-white truncate">
+                  <span className="text-xs font-semibold text-[#2C2018] truncate">
                     /{activeSlug}
                   </span>
                 </div>
-                <p className="text-[11px] font-medium text-[#E5C27A] truncate">
+                <p className="text-[11px] font-semibold text-[#A8763E] truncate">
                   {isWaitingData ? "Memuat tema..." : activeTheme.title}
                 </p>
                 <span
-                  className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold border ${isWaitingData
-                    ? "bg-white/10 text-slate-300 border-white/15"
+                  className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-semibold border ${isWaitingData
+                    ? "bg-white text-[#6B5B4E] border-[#E5DDD5]"
                     : isDraftPreview
-                      ? "bg-amber-500/15 text-amber-300 border-amber-400/30"
-                      : "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
+                      ? "bg-amber-50 text-amber-800 border-amber-200"
+                      : "bg-emerald-50 text-emerald-700 border-emerald-200"
                     }`}
                 >
                   {isWaitingData
@@ -873,7 +875,7 @@ export default function InvitationRenderer({
             {availableModes.length > 1 && (
               <div className="space-y-1.5">
                 {!sidebarCollapsed && (
-                  <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                  <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C7868]">
                     Perangkat
                   </p>
                 )}
@@ -891,19 +893,23 @@ export default function InvitationRenderer({
                           ? "justify-center h-10 rounded-xl"
                           : "justify-between px-3 py-2.5 rounded-xl"
                           } text-xs font-semibold transition cursor-pointer ${active
-                            ? "bg-[#C89B57] text-slate-950 shadow-sm"
-                            : "text-slate-300 hover:text-white hover:bg-white/10"
+                            ? "bg-[#2C2018] text-white shadow-sm"
+                            : "text-[#6B5B4E] hover:text-[#2C2018] hover:bg-[#FAF6F1]"
                           }`}
                       >
                         <span className="inline-flex items-center gap-2.5 min-w-0">
-                          <Icon className="h-4 w-4 shrink-0" />
+                          <Icon
+                            className={`h-4 w-4 shrink-0 ${
+                              active ? "text-[#E5C27A]" : "text-[#8C7868]"
+                            }`}
+                          />
                           {!sidebarCollapsed && (
                             <span className="truncate">{label}</span>
                           )}
                         </span>
                         {!sidebarCollapsed && (
                           <span
-                            className={`text-[10px] font-mono ${active ? "text-slate-900/75" : "text-slate-500"
+                            className={`text-[10px] font-mono ${active ? "text-[#E5C27A]/90" : "text-[#8C7868]"
                               }`}
                           >
                             {spec.screenLabel}
@@ -919,16 +925,16 @@ export default function InvitationRenderer({
             {/* Zoom Scale Switcher (Auto Fit vs 100% Actual Size) */}
             {!sidebarCollapsed && (
               <div className="space-y-1.5">
-                <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+                <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C7868]">
                   Skala Frame
                 </p>
-                <div className="grid grid-cols-2 gap-1 rounded-xl bg-white/8 p-1 border border-white/10">
+                <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F2ECE4] p-1 border border-[#E5DDD5]">
                   <button
                     type="button"
                     onClick={() => setZoomMode("fit")}
                     className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${zoomMode === "fit"
-                      ? "bg-white text-slate-950 shadow-xs"
-                      : "text-slate-300 hover:text-white"
+                      ? "bg-white text-[#2C2018] shadow-xs"
+                      : "text-[#6B5B4E] hover:text-[#2C2018]"
                       }`}
                   >
                     Fit ({fitPercent}%)
@@ -937,8 +943,8 @@ export default function InvitationRenderer({
                     type="button"
                     onClick={() => setZoomMode("actual")}
                     className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${zoomMode === "actual"
-                      ? "bg-white text-slate-950 shadow-xs"
-                      : "text-slate-300 hover:text-white"
+                      ? "bg-white text-[#2C2018] shadow-xs"
+                      : "text-[#6B5B4E] hover:text-[#2C2018]"
                       }`}
                   >
                     100% Asli
@@ -949,7 +955,7 @@ export default function InvitationRenderer({
           </div>
 
           {/* Bottom Actions */}
-          <div className="space-y-1.5 pt-4 border-t border-white/10">
+          <div className="space-y-1.5 pt-4 border-t border-[#E5DDD5]">
             <button
               type="button"
               title={`Ucapan & Doa (${wishes.length})`}
@@ -957,16 +963,16 @@ export default function InvitationRenderer({
               className={`w-full flex items-center ${sidebarCollapsed
                 ? "justify-center h-10 rounded-xl"
                 : "justify-between px-3 py-2.5 rounded-xl"
-                } bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition cursor-pointer`}
+                } bg-[#FAF6F1] hover:bg-[#F2ECE4] border border-[#E5DDD5] text-xs font-semibold text-[#2C2018] transition cursor-pointer`}
             >
               <span className="inline-flex items-center gap-2 min-w-0">
-                <MessageSquareHeart className="w-4 h-4 text-[#C89B57] shrink-0" />
+                <MessageSquareHeart className="w-4 h-4 text-[#A8763E] shrink-0" />
                 {!sidebarCollapsed && (
                   <span className="truncate">Ucapan & Doa</span>
                 )}
               </span>
               {!sidebarCollapsed && (
-                <span className="rounded-full bg-[#C89B57]/20 text-[#E5C27A] px-2 py-0.5 text-[10px] font-bold">
+                <span className="rounded-full bg-[#C89B57]/18 text-[#A8763E] px-2 py-0.5 text-[10px] font-bold">
                   {wishes.length}
                 </span>
               )}
@@ -980,9 +986,9 @@ export default function InvitationRenderer({
                 className={`w-full flex items-center ${sidebarCollapsed
                   ? "justify-center h-10 rounded-xl"
                   : "gap-2 px-3 py-2 rounded-xl"
-                  } text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 transition`}
+                  } text-xs font-medium text-[#6B5B4E] hover:text-[#2C2018] hover:bg-[#FAF6F1] transition`}
               >
-                <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#8C7868]" />
                 {!sidebarCollapsed && <span>Link Public</span>}
               </Link>
             )}
@@ -999,9 +1005,9 @@ export default function InvitationRenderer({
               className={`w-full flex items-center ${sidebarCollapsed
                 ? "justify-center h-10 rounded-xl"
                 : "gap-2 px-3 py-2 rounded-xl"
-                } text-xs font-medium text-slate-300 hover:text-white hover:bg-white/10 transition`}
+                } text-xs font-medium text-[#6B5B4E] hover:text-[#2C2018] hover:bg-[#FAF6F1] transition`}
             >
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0 text-[#8C7868]" />
               {!sidebarCollapsed && (
                 <span>{authUser ? "Dashboard" : "Beranda"}</span>
               )}
@@ -1012,7 +1018,7 @@ export default function InvitationRenderer({
 
       {/* Actual Mobile Screen Floating Action Pill (zero navbar, full 100dvh canvas) */}
       {isPhoneScreen && (
-        <div className="fixed bottom-4 left-4 z-50 flex items-center gap-1.5 rounded-full bg-slate-900/90 backdrop-blur-md border border-white/15 p-1 shadow-xl text-white text-xs">
+        <div className="fixed bottom-4 left-4 z-50 flex items-center gap-1.5 rounded-full bg-[#2C2018]/92 backdrop-blur-md border border-[#C89B57]/35 p-1 shadow-xl text-[#FAF6F1] text-xs">
           <Link
             to={
               authUser
@@ -1029,7 +1035,7 @@ export default function InvitationRenderer({
           <button
             type="button"
             onClick={() => setWishesOpen(true)}
-            className="flex items-center gap-1.5 rounded-full bg-[#C89B57] text-slate-950 px-3 py-1.5 font-semibold cursor-pointer"
+            className="flex items-center gap-1.5 rounded-full bg-[#C89B57] text-[#2C2018] px-3 py-1.5 font-semibold cursor-pointer"
           >
             <MessageSquareHeart className="w-3.5 h-3.5" />
             <span>Ucapan ({wishes.length})</span>
@@ -1186,8 +1192,8 @@ export default function InvitationRenderer({
         <div
           ref={stageRef}
           className={`flex-1 h-full min-w-0 flex transition-all duration-300 ${isPhoneScreen
-            ? "p-0 bg-black overflow-hidden"
-            : `${zoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} px-6 py-4 bg-[radial-gradient(ellipse_at_top,_#1e293b_0%,_#090d16_60%,_#03050a_100%)]`
+            ? "p-0 bg-[#FAF6F1] overflow-hidden"
+            : `${zoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} px-6 py-4 bg-[radial-gradient(ellipse_at_top,_#FFFDF9_0%,_#FAF6F1_48%,_#EFE4D5_100%)]`
             }`}
         >
           <div
@@ -1219,10 +1225,10 @@ export default function InvitationRenderer({
                 className={`relative flex-1 min-h-0 flex flex-col transition-all duration-300 ${isPhoneScreen
                   ? "w-full h-full bg-black"
                   : showPhoneFrame
-                    ? "w-full rounded-[52px] p-[3px] bg-gradient-to-b from-[#635e59] via-[#2b2927] to-[#4b4743] shadow-[0_30px_70px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.14)_inset]"
+                    ? "w-full rounded-[52px] p-[3px] bg-gradient-to-b from-[#635e59] via-[#2b2927] to-[#4b4743] shadow-[0_32px_70px_-14px_rgba(44,32,24,0.38),0_0_0_1px_rgba(255,255,255,0.14)_inset]"
                     : showTabletFrame
-                      ? "w-full rounded-[34px] p-[3px] bg-gradient-to-b from-[#51555e] via-[#22242a] to-[#3a3d45] shadow-[0_30px_70px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.12)_inset]"
-                      : "w-[93%] rounded-t-[20px] p-[2.5px] pb-0 bg-gradient-to-b from-[#626670] via-[#2c2f36] to-[#1c1e24] shadow-[0_20px_60px_rgba(0,0,0,0.65)]"
+                      ? "w-full rounded-[34px] p-[3px] bg-gradient-to-b from-[#51555e] via-[#22242a] to-[#3a3d45] shadow-[0_32px_70px_-14px_rgba(44,32,24,0.35),0_0_0_1px_rgba(255,255,255,0.12)_inset]"
+                      : "w-[93%] rounded-t-[20px] p-[2.5px] pb-0 bg-gradient-to-b from-[#626670] via-[#2c2f36] to-[#1c1e24] shadow-[0_24px_60px_-12px_rgba(44,32,24,0.32)]"
                   }`}
               >
                 {/* iPhone 17 Pro Titanium Side Buttons */}
@@ -1309,7 +1315,7 @@ export default function InvitationRenderer({
 
                     <InvitationLoader
                       visible={showLoader}
-                      variant="dark"
+                      variant="light"
                       eyebrow={loaderEyebrow}
                       title={loaderTitle}
                       subtitle={loaderSubtitle}
@@ -1338,10 +1344,10 @@ export default function InvitationRenderer({
               {showLaptopFrame && (
                 <div className="w-full flex flex-col items-center shrink-0 pointer-events-none select-none">
                   <div className="w-[84%] h-[5px] bg-gradient-to-r from-[#14151a] via-[#2c2f37] to-[#14151a] rounded-b-xs" />
-                  <div className="relative w-full h-[17px] rounded-b-[14px] rounded-t-[2px] bg-gradient-to-b from-[#9498a1] via-[#5d616a] to-[#32353c] shadow-[0_24px_48px_rgba(0,0,0,0.85)] flex justify-center">
+                  <div className="relative w-full h-[17px] rounded-b-[14px] rounded-t-[2px] bg-gradient-to-b from-[#9498a1] via-[#5d616a] to-[#32353c] shadow-[0_24px_48px_-10px_rgba(44,32,24,0.38)] flex justify-center">
                     <div className="w-[126px] h-[5px] rounded-b-full bg-gradient-to-b from-[#2b2d34] to-[#4a4e57] shadow-inner" />
                   </div>
-                  <div className="w-[92%] h-[3px] rounded-b-full bg-black/70 blur-[1px]" />
+                  <div className="w-[92%] h-[3px] rounded-b-full bg-[#2C2018]/25 blur-[1px]" />
                 </div>
               )}
             </div>
@@ -1352,19 +1358,19 @@ export default function InvitationRenderer({
               onClick={handleScrollDown}
               title="Scroll ke bawah"
               aria-label="Scroll ke bawah"
-              className={`absolute top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1.5 px-2 py-3 rounded-full bg-slate-900/75 hover:bg-slate-900/95 backdrop-blur-md border border-white/15 hover:border-[#C89B57]/60 text-white shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all duration-300 cursor-pointer ${showLoader || isAtBottom
+              className={`absolute top-1/2 -translate-y-1/2 z-30 flex flex-col items-center gap-1.5 px-2 py-3 rounded-full bg-white/92 hover:bg-white backdrop-blur-md border border-[#E5DDD5] hover:border-[#C89B57] text-[#2C2018] shadow-[0_10px_28px_-8px_rgba(44,32,24,0.2)] transition-all duration-300 cursor-pointer ${showLoader || isAtBottom
                 ? "opacity-0 pointer-events-none scale-95"
                 : "opacity-100 scale-100"
                 } ${isPhoneScreen ? "right-3" : "left-full ml-4"}`}
             >
-              <span className="w-[18px] h-[28px] rounded-full border-[1.75px] border-[#C89B57] flex justify-center pt-1.5">
-                <span className="w-[3px] h-[6px] rounded-full bg-[#C89B57] animate-mouse-wheel" />
+              <span className="w-[18px] h-[28px] rounded-full border-[1.75px] border-[#A8763E] flex justify-center pt-1.5">
+                <span className="w-[3px] h-[6px] rounded-full bg-[#A8763E] animate-mouse-wheel" />
               </span>
-              <span className="flex flex-col items-center -space-y-1.5 text-[#C89B57]">
+              <span className="flex flex-col items-center -space-y-1.5 text-[#A8763E]">
                 <ChevronDown className="w-3.5 h-3.5 animate-scroll-chevron-1" />
                 <ChevronDown className="w-3.5 h-3.5 animate-scroll-chevron-2" />
               </span>
-              <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/80 [writing-mode:vertical-rl]">
+              <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#6B5B4E] [writing-mode:vertical-rl]">
                 Scroll
               </span>
             </button>

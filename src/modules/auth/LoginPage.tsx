@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { ArrowLeft, Loader2 } from "lucide-react"
+import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react"
 import { BrandLogo } from "@/components/BrandLogo"
 import { Button } from "@/components/ui/button"
 import { Input, Label } from "@/components/ui/input"
@@ -14,6 +14,7 @@ export default function LoginPage() {
 
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
 
@@ -116,21 +117,37 @@ export default function LoginPage() {
               <Label htmlFor="password" className="text-xs text-[#6B5B4E]">
                 Password
               </Label>
-              <Input
-                id="password"
-                type="password"
-                required
-                minLength={6}
-                placeholder="Masukkan password"
-                value={password}
-                onChange={(e) => {
-                  setPassword(e.target.value)
-                  if (error) setError("")
-                }}
-                className={`mt-1 h-11 rounded-xl ${
-                  error ? "border-red-400 focus-visible:ring-red-400" : ""
-                }`}
-              />
+              <div className="relative mt-1">
+                <Input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  required
+                  minLength={6}
+                  placeholder="Masukkan password"
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value)
+                    if (error) setError("")
+                  }}
+                  className={`h-11 rounded-xl pr-11 ${
+                    error ? "border-red-400 focus-visible:ring-red-400" : ""
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={
+                    showPassword ? "Sembunyikan password" : "Lihat password"
+                  }
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-lg text-[#8C7868] hover:text-[#2C2018] hover:bg-[#FAF6F1] transition cursor-pointer"
+                >
+                  {showPassword ? (
+                    <EyeOff className="w-4 h-4" />
+                  ) : (
+                    <Eye className="w-4 h-4" />
+                  )}
+                </button>
+              </div>
               {error && (
                 <p className="mt-1.5 text-xs font-medium text-red-600">
                   {error}

@@ -48,11 +48,11 @@ const TAG_PRESETS = [
 function isRenderableImageUrl(url?: string | null) {
   return Boolean(
     url &&
-      typeof url === "string" &&
-      (url.startsWith("http://") ||
-        url.startsWith("https://") ||
-        url.startsWith("/") ||
-        url.startsWith("data:"))
+    typeof url === "string" &&
+    (url.startsWith("http://") ||
+      url.startsWith("https://") ||
+      url.startsWith("/") ||
+      url.startsWith("data:"))
   )
 }
 
@@ -270,11 +270,10 @@ export function AdminThemesTab({
                     showImg &&
                     setLightboxImg({ url, title: `${t.name} (${label})` })
                   }
-                  className={`relative w-12 h-12 rounded-xl overflow-hidden border border-[#E5DDD5] bg-[#FAF6F1] flex items-center justify-center shrink-0 ${
-                    showImg
+                  className={`relative w-12 h-12 rounded-xl overflow-hidden border border-[#E5DDD5] bg-[#FAF6F1] flex items-center justify-center shrink-0 ${showImg
                       ? "cursor-pointer hover:ring-2 hover:ring-[#C89B57] transition"
                       : "cursor-default"
-                  }`}
+                    }`}
                 >
                   {showImg ? (
                     <img
@@ -344,9 +343,8 @@ export function AdminThemesTab({
               onCheckedChange={() => handleToggleThemeActive(t)}
             />
             <span
-              className={`text-xs font-medium ${
-                isAct ? "text-emerald-700" : "text-[#8C7868]"
-              }`}
+              className={`text-xs font-medium ${isAct ? "text-emerald-700" : "text-[#8C7868]"
+                }`}
             >
               {isAct ? "Aktif" : "Nonaktif"}
             </span>
@@ -457,11 +455,10 @@ export function AdminThemesTab({
               key={tab.id}
               type="button"
               onClick={() => setStatusFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                statusFilter === tab.id
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${statusFilter === tab.id
                   ? "bg-white text-[#2C2018] shadow-2xs"
                   : "text-[#6B5B4E] hover:text-[#2C2018]"
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -514,10 +511,6 @@ export function AdminThemesTab({
             <DialogTitle className="text-lg font-bold text-[#2C2018]">
               {editingThemeId ? "Edit Tema Undangan" : "Tambah Tema Baru"}
             </DialogTitle>
-            <DialogDescription className="text-xs text-[#6B5B4E]">
-              Lengkapi nama, kategori, harga, dan upload gambar preview untuk
-              Desktop, Mobile, serta Tablet.
-            </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSaveTheme} className="space-y-4 pt-1">
@@ -555,11 +548,10 @@ export function AdminThemesTab({
                       key={preset}
                       type="button"
                       onClick={() => setThemeTag(preset)}
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-medium border transition cursor-pointer ${
-                        themeTag === preset
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-medium border transition cursor-pointer ${themeTag === preset
                           ? "bg-[#2C2018] text-white border-[#2C2018]"
                           : "bg-[#FAF6F1] text-[#6B5B4E] border-[#E5DDD5] hover:border-[#C89B57]"
-                      }`}
+                        }`}
                     >
                       {preset}
                     </button>
