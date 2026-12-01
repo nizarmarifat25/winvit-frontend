@@ -551,48 +551,32 @@
   background-size: 36px 36px;
 }
 
-@keyframes env-float {
-  0%, 100% {
-    transform: translateY(0px);
+@keyframes nf-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
   }
-  50% {
-    transform: translateY(-8px);
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
   }
 }
 
-@keyframes env-sparkle-pop {
-  0% {
+@keyframes nf-fade-up {
+  from {
     opacity: 0;
-    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    transform: translateY(10px);
   }
-  25% {
+  to {
     opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--tx), var(--ty)) scale(1) rotate(135deg);
+    transform: translateY(0);
   }
 }
 
-@keyframes env-seal-ring {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.65;
-  }
-  100% {
-    transform: scale(1.42);
-    opacity: 0;
-  }
+.animate-nf-ripple {
+  animation: nf-ripple 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-env-float {
-  animation: env-float 4.6s ease-in-out infinite;
-}
-
-.animate-env-sparkle {
-  animation: env-sparkle-pop 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-env-seal-ring {
-  animation: env-seal-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+.animate-nf-fade-up {
+  animation: nf-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
