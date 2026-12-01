@@ -259,9 +259,36 @@ export interface PresignResponse {
   fields: Record<string, string>
 }
 
+function resolveFileContentType(file: File): string {
+  if (file.type) return file.type
+  const ext = file.name.split(".").pop()?.toLowerCase()
+  switch (ext) {
+    case "jpg":
+    case "jpeg":
+      return "image/jpeg"
+    case "png":
+      return "image/png"
+    case "webp":
+      return "image/webp"
+    case "gif":
+      return "image/gif"
+    case "mp3":
+      return "audio/mpeg"
+    case "m4a":
+      return "audio/mp4"
+    case "wav":
+      return "audio/wav"
+    case "ogg":
+      return "audio/ogg"
+    default:
+      return "application/octet-stream"
+  }
+}
+
 export async function uploadMediaFile(file: File): Promise<string> {
+  const contentType = resolveFileContentType(file)
   const res = await apiClient.post("/api/v1/uploads/presign", {
-    content_type: file.type || "image/png",
+    content_type: contentType,
   })
   const presign = unwrap<PresignResponse>(res.data)
 
@@ -273,9 +300,19 @@ export async function uploadMediaFile(file: File): Promise<string> {
   }
   formData.append("file", file)
 
-  await axios.post(presign.upload_url, formData, {
-    headers: { "Content-Type": "multipart/form-data" },
+  // Let the browser set the exact multipart/form-data boundary automatically
+  const uploadRes = await fetch(presign.upload_url, {
+    method: "POST",
+    body: formData,
   })
+  if (!uploadRes.ok) {
+    const errText = await uploadRes.text().catch(() => "")
+    throw new Error(
+      `Gagal mengupload file ke storage (HTTP ${uploadRes.status})${
+        errText ? `: ${errText.slice(0, 140)}` : ""
+      }`
+    )
+  }
 
   if (presign.file_url) return presign.file_url
   if (presign.public_url) return presign.public_url
