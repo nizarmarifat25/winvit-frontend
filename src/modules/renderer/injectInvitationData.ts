@@ -877,7 +877,7 @@ export function injectInvitationIntoIframe(
           }
         }
         const clone = templateCard.cloneNode(true) as HTMLElement
-        clone.classList.add("aos-animate")
+        clone.classList.add("in", "aos-animate")
         const titleEl =
           clone.querySelector("h4, h3") || clone.querySelector("strong, b")
         if (titleEl) titleEl.textContent = ev.name || `Acara ${idx + 1}`
@@ -912,6 +912,27 @@ export function injectInvitationIntoIframe(
         const dayEl = clone.querySelector(".event-day")
         if (dayEl) {
           dayEl.textContent = evDateParts ? evDateParts.fullDateDot : ""
+        }
+
+        const venueEl = clone.querySelector(".event-venue")
+        if (venueEl) {
+          venueEl.textContent = ev.locationName || ev.name || "Lokasi belum diisi"
+        }
+        const addrEl = clone.querySelector(".event-addr")
+        if (addrEl) {
+          addrEl.textContent =
+            ev.locationAddress || ev.locationName || "Lokasi acara belum diisi"
+        }
+        const evMapLink = clone.querySelector<HTMLAnchorElement>(
+          'a[href*="maps.google"], a[href*="maps.app.goo.gl"], a[href="#acara"]'
+        )
+        if (evMapLink) {
+          if (ev.locationUrl?.trim()) {
+            evMapLink.href = ev.locationUrl.trim()
+            evMapLink.style.display = ""
+          } else if (mapsUrl) {
+            evMapLink.href = mapsUrl
+          }
         }
 
         if (anchorEl && anchorEl.parentElement === parent) {
@@ -1329,12 +1350,18 @@ export function injectInvitationIntoIframe(
             }
 
             const clone = unitTemplate.cloneNode(true) as HTMLElement
+            clone.classList.add("in", "aos-animate")
             const cardEl = isColWrapped
               ? (clone.querySelector(".gift-card") as HTMLElement) || clone
               : clone
 
             if (tabsWrap) {
               cardEl.classList.toggle("on", idx === 0)
+            }
+
+            const bankTextEl = cardEl.querySelector<HTMLElement>(".gift-bank")
+            if (bankTextEl && acc.bankName) {
+              bankTextEl.textContent = acc.bankName
             }
 
             const bankImg = cardEl.querySelector<HTMLImageElement>("img")

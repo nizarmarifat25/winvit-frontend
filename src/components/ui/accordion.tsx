@@ -12,7 +12,7 @@ const AccordionItem = React.forwardRef<
   <AccordionPrimitive.Item
     ref={ref}
     className={cn(
-      "rounded-2xl border border-slate-200 bg-white px-6 transition-colors data-[state=open]:border-slate-900",
+      "rounded-2xl border border-[#E5DDD5] bg-white px-5 sm:px-6 transition-all duration-300 hover:border-[#D5C7B8] data-[state=open]:border-[#C89B57]/80 data-[state=open]:shadow-[0_14px_32px_-18px_rgba(44,32,24,0.16)]",
       className
     )}
     {...props}
@@ -28,13 +28,15 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        "flex flex-1 items-center justify-between py-5 text-left text-[15px] font-bold text-slate-900 transition-all cursor-pointer [&[data-state=open]>svg]:rotate-180",
+        "group flex flex-1 items-center justify-between gap-4 py-4 sm:py-5 text-left text-sm sm:text-[15px] font-bold text-[#2C2018] transition-colors cursor-pointer",
         className
       )}
       {...props}
     >
-      {children}
-      <ChevronDown className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200" />
+      <span className="flex items-center gap-3 min-w-0">{children}</span>
+      <span className="w-7 h-7 rounded-full shrink-0 grid place-items-center bg-[#FAF6F1] border border-[#E5DDD5] text-[#8C7868] transition-all duration-300 group-hover:border-[#C89B57]/60 group-hover:text-[#2C2018] group-data-[state=open]:bg-[#2C2018] group-data-[state=open]:border-[#2C2018] group-data-[state=open]:text-[#E5C27A] group-data-[state=open]:rotate-180">
+        <ChevronDown className="h-3.5 w-3.5" />
+      </span>
     </AccordionPrimitive.Trigger>
   </AccordionPrimitive.Header>
 ))
@@ -46,7 +48,7 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="overflow-hidden text-sm text-slate-600 transition-all"
+    className="overflow-hidden text-xs sm:text-sm text-[#6B5B4E] data-[state=open]:animate-accordion-down data-[state=closed]:animate-accordion-up"
     {...props}
   >
     <div className={cn("pb-5 pt-0 leading-relaxed", className)}>{children}</div>

@@ -192,7 +192,7 @@ export default function NotFoundPage() {
           className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#8C7868]"
         >
           <Link
-            to="/#tema"
+            to="/tema"
             className="inline-flex items-center gap-1 hover:text-[#A8763E] transition"
           >
             Katalog Tema

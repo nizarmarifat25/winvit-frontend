@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import { WinvitProvider } from "@/context/WinvitContext"
 import LandingPage from "@/modules/landing/LandingPage"
+import ThemesCatalogPage from "@/modules/landing/ThemesCatalogPage"
 import RegistrationPage from "@/modules/landing/RegistrationPage"
 import LoginPage from "@/modules/auth/LoginPage"
 import { CustomerDashboard } from "@/modules/customer/CustomerDashboard"
@@ -16,6 +17,7 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<LandingPage />} />
+          <Route path="/tema" element={<ThemesCatalogPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/daftar" element={<RegistrationPage />} />
           <Route path="/payment/success" element={<PaymentSuccessPage />} />

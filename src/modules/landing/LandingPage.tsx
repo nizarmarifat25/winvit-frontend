@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react"
+import { useState, useEffect, useMemo } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import AOS from "aos"
 import "aos/dist/aos.css"
@@ -6,7 +6,6 @@ import { useWinvit } from "@/context/WinvitContext"
 import type { ThemeItem } from "@/types/winvit"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog"
-import { InvitationLoader } from "@/components/InvitationLoader"
 import { BrandLogo } from "@/components/BrandLogo"
 import { Button } from "@/components/ui/button"
 import {
@@ -15,71 +14,33 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { FeaturesShowcase } from "./components/FeaturesShowcase"
+import { ThemeCatalogCard } from "./components/ThemeCatalogCard"
+import {
+  ThemePreviewModal,
+  type PreviewDeviceMode,
+} from "./components/ThemePreviewModal"
 import {
   ArrowRight,
-  BookHeart,
   CalendarHeart,
   Check,
   CheckCircle2,
-  Clock,
-  Copy,
-  ExternalLink,
   Eye,
-  Gem,
   Gift,
   Heart,
   Images,
-  Landmark,
-  Laptop,
   LayoutDashboard,
-  Leaf,
   LogIn,
   LogOut,
-  MapPin,
   Menu,
-  MessageSquareHeart,
   Music,
-  Palette,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Search,
+  QrCode,
   Send,
   ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Tablet,
   UserCheck,
-  Users,
-  Wallet,
   X,
 } from "lucide-react"
 import { getAuthUser, clearTokens, type AuthUser } from "@/lib/api"
-
-type ModalDevice = "mobile" | "tablet" | "desktop"
-
-const MODAL_FRAME_SPECS: Record<
-  ModalDevice,
-  { width: number; height: number; label: string; screenLabel: string }
-> = {
-  mobile: {
-    width: 416,
-    height: 866,
-    label: "iPhone 17 Pro",
-    screenLabel: "390 × 840",
-  },
-  tablet: {
-    width: 802,
-    height: 1060,
-    label: "iPad Pro M3",
-    screenLabel: "768 × 1024",
-  },
-  desktop: {
-    width: 1320,
-    height: 830,
-    label: "MacBook Pro",
-    screenLabel: "1206 × 756",
-  },
-}
 
 const ALL_INCLUSIVE_PERKS = [
   "Masa aktif undangan selamanya (tanpa biaya bulanan)",
@@ -97,21 +58,51 @@ const ALL_INCLUSIVE_PERKS = [
 const HOW_IT_WORKS = [
   {
     step: "01",
-    title: "Pilih Tema & Pesan",
-    desc: "Jelajahi katalog tema adat Nusantara hingga modern luxury, lalu kirim pesanan tema favoritmu dalam 1 menit.",
-    Icon: Palette,
+    title: "Pilih Tema & Bayar QRIS",
+    desc: "Jelajahi katalog tema adat Nusantara hingga modern luxury, isi data singkat, lalu selesaikan pembayaran QRIS dengan cepat.",
   },
   {
     step: "02",
     title: "Lengkapi di Dashboard",
-    desc: "Isi profil mempelai, jadwal acara, galeri foto, kisah cinta, musik, dan rekening dengan editor tab yang praktis.",
-    Icon: Sparkles,
+    desc: "Atur profil mempelai, jadwal acara, galeri foto HD, kisah cinta, musik latar, amplop digital, hingga FAQ langsung dari HP atau laptop.",
   },
   {
     step: "03",
     title: "Preview & Sebar ke Tamu",
-    desc: "Cek hasil di berbagai perangkat, klik Publish, lalu bagikan link personal ke ribuan tamu langsung via WhatsApp.",
-    Icon: Send,
+    desc: "Cek tampilan di iPhone, iPad, dan laptop, klik Publish, lalu kirim link nama tamu personal tanpa batas langsung lewat WhatsApp.",
+  },
+]
+
+const FAQ_ITEMS = [
+  {
+    id: "item-1",
+    num: "01",
+    q: "Bagaimana alur pemesanan di Invitaa?",
+    a: "Pilih tema di katalog, isi data singkat, lalu selesaikan pembayaran QRIS. Setelah aktif, langsung login ke Dashboard untuk melengkapi data undangan dan klik Publish.",
+  },
+  {
+    id: "item-2",
+    num: "02",
+    q: "Apakah ada batas jumlah tamu yang bisa diundang?",
+    a: "Tidak ada batasan. Kamu bebas membuat link personal dengan nama masing-masing tamu tanpa batas kuota dan tanpa biaya tambahan.",
+  },
+  {
+    id: "item-3",
+    num: "03",
+    q: "Apakah amplop digital dikenakan potongan komisi?",
+    a: "0% potongan. Tamu langsung menyalin nomor rekening bank atau e-wallet pribadimu sehingga 100% dana hadiah masuk langsung ke rekeningmu.",
+  },
+  {
+    id: "item-4",
+    num: "04",
+    q: "Bisakah data undangan diubah setelah di-publish?",
+    a: "Bisa kapan saja. Detail mempelai, jadwal acara, galeri foto, musik, rekening, hingga FAQ bisa diedit bebas dari Dashboard, termasuk Unpublish sementara.",
+  },
+  {
+    id: "item-5",
+    num: "05",
+    q: "Berapa lama masa aktif undangan digitalnya?",
+    a: "Aktif selamanya dengan sekali bayar sesuai tema pilihan—tanpa biaya bulanan atau perpanjangan.",
   },
 ]
 
@@ -125,12 +116,12 @@ export default function LandingPage() {
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [activeHowStep, setActiveHowStep] = useState(0)
 
   // Hero interactive theme showcase
   const heroThemes = useMemo(() => themes.slice(0, 4), [themes])
   const [heroThemeIdx, setHeroThemeIdx] = useState(0)
   const [heroPaused, setHeroPaused] = useState(false)
-  const [copiedDemoBank, setCopiedDemoBank] = useState(false)
   const activeHeroTheme = heroThemes[heroThemeIdx] || themes[0]
   const prevHeroIdx =
     heroThemes.length > 1
@@ -141,42 +132,34 @@ export default function LandingPage() {
   const prevHeroTheme = heroThemes[prevHeroIdx]
   const nextHeroTheme = heroThemes[nextHeroIdx]
 
-  // Theme catalog states
-  const [themeCat, setThemeCat] = useState<string>("all")
-  const [themeSearch, setThemeSearch] = useState("")
-  const [guestInput, setGuestInput] = useState("Bapak / Ibu / Saudara/i")
-  const [appliedGuest, setAppliedGuest] = useState("Bapak / Ibu / Saudara/i")
-  const [activeDevices, setActiveDevices] = useState<
-    Record<string, "trio" | "tablet" | "desktop">
-  >({})
+  // Curated featured themes for Landing Page (8 themes = 2 full rows of 4 across categories)
+  const appliedGuest = "Bapak / Ibu / Saudara/i"
+  const featuredThemes = useMemo(() => {
+    const priorityIds = [
+      "velvet-bordeaux",
+      "garden-picnic",
+      "sunda-siger",
+      "aurora",
+      "sketchbook-doodle",
+      "melati-prada",
+      "emerald",
+      "kraton",
+    ]
+    const picked: ThemeItem[] = []
+    for (const id of priorityIds) {
+      const found = themes.find((t) => t.id === id)
+      if (found) picked.push(found)
+    }
+    for (const t of themes) {
+      if (picked.length >= 8) break
+      if (!picked.some((p) => p.id === t.id)) picked.push(t)
+    }
+    return picked.slice(0, 8)
+  }, [themes])
 
   // Device Preview Modal
   const [previewTheme, setPreviewTheme] = useState<ThemeItem | null>(null)
-  const [modalDevice, setModalDevice] = useState<ModalDevice>("mobile")
-  const [modalSidebarCollapsed, setModalSidebarCollapsed] = useState(false)
-  const [modalZoomMode, setModalZoomMode] = useState<"fit" | "actual">("fit")
-  const [modalIframeReady, setModalIframeReady] = useState(false)
-  const modalStageRef = useRef<HTMLDivElement>(null)
-  const [modalStageSize, setModalStageSize] = useState({ width: 1000, height: 800 })
-  const [windowWidth, setWindowWidth] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth : 1280
-  )
-
-  useEffect(() => {
-    setModalIframeReady(false)
-  }, [previewTheme?.id, appliedGuest])
-
-  useEffect(() => {
-    const el = modalStageRef.current
-    if (!el || !previewTheme || windowWidth < 768) return
-    const update = () => {
-      setModalStageSize({ width: el.clientWidth, height: el.clientHeight })
-    }
-    update()
-    const observer = new ResizeObserver(update)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [previewTheme, windowWidth, modalSidebarCollapsed])
+  const [modalDevice, setModalDevice] = useState<PreviewDeviceMode>("mobile")
 
   // Toast
   const [toastMsg, setToastMsg] = useState<string | null>(null)
@@ -196,7 +179,6 @@ export default function LandingPage() {
 
     const onScroll = () => setScrolled(window.scrollY > 18)
     const onResize = () => {
-      setWindowWidth(window.innerWidth)
       if (window.innerWidth >= 768) setMobileMenuOpen(false)
     }
     const onKeyDown = (e: KeyboardEvent) => {
@@ -221,34 +203,6 @@ export default function LandingPage() {
     return () => window.clearInterval(timer)
   }, [heroPaused, heroThemes.length])
 
-  // Keep modal device valid when resizing window
-  const effectiveModalDevice: ModalDevice =
-    windowWidth < 768
-      ? "mobile"
-      : windowWidth < 1024 && modalDevice === "desktop"
-        ? "tablet"
-        : modalDevice
-
-  const filteredThemes = useMemo(() => {
-    const q = themeSearch.trim().toLowerCase()
-    return themes.filter((t) => {
-      const matchCat = themeCat === "all" || t.category === themeCat
-      const matchQuery =
-        !q ||
-        t.title.toLowerCase().includes(q) ||
-        t.tagline.toLowerCase().includes(q) ||
-        t.categoryName.toLowerCase().includes(q) ||
-        (t.tag || "").toLowerCase().includes(q) ||
-        (t.tags || []).some((tg) => tg.toLowerCase().includes(q))
-      return matchCat && matchQuery
-    })
-  }, [themes, themeCat, themeSearch])
-
-  useEffect(() => {
-    const t = window.setTimeout(() => AOS.refresh(), 60)
-    return () => window.clearTimeout(t)
-  }, [filteredThemes.length, themeCat, themeSearch])
-
   const lowestPriceText = useMemo(() => {
     const prices = themes
       .map((t) => {
@@ -271,9 +225,12 @@ export default function LandingPage() {
     navigate("/daftar", { state: { themeId: targetId } })
   }
 
-  const openThemePreview = (theme: ThemeItem, preferred: ModalDevice = "mobile") => {
+  const openThemePreview = (
+    theme: ThemeItem,
+    preferred: PreviewDeviceMode = "mobile"
+  ) => {
+    setModalDevice(preferred)
     setPreviewTheme(theme)
-    setModalDevice(windowWidth < 768 ? "mobile" : preferred)
   }
 
   return (
@@ -301,9 +258,9 @@ export default function LandingPage() {
               </a>
             </li>
             <li>
-              <a href="#tema" className="hover:text-[#2C2018] transition">
-                Tema
-              </a>
+              <Link to="/tema" className="hover:text-[#2C2018] transition">
+                Katalog Tema
+              </Link>
             </li>
             <li>
               <a href="#fitur" className="hover:text-[#2C2018] transition">
@@ -408,28 +365,43 @@ export default function LandingPage() {
                 }`}
             >
               {[
-                { href: "#cara-kerja", label: "Cara Kerja" },
-                { href: "#tema", label: `Katalog Tema (${themes.length})` },
-                { href: "#fitur", label: "Fitur" },
-                { href: "#harga", label: "Harga" },
-                { href: "#kontak", label: "FAQ" },
-              ].map((item, idx) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  tabIndex={mobileMenuOpen ? 0 : -1}
-                  onClick={() => setMobileMenuOpen(false)}
-                  style={{
-                    transitionDelay: mobileMenuOpen ? `${idx * 35}ms` : "0ms",
-                  }}
-                  className={`font-medium py-2.5 px-2 -mx-2 rounded-xl border-b border-[#ECE3D8]/80 text-[#2C2018] hover:bg-white/70 hover:text-[#A8763E] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 -translate-y-2"
-                    }`}
-                >
-                  {item.label}
-                </a>
-              ))}
+                { href: "#cara-kerja", label: "Cara Kerja", isRoute: false },
+                { href: "/tema", label: `Katalog Tema (${themes.length})`, isRoute: true },
+                { href: "#fitur", label: "Fitur", isRoute: false },
+                { href: "#harga", label: "Harga", isRoute: false },
+                { href: "#kontak", label: "FAQ", isRoute: false },
+              ].map((item, idx) => {
+                const navClasses = `font-medium py-2.5 px-2 -mx-2 rounded-xl border-b border-[#ECE3D8]/80 text-[#2C2018] hover:bg-white/70 hover:text-[#A8763E] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${mobileMenuOpen
+                    ? "opacity-100 translate-y-0"
+                    : "opacity-0 -translate-y-2"
+                  }`
+                const navStyle = {
+                  transitionDelay: mobileMenuOpen ? `${idx * 35}ms` : "0ms",
+                }
+                return item.isRoute ? (
+                  <Link
+                    key={item.href}
+                    to={item.href}
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={navStyle}
+                    className={navClasses}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    tabIndex={mobileMenuOpen ? 0 : -1}
+                    onClick={() => setMobileMenuOpen(false)}
+                    style={navStyle}
+                    className={navClasses}
+                  >
+                    {item.label}
+                  </a>
+                )
+              })}
 
               <div
                 style={{
@@ -539,10 +511,10 @@ export default function LandingPage() {
               className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1"
             >
               <Button variant="gold" size="lg" className="px-7 group" asChild>
-                <a href="#tema">
+                <Link to="/tema">
                   Lihat Katalog Tema
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </Button>
               <Button
                 variant="outline"
@@ -751,620 +723,408 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* ==================== 2. CARA KERJA (3 LANGKAH) ==================== */}
+        {/* ==================== 2. CARA KERJA (INTERACTIVE EDITORIAL STEPPER) ==================== */}
         <section
-          className="py-12 border-t border-[#E5DDD5] scroll-mt-20"
+          className="py-14 sm:py-16 border-t border-[#E5DDD5] scroll-mt-20"
           id="cara-kerja"
         >
-          <div
-            data-aos="fade-up"
-            className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8"
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A8763E]">
-                Alur Praktis
-              </p>
-              <h2 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#2C2018] mt-1">
-                Siap Sebar dalam 3 Langkah Simpel
-              </h2>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {HOW_IT_WORKS.map(({ step, title, desc, Icon }, idx) => (
-              <div
-                key={step}
-                data-aos="fade-up"
-                data-aos-delay={idx * 110}
-                className="group bg-white border border-[#E5DDD5] rounded-2xl p-6 space-y-3 hover:border-[#C89B57]/70 hover:-translate-y-1.5 hover:shadow-[0_14px_30px_rgba(44,32,24,0.07)] transition-all duration-300"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF6F1] border border-[#E5DDD5] text-[#A8763E] group-hover:bg-[#2C2018] group-hover:text-[#E5C27A] group-hover:scale-105 transition-all duration-300 grid place-items-center">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <span className="font-serif-display text-2xl font-bold text-[#E5DDD5] group-hover:text-[#C89B57]/60 transition-colors">
-                    {step}
-                  </span>
-                </div>
-                <h3 className="text-base font-bold text-[#2C2018]">{title}</h3>
-                <p className="text-xs sm:text-sm text-[#6B5B4E] leading-relaxed">
-                  {desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ==================== 3. KATALOG TEMA (#tema) ==================== */}
-        <section
-          className="py-14 border-t border-[#E5DDD5] scroll-mt-20"
-          id="tema"
-        >
-          <div
-            data-aos="fade-up"
-            className="text-center max-w-2xl mx-auto mb-8 space-y-2"
-          >
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A8763E]">
-              Katalog Tema ({themes.length})
+          <div data-aos="fade-up" className="mb-9">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#A8763E]">
+              Alur Praktis
             </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#2C2018]">
-              Pilih Desain Undangan{" "}
-              <em className="text-[#A8763E] italic font-semibold">Impianmu</em>
-            </h2>
-          </div>
-
-          {/* Unified Search + Guest Simulation Toolbar */}
-          <div
-            data-aos="fade-up"
-            data-aos-delay="80"
-            className="bg-white border border-[#E5DDD5] rounded-2xl p-3 mb-6 shadow-2xs grid grid-cols-1 lg:grid-cols-12 gap-3 items-center"
-          >
-            <div className="lg:col-span-5 relative flex items-center">
-              <Search className="w-4 h-4 text-[#8C7868] absolute left-3.5 pointer-events-none" />
-              <input
-                type="text"
-                value={themeSearch}
-                onChange={(e) => setThemeSearch(e.target.value)}
-                placeholder="Cari tema (misal: Sunda, Diamond, Botanical...)"
-                className="w-full h-10 pl-10 pr-4 rounded-xl bg-[#FAF6F1] border border-[#E5DDD5] text-xs sm:text-sm text-[#2C2018] placeholder:text-[#9A8A7B] outline-none focus:border-[#C89B57]"
-              />
-            </div>
-
-            <div className="lg:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <div className="flex-1 flex items-center gap-2.5 h-10 px-3.5 rounded-xl bg-[#FAF6F1] border border-[#E5DDD5]">
-                <Users className="w-4 h-4 text-[#A8763E] shrink-0" />
-                <span className="text-[11px] font-semibold text-[#8C7868] shrink-0 hidden sm:inline">
-                  Nama Tamu:
-                </span>
-                <input
-                  type="text"
-                  value={guestInput}
-                  onChange={(e) => setGuestInput(e.target.value)}
-                  placeholder="Cth: Bapak Budi & Keluarga"
-                  className="w-full text-xs sm:text-sm font-medium text-[#2C2018] outline-none bg-transparent"
-                />
-              </div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="h-10 rounded-xl border-[#D8CCC0] text-[#2C2018] hover:border-[#2C2018] hover:bg-[#2C2018] hover:text-white shrink-0"
-                onClick={() => {
-                  const v = guestInput.trim() || "Bapak / Ibu / Saudara/i"
-                  setAppliedGuest(v)
-                  triggerToast(`Simulasi nama tamu diatur ke "${v}"`)
-                }}
-              >
-                Terapkan Nama
-              </Button>
-            </div>
-          </div>
-
-          {/* Category Filter Pills */}
-          <div
-            data-aos="fade-up"
-            data-aos-delay="120"
-            className="flex flex-wrap items-center justify-center gap-2 mb-9"
-          >
-            {[
-              { id: "all", label: "Semua Tema", Icon: Sparkles },
-              { id: "adat", label: "Adat Nusantara", Icon: Landmark },
-              { id: "luxury", label: "Dark & Luxury", Icon: Gem },
-              { id: "editorial", label: "Editorial & Paper", Icon: BookHeart },
-              { id: "nature", label: "Tropical & Boho", Icon: Leaf },
-            ].map(({ id, label, Icon }) => {
-              const active = themeCat === id
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setThemeCat(id)}
-                  className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer inline-flex items-center gap-1.5 ${active
-                    ? "bg-[#2C2018] text-white border-[#2C2018] shadow-xs"
-                    : "bg-white text-[#6B5B4E] border-[#E5DDD5] hover:border-[#C89B57] hover:text-[#2C2018]"
-                    }`}
-                >
-                  <Icon
-                    className={`w-3.5 h-3.5 ${active ? "text-[#E5C27A]" : "text-[#A8763E]"
-                      }`}
-                  />
-                  <span>{label}</span>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Cards Grid */}
-          {filteredThemes.length === 0 ? (
-            <div className="py-14 text-center rounded-3xl bg-white border border-dashed border-[#E5DDD5] space-y-2">
-              <p className="text-sm font-semibold text-[#2C2018]">
-                Tema tidak ditemukan
-              </p>
-              <p className="text-xs text-[#6B5B4E]">
-                Coba kata kunci lain atau pilih kategori Semua Tema.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {filteredThemes.map((theme, idx) => {
-                const activeDev = activeDevices[theme.id] || "trio"
-                const targetUrl = `${theme.path}?to=${encodeURIComponent(appliedGuest)}`
-                const thumbMobile =
-                  theme.thumbMobile ||
-                  `/asset/img/thumbnails/${theme.id}/mobile.jpg`
-                const thumbMobile2 =
-                  theme.thumbMobile ||
-                  `/asset/img/thumbnails/${theme.id}/mobile-2.jpg`
-                const thumbMobile3 =
-                  theme.thumbMobile ||
-                  `/asset/img/thumbnails/${theme.id}/mobile-3.jpg`
-                const thumbTablet =
-                  theme.thumbTablet ||
-                  `/asset/img/thumbnails/${theme.id}/tablet.jpg`
-                const thumbDesktop =
-                  theme.thumbDesktop ||
-                  `/asset/img/thumbnails/${theme.id}/desktop.jpg`
-                const cleanPromo = theme.pricePromo.replace(/[^0-9.]/g, "").trim()
-
-                return (
-                  <div
-                    key={theme.id}
-                    data-aos="fade-up"
-                    data-aos-delay={(idx % 4) * 70}
-                    className="theme-card bg-white border border-[#E5DDD5] rounded-2xl overflow-hidden shadow-2xs hover:border-[#C89B57]/70 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_rgba(44,32,24,0.09)] transition-all duration-300 flex flex-col"
-                  >
-                    <div className="mockup-stage">
-                      {/* Top Left Category Pill */}
-                      <div className="absolute top-3 left-3 z-15 bg-white/92 backdrop-blur-md text-[#2C2018] text-[10px] font-semibold tracking-wide px-2.5 py-1 rounded-full border border-[#E5DDD5] shadow-2xs">
-                        {theme.categoryName}
-                      </div>
-
-                      {/* Subtle Champagne Promo Pill (replaces harsh red diagonal ribbon) */}
-                      {theme.discount && (
-                        <div className="absolute top-3 right-3 z-15 bg-[#2C2018]/90 text-[#E5C27A] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
-                          {theme.discount}
-                        </div>
-                      )}
-
-                      {/* 3-Device Switcher Pill */}
-                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-18 inline-flex gap-1 p-1 bg-white/92 backdrop-blur-md rounded-full border border-[#E5DDD5] shadow-sm">
-                        <button
-                          type="button"
-                          title="Tampilan HP"
-                          onClick={() =>
-                            setActiveDevices((p) => ({
-                              ...p,
-                              [theme.id]: "trio",
-                            }))
-                          }
-                          className={`w-8 h-7 rounded-full inline-flex items-center justify-center transition cursor-pointer ${activeDev === "trio"
-                            ? "bg-[#2C2018] text-white"
-                            : "text-[#8C7868] hover:text-[#2C2018]"
-                            }`}
-                        >
-                          <Smartphone className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          title="Tampilan Tablet"
-                          onClick={() =>
-                            setActiveDevices((p) => ({
-                              ...p,
-                              [theme.id]: "tablet",
-                            }))
-                          }
-                          className={`w-8 h-7 rounded-full inline-flex items-center justify-center transition cursor-pointer ${activeDev === "tablet"
-                            ? "bg-[#2C2018] text-white"
-                            : "text-[#8C7868] hover:text-[#2C2018]"
-                            }`}
-                        >
-                          <Tablet className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          title="Tampilan Laptop"
-                          onClick={() =>
-                            setActiveDevices((p) => ({
-                              ...p,
-                              [theme.id]: "desktop",
-                            }))
-                          }
-                          className={`w-8 h-7 rounded-full inline-flex items-center justify-center transition cursor-pointer ${activeDev === "desktop"
-                            ? "bg-[#2C2018] text-white"
-                            : "text-[#8C7868] hover:text-[#2C2018]"
-                            }`}
-                        >
-                          <Laptop className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      {/* Mockup Viewport */}
-                      <div className="w-full h-full relative flex items-center justify-center">
-                        {activeDev === "trio" && (
-                          <div className="w-full h-full flex items-center justify-center pb-3">
-                            <div className="phone-frame phone-trio phone-left">
-                              <div className="phone-island" />
-                              <div className="phone-screen">
-                                <img
-                                  src={thumbMobile}
-                                  onError={(e) => {
-                                    e.currentTarget.onerror = null
-                                    e.currentTarget.src = theme.thumb
-                                  }}
-                                  alt={`${theme.title} HP 1`}
-                                  loading="lazy"
-                                />
-                              </div>
-                              <div className="phone-glare" />
-                              <div className="phone-home-bar" />
-                            </div>
-                            <div className="phone-frame phone-trio phone-center">
-                              <div className="phone-island" />
-                              <div className="phone-screen">
-                                <img
-                                  src={thumbMobile2}
-                                  onError={(e) => {
-                                    e.currentTarget.onerror = null
-                                    e.currentTarget.src =
-                                      theme.thumb2 || theme.thumb
-                                  }}
-                                  alt={`${theme.title} HP 2`}
-                                  loading="lazy"
-                                />
-                              </div>
-                              <div className="phone-glare" />
-                              <div className="phone-home-bar" />
-                            </div>
-                            <div className="phone-frame phone-trio phone-right">
-                              <div className="phone-island" />
-                              <div className="phone-screen">
-                                <img
-                                  src={thumbMobile3}
-                                  onError={(e) => {
-                                    e.currentTarget.onerror = null
-                                    e.currentTarget.src =
-                                      theme.thumb3 || theme.thumb
-                                  }}
-                                  alt={`${theme.title} HP 3`}
-                                  loading="lazy"
-                                />
-                              </div>
-                              <div className="phone-glare" />
-                              <div className="phone-home-bar" />
-                            </div>
-                          </div>
-                        )}
-
-                        {activeDev === "tablet" && (
-                          <div className="tablet-frame">
-                            <div className="tablet-cam" />
-                            <div className="tablet-screen">
-                              <img
-                                src={thumbTablet}
-                                onError={(e) => {
-                                  e.currentTarget.onerror = null
-                                  e.currentTarget.src = theme.thumb
-                                }}
-                                alt={`${theme.title} Tablet`}
-                                loading="lazy"
-                              />
-                            </div>
-                            <div className="tablet-glare" />
-                          </div>
-                        )}
-
-                        {activeDev === "desktop" && (
-                          <div className="laptop-frame">
-                            <div className="laptop-lid">
-                              <div className="laptop-notch" />
-                              <div className="laptop-screen">
-                                <img
-                                  src={thumbDesktop}
-                                  onError={(e) => {
-                                    e.currentTarget.onerror = null
-                                    e.currentTarget.src = theme.thumb
-                                  }}
-                                  alt={`${theme.title} Desktop`}
-                                  loading="lazy"
-                                />
-                              </div>
-                              <div className="laptop-glare" />
-                            </div>
-                            <div className="laptop-base">
-                              <div className="laptop-groove" />
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      <a
-                        href={targetUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        title="Buka Demo di Tab Baru"
-                        className="absolute bottom-3 right-3 w-8 h-8 rounded-full bg-white/92 border border-[#E5DDD5] text-[#2C2018] grid place-items-center shadow-sm hover:bg-[#2C2018] hover:text-white transition z-16"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-
-                    {/* Clean Boutique Card Body */}
-                    <div className="p-4 flex flex-col flex-1 justify-between gap-3.5">
-                      <div className="text-center space-y-1">
-                        <h3 className="font-serif-display text-lg font-bold text-[#2C2018] leading-snug">
-                          {theme.title}
-                        </h3>
-                        <div className="flex items-baseline justify-center gap-2">
-                          <span className="text-xs font-medium text-[#9A8A7B] line-through">
-                            {theme.priceRegular}
-                          </span>
-                          <span className="text-lg font-extrabold text-[#2C2018]">
-                            Rp {cleanPromo}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => openThemePreview(theme, "mobile")}
-                          className="h-9 rounded-xl border border-[#D8CCC0] bg-white text-[#2C2018] hover:border-[#2C2018] hover:bg-[#FAF6F1] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
-                        >
-                          <Eye className="w-3.5 h-3.5 text-[#A8763E]" />
-                          Preview
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleOpenOrder(theme)}
-                          className="h-9 rounded-xl bg-[#2C2018] hover:bg-[#A8763E] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
-                        >
-                          Pilih Tema
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          )}
-        </section>
-
-        {/* ==================== 4. BENTO GRID FITUR UNGGULAN ==================== */}
-        <section
-          className="py-14 border-t border-[#E5DDD5] scroll-mt-20"
-          id="fitur"
-        >
-          <div
-            data-aos="fade-up"
-            className="text-center max-w-2xl mx-auto mb-10 space-y-2"
-          >
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A8763E]">
-              Fitur Lengkap
-            </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#2C2018]">
-              Semua Kebutuhan Acara dalam{" "}
+            <h2 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#2C2018] mt-1.5">
+              Siap Sebar dalam{" "}
               <em className="text-[#A8763E] italic font-semibold">
-                Satu Undangan
+                3 Langkah Simpel
               </em>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-4 sm:gap-5">
-            {/* Card 1: Wide - Sebar Undangan Personal */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="0"
-              className="md:col-span-4 bg-white border border-[#E5DDD5] rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-[#C89B57]/70 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(44,32,24,0.07)] transition-all duration-300"
-            >
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A8763E]">
-                  <Send className="w-4 h-4" />
-                  Unlimited Share &amp; Personalisasi Nama
-                </div>
-                <h3 className="font-serif-display text-xl sm:text-2xl font-bold text-[#2C2018]">
-                  Sapa Setiap Tamu dengan Namanya Sendiri
-                </h3>
-                <p className="text-xs sm:text-sm text-[#6B5B4E] max-w-lg leading-relaxed">
-                  Kelola daftar tamu langsung di Dashboard lalu kirim pesan
-                  undangan WhatsApp otomatis dengan tautan unik tanpa batas
-                  kuota.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#FAF6F1] border border-[#E5DDD5] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-[10px] uppercase tracking-wider text-[#8C7868] font-semibold">
-                    Contoh Link Personal Tamu
-                  </p>
-                  <p className="text-xs sm:text-sm font-mono font-semibold text-[#2C2018] truncate mt-0.5">
-                    invitaa.id/u/ani-budi?to={encodeURIComponent(appliedGuest)}
-                  </p>
-                </div>
-                <a
-                  href="#tema"
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"
-                >
-                  <Send className="w-3 h-3" /> Coba di Katalog
-                </a>
-              </div>
+          <div
+            data-aos="fade-up"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch"
+          >
+            {/* Left: Interactive 3-Step Timeline Rail */}
+            <div className="lg:col-span-6 relative flex flex-col justify-between gap-3">
+              {/* Vertical hairline rail connecting steps on desktop */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:block pointer-events-none absolute left-[35px] top-10 bottom-10 w-px bg-gradient-to-b from-[#E5DDD5] via-[#C89B57]/45 to-[#E5DDD5]"
+              />
+
+              {HOW_IT_WORKS.map(({ step, title, desc }, idx) => {
+                const isActive = activeHowStep === idx
+                return (
+                  <button
+                    key={step}
+                    type="button"
+                    onClick={() => setActiveHowStep(idx)}
+                    aria-pressed={isActive}
+                    className={`group relative w-full text-left rounded-2xl p-4 sm:p-5 border transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "bg-white border-[#C89B57]/70 shadow-[0_18px_40px_-20px_rgba(44,32,24,0.22)]"
+                        : "bg-white/45 border-[#E5DDD5]/70 hover:bg-white/85 hover:border-[#D5C7B8]"
+                    }`}
+                  >
+                    <div className="flex items-start gap-4">
+                      {/* Step Number Badge */}
+                      <div
+                        className={`relative z-10 w-10 h-10 rounded-xl shrink-0 grid place-items-center font-serif-display text-sm font-bold transition-all duration-300 ${
+                          isActive
+                            ? "bg-[#2C2018] text-[#E5C27A] shadow-sm scale-105"
+                            : "bg-[#FAF6F1] border border-[#E5DDD5] text-[#8C7868] group-hover:text-[#2C2018]"
+                        }`}
+                      >
+                        {step}
+                      </div>
+
+                      <div className="min-w-0 flex-1 space-y-1.5">
+                        <h3
+                          className={`text-base font-bold transition-colors ${
+                            isActive ? "text-[#2C2018]" : "text-[#4A3B31]"
+                          }`}
+                        >
+                          {title}
+                        </h3>
+
+                        <p className="text-xs sm:text-sm text-[#6B5B4E] leading-relaxed">
+                          {desc}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
+                )
+              })}
             </div>
 
-            {/* Card 2: Amplop Digital */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="100"
-              className="md:col-span-2 bg-[#2C2018] text-white rounded-3xl p-6 flex flex-col justify-between gap-5 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(44,32,24,0.22)] transition-all duration-300"
-            >
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E5C27A]">
-                  <Gift className="w-4 h-4" />
-                  Amplop Digital 0% Potongan
+            {/* Right: Deep Espresso Live Product Preview Stage */}
+            <div className="lg:col-span-6">
+              <div className="relative h-full min-h-[340px] sm:min-h-[370px] rounded-3xl overflow-hidden bg-[#211711] bg-gradient-to-br from-[#2C2018] via-[#211711] to-[#17100C] border border-[#C89B57]/25 p-5 sm:p-7 text-[#FAF6F1] shadow-[0_28px_64px_-24px_rgba(44,32,24,0.45)] flex flex-col justify-between">
+                {/* Subtle golden architectural grid overlay (kept separate so it never overrides dark bg gradient) */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 hero-stage-grid"
+                />
+                {/* Ambient warm spotlight */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full bg-[#C89B57]/16 blur-3xl"
+                />
+
+                {/* Stage Header */}
+                <div className="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex h-6 px-2.5 items-center rounded-full bg-[#C89B57]/18 border border-[#E5C27A]/35 text-[10px] font-bold tracking-[0.18em] uppercase text-[#E5C27A]">
+                      Langkah {HOW_IT_WORKS[activeHowStep].step}
+                    </span>
+                    <span className="text-xs font-medium text-white/75 truncate">
+                      {HOW_IT_WORKS[activeHowStep].title}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {HOW_IT_WORKS.map((item, idx) => (
+                      <button
+                        key={item.step}
+                        type="button"
+                        aria-label={`Lihat langkah ${item.step}`}
+                        onClick={() => setActiveHowStep(idx)}
+                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                          activeHowStep === idx
+                            ? "w-6 bg-[#E5C27A]"
+                            : "w-1.5 bg-white/25 hover:bg-white/45"
+                        }`}
+                      />
+                    ))}
+                  </div>
                 </div>
-                <h3 className="font-serif-display text-xl font-bold">
-                  Langsung ke Rekening Pribadi
-                </h3>
-                <p className="text-xs text-white/70 leading-relaxed">
-                  Tamu cukup satu klik untuk menyalin nomor rekening bank atau
-                  e-wallet tanpa potongan biaya platform.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white/10 border border-white/10 p-3.5 flex items-center justify-between gap-2">
-                <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#E5C27A] font-semibold">
-                    Bank BCA
-                  </p>
-                  <p className="text-sm font-mono font-bold tracking-wider">
-                    1234 5678 90
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    navigator.clipboard?.writeText("1234567890").catch(() => { })
-                    setCopiedDemoBank(true)
-                    triggerToast("Contoh nomor rekening berhasil disalin!")
-                    window.setTimeout(() => setCopiedDemoBank(false), 1800)
-                  }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-[#C89B57] text-[11px] font-semibold transition cursor-pointer"
+
+                {/* Dynamic Step Preview Canvas */}
+                <div
+                  key={activeHowStep}
+                  className="relative z-10 my-auto py-5 animate-nf-fade-up"
                 >
-                  {copiedDemoBank ? (
-                    <>
-                      <Check className="w-3 h-3" /> Tersalin
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" /> Salin
-                    </>
+                  {activeHowStep === 0 && (
+                    <div className="space-y-4">
+                      {/* Mini Theme Strip using actual Invitaa thumbnails */}
+                      <div className="grid grid-cols-3 gap-2.5">
+                        {themes.slice(0, 3).map((t, i) => {
+                          const selected = i === 0
+                          return (
+                            <div
+                              key={t.id}
+                              className={`relative rounded-2xl overflow-hidden border transition ${
+                                selected
+                                  ? "border-[#E5C27A] ring-2 ring-[#E5C27A]/30 scale-[1.02]"
+                                  : "border-white/12 opacity-75"
+                              }`}
+                            >
+                              <img
+                                src={t.thumb}
+                                alt={t.title}
+                                className="w-full h-28 sm:h-32 object-cover"
+                              />
+                              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-2">
+                                <p className="text-[10px] font-semibold text-white truncate">
+                                  {t.title}
+                                </p>
+                              </div>
+                              {selected && (
+                                <span className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#C89B57] text-[#17100C] grid place-items-center shadow">
+                                  <Check className="w-3 h-3 stroke-[3]" />
+                                </span>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+
+                      {/* Mini QRIS Checkout Slip */}
+                      <div className="rounded-2xl bg-white/[0.07] border border-white/12 backdrop-blur-md p-3.5 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-10 h-10 rounded-xl bg-[#FAF6F1] text-[#2C2018] grid place-items-center shrink-0">
+                            <QrCode className="w-5 h-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-white truncate">
+                              Checkout QRIS Instan
+                            </p>
+                            <p className="text-[11px] text-white/60 truncate">
+                              {themes[0]?.title || "Tema Pilihan"} · Aktif Selamanya
+                            </p>
+                          </div>
+                        </div>
+                        <span className="shrink-0 text-xs font-bold text-[#E5C27A]">
+                          {themes[0]?.pricePromo || "Rp 99.000"}
+                        </span>
+                      </div>
+                    </div>
                   )}
-                </button>
-              </div>
-            </div>
 
-            {/* Card 3: RSVP & Ucapan Live */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="120"
-              className="md:col-span-2 bg-white border border-[#E5DDD5] rounded-3xl p-6 flex flex-col justify-between gap-4 hover:border-[#C89B57]/70 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(44,32,24,0.07)] transition-all duration-300"
-            >
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A8763E]">
-                  <MessageSquareHeart className="w-4 h-4" />
-                  Buku Tamu &amp; RSVP Live
+                  {activeHowStep === 1 && (
+                    <div className="rounded-2xl bg-[#FAF6F1] text-[#2C2018] border border-white/15 p-4 sm:p-5 shadow-xl space-y-3.5">
+                      {/* Mini Dashboard Tabs */}
+                      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                        {[
+                          { label: "Mempelai", Icon: Heart, active: true },
+                          { label: "Acara", Icon: CalendarHeart, active: false },
+                          { label: "Galeri", Icon: Images, active: false },
+                          { label: "Rekening", Icon: Gift, active: false },
+                        ].map(({ label, Icon: TabIcon, active }) => (
+                          <span
+                            key={label}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-semibold shrink-0 ${
+                              active
+                                ? "bg-[#2C2018] text-[#E5C27A]"
+                                : "bg-white text-[#6B5B4E] border border-[#E5DDD5]"
+                            }`}
+                          >
+                            <TabIcon className="w-3 h-3" />
+                            {label}
+                          </span>
+                        ))}
+                      </div>
+
+                      {/* Mini Editor Fields */}
+                      <div className="grid grid-cols-2 gap-2.5 text-left">
+                        <div className="rounded-xl bg-white border border-[#E5DDD5] px-3 py-2">
+                          <span className="block text-[9px] uppercase tracking-wider text-[#8C7868]">
+                            Mempelai Pria
+                          </span>
+                          <span className="text-xs font-bold text-[#2C2018]">
+                            Raka Pratama
+                          </span>
+                        </div>
+                        <div className="rounded-xl bg-white border border-[#E5DDD5] px-3 py-2">
+                          <span className="block text-[9px] uppercase tracking-wider text-[#8C7868]">
+                            Mempelai Wanita
+                          </span>
+                          <span className="text-xs font-bold text-[#2C2018]">
+                            Nadia Azzahra
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Mini Audio + Save Bar */}
+                      <div className="flex items-center justify-between gap-2 pt-1">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#6B5B4E]">
+                          <Music className="w-3.5 h-3.5 text-[#A8763E]" />
+                          Backsound MP3 &amp; Galeri siap
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                          <CheckCircle2 className="w-3 h-3" />
+                          Tersimpan
+                        </span>
+                      </div>
+                    </div>
+                  )}
+
+                  {activeHowStep === 2 && (
+                    <div className="space-y-3.5">
+                      {/* Mini Live URL Bar */}
+                      <div className="rounded-2xl bg-white/[0.07] border border-white/12 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] text-[#E5C27A] truncate">
+                          invitaa.id/u/raka-nadia?to=Bapak+Reza
+                        </span>
+                        <span className="inline-flex items-center gap-1 shrink-0 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                          Live
+                        </span>
+                      </div>
+
+                      {/* Mini WhatsApp Personal Invitation Bubble */}
+                      <div className="rounded-2xl bg-[#FAF6F1] text-[#2C2018] p-4 shadow-xl space-y-2.5 text-left">
+                        <div className="flex items-center justify-between text-[10px] text-[#8C7868]">
+                          <span className="font-semibold text-[#A8763E] uppercase tracking-wider">
+                            Pesan Undangan Personal
+                          </span>
+                          <span>WhatsApp</span>
+                        </div>
+                        <p className="text-xs text-[#4A3B31] leading-relaxed">
+                          Kepada Yth. <strong>Bapak Reza</strong>, tanpa
+                          mengurangi rasa hormat kami mengundang Bapak/Ibu untuk
+                          hadir di hari bahagia <strong>Raka &amp; Nadia</strong>.
+                        </p>
+                        <div className="flex items-center justify-between pt-1 border-t border-[#E5DDD5]">
+                          <span className="text-[11px] text-[#6B5B4E]">
+                            Unlimited custom nama tamu
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-lg bg-[#2C2018] text-[#E5C27A] px-2.5 py-1 text-[10px] font-semibold">
+                            <Send className="w-3 h-3" />
+                            Kirim WA
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <h3 className="font-serif-display text-xl font-bold text-[#2C2018]">
-                  Ucapan Doa &amp; Jumlah Pax
-                </h3>
-                <p className="text-xs text-[#6B5B4E] leading-relaxed">
-                  Tamu bisa menulis doa restu sekaligus mengonfirmasi kehadiran
-                  serta jumlah orang yang datang secara real-time.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#FAF6F1] border border-[#E5DDD5] p-3 space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-[#2C2018]">Raka Pratama</span>
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">
-                    Hadir · 2 Pax
+
+                {/* Stage Footer CTA */}
+                <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                  <span className="text-[11px] text-white/60">
+                    {activeHowStep === 0 && "Pilih tema favoritmu di katalog"}
+                    {activeHowStep === 1 && "Bisa diedit kapan saja sampai hari H"}
+                    {activeHowStep === 2 && "Preview iPhone, iPad & MacBook Pro"}
                   </span>
-                </div>
-                <p className="text-[11px] text-[#6B5B4E]">
-                  “Barakallah, semoga langgeng sampai akhir hayat!”
-                </p>
-              </div>
-            </div>
-
-            {/* Card 4: Multi-Acara & Google Maps */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="200"
-              className="md:col-span-2 bg-white border border-[#E5DDD5] rounded-3xl p-6 flex flex-col justify-between gap-4 hover:border-[#C89B57]/70 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(44,32,24,0.07)] transition-all duration-300"
-            >
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A8763E]">
-                  <MapPin className="w-4 h-4" />
-                  Jadwal &amp; Navigasi Presisi
-                </div>
-                <h3 className="font-serif-display text-xl font-bold text-[#2C2018]">
-                  Multi-Acara + Google Maps
-                </h3>
-                <p className="text-xs text-[#6B5B4E] leading-relaxed">
-                  Tambahkan jadwal Akad, Resepsi, atau Ngunduh Mantu lengkap
-                  dengan countdown, tombol simpan kalender, dan rute Maps.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF6F1] border border-[#E5DDD5] text-[11px] font-semibold text-[#2C2018]">
-                  <CalendarHeart className="w-3 h-3 text-[#A8763E]" /> Akad Nikah
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF6F1] border border-[#E5DDD5] text-[11px] font-semibold text-[#2C2018]">
-                  <Clock className="w-3 h-3 text-[#A8763E]" /> Countdown
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF6F1] border border-[#E5DDD5] text-[11px] font-semibold text-[#2C2018]">
-                  <MapPin className="w-3 h-3 text-[#A8763E]" /> Google Maps
-                </span>
-              </div>
-            </div>
-
-            {/* Card 5: Love Story, Galeri & Musik */}
-            <div
-              data-aos="fade-up"
-              data-aos-delay="280"
-              className="md:col-span-2 bg-white border border-[#E5DDD5] rounded-3xl p-6 flex flex-col justify-between gap-4 hover:border-[#C89B57]/70 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(44,32,24,0.07)] transition-all duration-300"
-            >
-              <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A8763E]">
-                  <Images className="w-4 h-4" />
-                  Galeri, Cerita &amp; Musik
-                </div>
-                <h3 className="font-serif-display text-xl font-bold text-[#2C2018]">
-                  Momen Lebih Hidup
-                </h3>
-                <p className="text-xs text-[#6B5B4E] leading-relaxed">
-                  Upload galeri foto prewedding HD, tuliskan bab perjalanan
-                  cinta kalian, dan iringi dengan lagu MP3 romantis favorit.
-                </p>
-              </div>
-              <div className="flex items-center justify-between gap-2 rounded-2xl bg-[#FAF6F1] border border-[#E5DDD5] px-3 py-2.5 text-xs">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-7 h-7 rounded-full bg-[#2C2018] text-[#E5C27A] grid place-items-center shrink-0">
-                    <Music className="w-3.5 h-3.5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-semibold text-[#2C2018] truncate">
-                      Autoplay Backsound MP3
-                    </p>
-                    <p className="text-[10px] text-[#6B5B4E]">
-                      + Galeri Foto HD &amp; Love Story
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-end gap-0.5 h-4 shrink-0 px-1">
-                  <span className="w-1 rounded-full bg-[#C89B57] animate-eq-1" />
-                  <span className="w-1 rounded-full bg-[#A8763E] animate-eq-2" />
-                  <span className="w-1 rounded-full bg-[#C89B57] animate-eq-3" />
+                  <button
+                    type="button"
+                    onClick={() => handleOpenOrder(activeHeroTheme)}
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#C89B57] hover:bg-[#dfb253] text-[#17100C] px-3.5 py-1.5 text-xs font-bold transition cursor-pointer"
+                  >
+                    Mulai Sekarang
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </section>
+
+        {/* ==================== 3. KATALOG TEMA PILIHAN (#tema) ==================== */}
+        <section
+          className="py-14 sm:py-16 border-t border-[#E5DDD5] scroll-mt-20"
+          id="tema"
+        >
+          {/* Editorial Section Header */}
+          <div
+            data-aos="fade-up"
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9"
+          >
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#A8763E]">
+                Koleksi Pilihan
+              </p>
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#2C2018] mt-1.5">
+                Desain Undangan{" "}
+                <em className="text-[#A8763E] italic font-semibold">
+                  Terfavorit
+                </em>
+              </h2>
+            </div>
+
+            <Link
+              to="/tema"
+              className="group inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2.5 rounded-full bg-white border border-[#D8CCC0] text-xs sm:text-sm font-semibold text-[#2C2018] hover:border-[#2C2018] hover:bg-[#2C2018] hover:text-white transition"
+            >
+              <span>Lihat Semua {themes.length} Tema</span>
+              <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+
+          {/* Curated 8-Theme 4-Column Boutique Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {featuredThemes.map((theme, idx) => (
+              <ThemeCatalogCard
+                key={theme.id}
+                theme={theme}
+                index={idx}
+                appliedGuest={appliedGuest}
+                onPreview={openThemePreview}
+                onOrder={handleOpenOrder}
+              />
+            ))}
+          </div>
+
+          {/* Editorial Full-Catalog Exploration Bar */}
+          <div
+            data-aos="fade-up"
+            className="mt-9 relative overflow-hidden rounded-3xl bg-[#211711] bg-gradient-to-br from-[#2C2018] via-[#211711] to-[#17100C] border border-[#C89B57]/25 px-6 py-7 sm:px-9 sm:py-8 text-[#FAF6F1] shadow-[0_24px_54px_-24px_rgba(44,32,24,0.45)] flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 hero-stage-grid"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 -top-20 w-72 h-72 rounded-full bg-[#C89B57]/16 blur-3xl"
+            />
+
+            <div className="relative z-10 space-y-3">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E5C27A]">
+                  {Math.max(0, themes.length - featuredThemes.length)}+ Tema
+                  Eksklusif Lainnya
+                </p>
+                <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-[#FAF6F1] mt-1">
+                  Jelajahi Semua Koleksi Tema Invitaa
+                </h3>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  { id: "adat", label: "Adat Nusantara" },
+                  { id: "luxury", label: "Dark & Luxury" },
+                  { id: "editorial", label: "Editorial & Paper" },
+                  { id: "nature", label: "Tropical & Boho" },
+                ].map((cat) => (
+                  <Link
+                    key={cat.id}
+                    to={`/tema?category=${cat.id}`}
+                    className="px-3 py-1 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-[11px] font-medium text-white/85 hover:text-[#E5C27A] transition"
+                  >
+                    {cat.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative z-10 shrink-0">
+              <Button
+                variant="gold"
+                size="lg"
+                className="w-full sm:w-auto px-7 rounded-2xl group"
+                asChild
+              >
+                <Link to="/tema">
+                  Buka Katalog Lengkap ({themes.length})
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================== 4. INTERACTIVE FEATURES SHOWCASE (#fitur) ==================== */}
+        <FeaturesShowcase onToast={triggerToast} />
 
         {/* ==================== 5. TRANSPARANSI HARGA (ALL-INCLUSIVE) ==================== */}
         <section
@@ -1423,7 +1183,7 @@ export default function LandingPage() {
                     className="border-white/25 bg-transparent text-white hover:bg-white hover:text-[#2C2018]"
                     asChild
                   >
-                    <a href="#tema">Pilih Tema</a>
+                    <Link to="/tema">Pilih Tema</Link>
                   </Button>
                 </div>
               </div>
@@ -1460,22 +1220,60 @@ export default function LandingPage() {
 
         {/* ==================== 6. FAQ SECTION ==================== */}
         <section
-          className="py-14 border-t border-[#E5DDD5] scroll-mt-20"
+          className="py-14 sm:py-16 border-t border-[#E5DDD5] scroll-mt-20"
           id="kontak"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div data-aos="fade-right" className="lg:col-span-4 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#A8763E]">
-                Bantuan &amp; FAQ
-              </p>
-              <h2 className="font-serif-display text-3xl font-bold text-[#2C2018]">
-                Pertanyaan yang Sering Diajukan
-              </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Editorial Intro + Quick Highlights */}
+            <div
+              data-aos="fade-right"
+              className="lg:col-span-4 lg:sticky lg:top-24 space-y-6"
+            >
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#A8763E]">
+                  Bantuan &amp; FAQ
+                </p>
+                <h2 className="font-serif-display text-3xl sm:text-4xl font-bold text-[#2C2018] leading-tight mt-1.5">
+                  Pertanyaan yang{" "}
+                  <em className="text-[#A8763E] italic font-semibold">
+                    Sering Ditanyakan
+                  </em>
+                </h2>
+              </div>
+
+              <div className="space-y-2.5 pt-5 border-t border-[#E5DDD5]">
+                {[
+                  "Sekali bayar · Aktif selamanya",
+                  "Bebas revisi kapan saja di Dashboard",
+                  "Checkout QRIS cepat & praktis",
+                ].map((point) => (
+                  <div
+                    key={point}
+                    className="flex items-center gap-2.5 text-xs sm:text-sm text-[#4A3B31]"
+                  >
+                    <span className="w-4 h-4 rounded-full bg-[#FAF6F1] border border-[#C89B57]/60 text-[#A8763E] grid place-items-center shrink-0">
+                      <Check className="w-2.5 h-2.5 stroke-[3]" />
+                    </span>
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  to="/tema"
+                  className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#D8CCC0] text-xs font-semibold text-[#2C2018] hover:border-[#2C2018] hover:bg-[#2C2018] hover:text-white transition"
+                >
+                  <span>Jelajahi Katalog Tema</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </div>
             </div>
 
+            {/* Right Editorial Numbered Accordion */}
             <div
               data-aos="fade-left"
-              data-aos-delay="100"
+              data-aos-delay="80"
               className="lg:col-span-8"
             >
               <Accordion
@@ -1484,62 +1282,19 @@ export default function LandingPage() {
                 defaultValue="item-1"
                 className="space-y-3"
               >
-                <AccordionItem
-                  value="item-1"
-                  className="border-[#E5DDD5] bg-white rounded-2xl px-1"
-                >
-                  <AccordionTrigger className="text-[#2C2018]">
-                    Bagaimana alur pemesanan undangan di Invitaa?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-[#6B5B4E]">
-                    Pilih tema favoritmu di katalog, isi form pemesanan, lalu
-                    tunggu verifikasi cepat dari Admin Invitaa. Setelah aktif,
-                    kamu bisa langsung login ke Dashboard untuk mengisi data
-                    mempelai, acara, galeri foto, musik, rekening, cek preview,
-                    dan klik Publish.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem
-                  value="item-2"
-                  className="border-[#E5DDD5] bg-white rounded-2xl px-1"
-                >
-                  <AccordionTrigger className="text-[#2C2018]">
-                    Apakah ada batasan jumlah tamu yang bisa diundang?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-[#6B5B4E]">
-                    Tidak ada batasan sama sekali. Kamu bisa menambahkan daftar
-                    tamu dan membuat link personal dengan nama masing-masing
-                    tamu sebanyak yang dibutuhkan tanpa biaya tambahan.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem
-                  value="item-3"
-                  className="border-[#E5DDD5] bg-white rounded-2xl px-1"
-                >
-                  <AccordionTrigger className="text-[#2C2018]">
-                    Apakah amplop digital dikenakan potongan komisi?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-[#6B5B4E]">
-                    0% potongan! Tamu langsung menyalin nomor rekening pribadi
-                    yang kamu cantumkan di Dashboard, sehingga seluruh dana
-                    hadiah langsung masuk 100% ke rekeningmu.
-                  </AccordionContent>
-                </AccordionItem>
-                <AccordionItem
-                  value="item-4"
-                  className="border-[#E5DDD5] bg-white rounded-2xl px-1"
-                >
-                  <AccordionTrigger className="text-[#2C2018]">
-                    Bisakah data undangan diubah lagi setelah di-publish?
-                  </AccordionTrigger>
-                  <AccordionContent className="text-[#6B5B4E]">
-                    Tentu bisa! Kamu bebas mengedit detail mempelai, jadwal
-                    acara, love story, foto galeri, maupun rekening kapan saja
-                    dari Dashboard, mengecek tampilannya lewat Preview
-                    multi-device, bahkan melakukan Unpublish sementara jika
-                    diperlukan.
-                  </AccordionContent>
-                </AccordionItem>
+                {FAQ_ITEMS.map((item) => (
+                  <AccordionItem key={item.id} value={item.id}>
+                    <AccordionTrigger>
+                      <span className="font-serif-display text-xs sm:text-sm font-bold text-[#A8763E] shrink-0 w-6">
+                        {item.num}
+                      </span>
+                      <span className="leading-snug">{item.q}</span>
+                    </AccordionTrigger>
+                    <AccordionContent className="pl-9">
+                      {item.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
               </Accordion>
             </div>
           </div>
@@ -1597,9 +1352,9 @@ export default function LandingPage() {
               <a href="#cara-kerja" className="hover:text-[#A8763E] transition">
                 Cara Kerja
               </a>
-              <a href="#tema" className="hover:text-[#A8763E] transition">
+              <Link to="/tema" className="hover:text-[#A8763E] transition">
                 Katalog Tema
-              </a>
+              </Link>
               <a href="#fitur" className="hover:text-[#A8763E] transition">
                 Fitur Lengkap
               </a>
@@ -1647,369 +1402,13 @@ export default function LandingPage() {
       </footer>
 
       {/* ==================== MODAL APPLE DEVICE PREVIEW ==================== */}
-      {previewTheme && (() => {
-        const isModalPhone = windowWidth < 768
-        const spec = MODAL_FRAME_SPECS[effectiveModalDevice]
-        const modalAvailW = Math.max(240, modalStageSize.width - 48)
-        const modalAvailH = Math.max(240, modalStageSize.height - 32)
-        const modalFitScale = Math.min(
-          1,
-          modalAvailW / spec.width,
-          modalAvailH / spec.height
-        )
-        const modalScale = modalZoomMode === "actual" ? 1 : modalFitScale
-        const modalFitPct = Math.round(modalFitScale * 100)
-
-        return (
-          <div className="fixed inset-0 z-50 bg-[#FAF6F1]/95 backdrop-blur-md flex">
-            {/* Left Sidebar Controls (Tablet & Desktop — zero top navbar stealing height) */}
-            {!isModalPhone && (
-              <aside
-                className={`relative z-40 h-full shrink-0 bg-white/95 backdrop-blur-xl border-r border-[#E5DDD5] text-[#2C2018] shadow-[4px_0_28px_rgba(44,32,24,0.06)] flex flex-col justify-between transition-all duration-300 ${modalSidebarCollapsed ? "w-16 px-2 py-4" : "w-64 px-4 py-5"
-                  }`}
-              >
-                <div className="space-y-5 min-w-0">
-                  <div
-                    className={`flex items-start ${modalSidebarCollapsed
-                      ? "justify-center"
-                      : "justify-between gap-2"
-                      }`}
-                  >
-                    {!modalSidebarCollapsed && (
-                      <div className="min-w-0 space-y-2">
-                        <BrandLogo variant="light" className="h-7 w-auto" />
-                        <div>
-                          <h3 className="font-serif-display font-bold text-base truncate text-[#2C2018]">
-                            {previewTheme.title}
-                          </h3>
-                          <p className="text-[11px] text-[#8C7868] truncate mt-0.5">
-                            {previewTheme.categoryName}
-                          </p>
-                        </div>
-                      </div>
-                    )}
-                    <button
-                      type="button"
-                      onClick={() => setModalSidebarCollapsed((p) => !p)}
-                      title={
-                        modalSidebarCollapsed ? "Buka sidebar" : "Lipat sidebar"
-                      }
-                      aria-label={
-                        modalSidebarCollapsed ? "Buka sidebar" : "Lipat sidebar"
-                      }
-                      className="w-8 h-8 rounded-lg bg-[#FAF6F1] hover:bg-[#F2ECE4] border border-[#E5DDD5] text-[#6B5B4E] hover:text-[#2C2018] grid place-items-center transition shrink-0 cursor-pointer"
-                    >
-                      {modalSidebarCollapsed ? (
-                        <PanelLeftOpen className="w-4 h-4" />
-                      ) : (
-                        <PanelLeftClose className="w-4 h-4" />
-                      )}
-                    </button>
-                  </div>
-
-                  {!modalSidebarCollapsed && (
-                    <div className="rounded-xl bg-[#FAF6F1] border border-[#E5DDD5] px-3 py-2.5 text-[11px] text-[#6B5B4E]">
-                      <span className="text-[#8C7868] block text-[10px] font-semibold uppercase tracking-[0.14em]">
-                        Simulasi Tamu
-                      </span>
-                      <span className="font-semibold text-[#A8763E] truncate block mt-0.5">
-                        {appliedGuest}
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Vertical Device Switcher */}
-                  <div className="space-y-1.5">
-                    {!modalSidebarCollapsed && (
-                      <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C7868]">
-                        Perangkat
-                      </p>
-                    )}
-                    <div className="space-y-1">
-                      {(
-                        [
-                          { id: "mobile" as const, Icon: Smartphone },
-                          { id: "tablet" as const, Icon: Tablet },
-                          ...(windowWidth >= 1024
-                            ? [{ id: "desktop" as const, Icon: Laptop }]
-                            : []),
-                        ] as const
-                      ).map(({ id, Icon }) => {
-                        const active = effectiveModalDevice === id
-                        const itemSpec = MODAL_FRAME_SPECS[id]
-                        return (
-                          <button
-                            key={id}
-                            type="button"
-                            title={`${itemSpec.label} (${itemSpec.screenLabel})`}
-                            onClick={() => setModalDevice(id)}
-                            className={`w-full flex items-center ${modalSidebarCollapsed
-                              ? "justify-center h-10 rounded-xl"
-                              : "justify-between px-3 py-2.5 rounded-xl"
-                              } text-xs font-semibold transition cursor-pointer ${active
-                                ? "bg-[#2C2018] text-white shadow-sm"
-                                : "text-[#6B5B4E] hover:text-[#2C2018] hover:bg-[#FAF6F1]"
-                              }`}
-                          >
-                            <span className="inline-flex items-center gap-2 min-w-0">
-                              <Icon
-                                className={`w-4 h-4 shrink-0 ${
-                                  active ? "text-[#E5C27A]" : "text-[#8C7868]"
-                                }`}
-                              />
-                              {!modalSidebarCollapsed && (
-                                <span className="truncate">
-                                  {itemSpec.label}
-                                </span>
-                              )}
-                            </span>
-                            {!modalSidebarCollapsed && (
-                              <span
-                                className={`text-[10px] font-mono ${active
-                                  ? "text-[#E5C27A]/90"
-                                  : "text-[#8C7868]"
-                                  }`}
-                              >
-                                {itemSpec.screenLabel}
-                              </span>
-                            )}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  </div>
-
-                  {/* Scale Mode Toggle */}
-                  {!modalSidebarCollapsed && (
-                    <div className="space-y-1.5">
-                      <p className="px-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8C7868]">
-                        Skala Frame
-                      </p>
-                      <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F2ECE4] p-1 border border-[#E5DDD5]">
-                        <button
-                          type="button"
-                          onClick={() => setModalZoomMode("fit")}
-                          className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${modalZoomMode === "fit"
-                            ? "bg-white text-[#2C2018] shadow-xs"
-                            : "text-[#6B5B4E] hover:text-[#2C2018]"
-                            }`}
-                        >
-                          Fit ({modalFitPct}%)
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setModalZoomMode("actual")}
-                          className={`rounded-lg py-1.5 text-[11px] font-semibold transition cursor-pointer ${modalZoomMode === "actual"
-                            ? "bg-white text-[#2C2018] shadow-xs"
-                            : "text-[#6B5B4E] hover:text-[#2C2018]"
-                            }`}
-                        >
-                          100% Asli
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                <div className="space-y-2 pt-4 border-t border-[#E5DDD5]">
-                  {!modalSidebarCollapsed ? (
-                    <Button
-                      variant="gold"
-                      size="sm"
-                      className="w-full rounded-xl"
-                      onClick={() => {
-                        const chosen = previewTheme
-                        setPreviewTheme(null)
-                        handleOpenOrder(chosen)
-                      }}
-                    >
-                      Pesan Tema Ini
-                    </Button>
-                  ) : (
-                    <button
-                      type="button"
-                      title="Pesan Tema Ini"
-                      onClick={() => {
-                        const chosen = previewTheme
-                        setPreviewTheme(null)
-                        handleOpenOrder(chosen)
-                      }}
-                      className="w-full h-10 rounded-xl bg-[#C89B57] hover:bg-[#B88944] text-white grid place-items-center transition cursor-pointer"
-                    >
-                      <Heart className="w-4 h-4" />
-                    </button>
-                  )}
-
-                  <button
-                    type="button"
-                    aria-label="Tutup preview"
-                    title="Tutup preview"
-                    onClick={() => setPreviewTheme(null)}
-                    className={`w-full flex items-center ${modalSidebarCollapsed
-                      ? "justify-center h-10 rounded-xl"
-                      : "justify-center gap-1.5 py-2 rounded-xl"
-                      } bg-[#FAF6F1] hover:bg-red-50 border border-[#E5DDD5] hover:border-red-200 text-[#6B5B4E] hover:text-red-600 text-xs font-semibold transition cursor-pointer`}
-                  >
-                    <X className="w-4 h-4" />
-                    {!modalSidebarCollapsed && <span>Tutup Preview</span>}
-                  </button>
-                </div>
-              </aside>
-            )}
-
-            {/* Mobile Screen Floating Close & CTA Pill (full 100dvh canvas) */}
-            {isModalPhone && (
-              <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 rounded-full bg-[#2C2018]/92 backdrop-blur-md border border-[#C89B57]/35 p-1.5 shadow-xl text-[#FAF6F1] text-xs">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const chosen = previewTheme
-                    setPreviewTheme(null)
-                    handleOpenOrder(chosen)
-                  }}
-                  className="rounded-full bg-[#C89B57] text-[#2C2018] px-3.5 py-1.5 font-semibold cursor-pointer"
-                >
-                  Pesan Tema Ini
-                </button>
-                <button
-                  type="button"
-                  aria-label="Tutup preview"
-                  onClick={() => setPreviewTheme(null)}
-                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-red-500 text-white grid place-items-center transition cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-
-            {/* Hardware Stage (proportional scaling preserves real mobile 390x840 height) */}
-            <div
-              ref={modalStageRef}
-              className={`flex-1 h-full min-w-0 flex ${isModalPhone
-                ? "p-0 overflow-hidden bg-[#FAF6F1]"
-                : `${modalZoomMode === "actual" ? "overflow-auto" : "overflow-hidden"} p-4 bg-[radial-gradient(ellipse_at_top,_#FFFDF9_0%,_#FAF6F1_48%,_#EFE4D5_100%)]`
-                }`}
-            >
-              <div
-                className={`relative shrink-0 animate-modal-pop ${isModalPhone ? "w-full h-full" : "m-auto"}`}
-                style={
-                  isModalPhone
-                    ? undefined
-                    : {
-                      width: spec.width * modalScale,
-                      height: spec.height * modalScale,
-                    }
-                }
-              >
-                <div
-                  className="relative flex flex-col items-center"
-                  style={
-                    isModalPhone
-                      ? { width: "100%", height: "100%" }
-                      : {
-                        width: spec.width,
-                        height: spec.height,
-                        transform: `scale(${modalScale})`,
-                        transformOrigin: "top left",
-                      }
-                  }
-                >
-                  <div
-                    className={`relative flex-1 min-h-0 flex flex-col transition-all duration-300 ${isModalPhone
-                      ? "w-full h-full bg-black"
-                      : effectiveModalDevice === "mobile"
-                        ? "w-full rounded-[50px] p-[3px] bg-gradient-to-b from-[#635e59] via-[#2b2927] to-[#4b4743] shadow-2xl"
-                        : effectiveModalDevice === "tablet"
-                          ? "w-full rounded-[32px] p-[3px] bg-gradient-to-b from-[#51555e] via-[#22242a] to-[#3a3d45] shadow-2xl"
-                          : "w-[93%] rounded-t-[20px] p-[2.5px] pb-0 bg-gradient-to-b from-[#626670] via-[#2c2f36] to-[#1c1e24] shadow-2xl"
-                      }`}
-                  >
-                    <div
-                      className={`relative w-full h-full flex flex-col ${isModalPhone
-                        ? "bg-black"
-                        : effectiveModalDevice === "mobile"
-                          ? "rounded-[47px] bg-[#08080a] p-[10px]"
-                          : effectiveModalDevice === "tablet"
-                            ? "rounded-[29px] bg-[#08080a] p-[14px]"
-                            : "rounded-t-[18px] bg-[#08080a] p-[10px] pb-[6px]"
-                        }`}
-                    >
-                      <div
-                        className={`relative w-full flex-1 min-h-0 overflow-hidden bg-black ${isModalPhone
-                          ? ""
-                          : effectiveModalDevice === "mobile"
-                            ? "rounded-[38px]"
-                            : effectiveModalDevice === "tablet"
-                              ? "rounded-[18px]"
-                              : "rounded-[8px]"
-                          }`}
-                      >
-                        {!isModalPhone && effectiveModalDevice === "mobile" && (
-                          <div className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-[100px] h-[25px] rounded-full bg-black" />
-                        )}
-                        {!isModalPhone && effectiveModalDevice === "desktop" && (
-                          <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 z-20 w-[110px] h-[16px] rounded-b-[10px] bg-[#08080a]" />
-                        )}
-                        <iframe
-                          key={`${previewTheme.id}-${appliedGuest}`}
-                          src={`${previewTheme.path}?to=${encodeURIComponent(appliedGuest)}`}
-                          title={previewTheme.title}
-                          onLoad={(e) => {
-                            const doc = e.currentTarget.contentDocument
-                            if (doc && !doc.getElementById("wv-hide-scrollbar")) {
-                              const styleEl = doc.createElement("style")
-                              styleEl.id = "wv-hide-scrollbar"
-                              styleEl.textContent =
-                                "html,body,*{-ms-overflow-style:none!important;scrollbar-width:none!important;}html::-webkit-scrollbar,body::-webkit-scrollbar,*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}"
-                              doc.head?.appendChild(styleEl)
-                            }
-                            window.requestAnimationFrame(() => {
-                              setModalIframeReady(true)
-                            })
-                          }}
-                          className={`w-full h-full border-0 block transition-opacity duration-500 ${modalIframeReady ? "opacity-100" : "opacity-0"
-                            }`}
-                        />
-                        <InvitationLoader
-                          visible={!modalIframeReady}
-                          variant="light"
-                          eyebrow="Preview Tema"
-                          title={previewTheme.title}
-                          subtitle="Menyiapkan pratinjau undangan..."
-                        />
-                        {!isModalPhone &&
-                          (effectiveModalDevice === "mobile" ||
-                            effectiveModalDevice === "tablet") && (
-                            <div
-                              className={`pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 z-20 h-[4px] rounded-full bg-white/70 ${effectiveModalDevice === "mobile"
-                                ? "w-[120px]"
-                                : "w-[144px]"
-                                }`}
-                            />
-                          )}
-                      </div>
-                      {!isModalPhone && effectiveModalDevice === "desktop" && (
-                        <p className="text-[9px] font-medium uppercase tracking-[0.24em] text-white/30 text-center pt-1.5 pb-0.5 select-none">
-                          MacBook Pro
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {!isModalPhone && effectiveModalDevice === "desktop" && (
-                    <div className="w-full flex flex-col items-center shrink-0 pointer-events-none">
-                      <div className="w-[84%] h-[5px] bg-gradient-to-r from-[#14151a] via-[#2c2f37] to-[#14151a]" />
-                      <div className="relative w-full h-[16px] rounded-b-[14px] rounded-t-[2px] bg-gradient-to-b from-[#9498a1] via-[#5d616a] to-[#32353c] shadow-2xl flex justify-center">
-                        <div className="w-[120px] h-[5px] rounded-b-full bg-gradient-to-b from-[#2b2d34] to-[#4a4e57]" />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )
-      })()}
+      <ThemePreviewModal
+        theme={previewTheme}
+        initialDevice={modalDevice}
+        appliedGuest={appliedGuest}
+        onClose={() => setPreviewTheme(null)}
+        onOrder={handleOpenOrder}
+      />
 
       {/* Toast */}
       {toastMsg && (
