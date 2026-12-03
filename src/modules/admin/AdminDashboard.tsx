@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import {
-  CheckSquare,
   Palette,
   Wallet,
   Users,
@@ -25,7 +24,6 @@ import {
   getAccessToken,
   clearTokens,
   getOrdersApi,
-  approvalOrderApi,
   getAdminThemesApi,
   getUsersApi,
 } from "@/lib/api"
@@ -34,7 +32,7 @@ import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog"
 import { AdminThemesTab } from "@/modules/admin/components/AdminThemesTab"
 import { AdminUsersTab } from "@/modules/admin/components/AdminUsersTab"
 
-type AdminTab = "approval" | "template" | "users" | "revenue"
+type AdminTab = "orders" | "template" | "users" | "revenue"
 
 export function AdminDashboard() {
   const navigate = useNavigate()
@@ -44,7 +42,7 @@ export function AdminDashboard() {
     orders: localOrders,
     setInvitation,
   } = useWinvit()
-  const [activeTab, setActiveTab] = useState<AdminTab>("approval")
+  const [activeTab, setActiveTab] = useState<AdminTab>("orders")
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false)
 
   // 1. ORDERS STATE
@@ -53,9 +51,6 @@ export function AdminDashboard() {
   const [orderSearch, setOrderSearch] = useState("")
   const [orderStatusFilter, setOrderStatusFilter] = useState("")
   const [orderError, setOrderError] = useState("")
-  const [processingOrderId, setProcessingOrderId] = useState<string | null>(
-    null
-  )
 
   // 2. THEMES STATE
   const [adminThemes, setAdminThemes] = useState<any[]>([])
@@ -180,29 +175,6 @@ export function AdminDashboard() {
     }
   }
 
-  const handleApprovalOrder = async (
-    orderId: string,
-    status: "approved" | "rejected"
-  ) => {
-    if (status === "approved") {
-      const target = displayedOrders.find((o) => o.id === orderId)
-      if (target && !getOrderPaymentInfo(target).isPaid) {
-        setOrderError("Order hanya bisa di-approve setelah status pembayaran lunas (Sudah Bayar).")
-        return
-      }
-    }
-    setProcessingOrderId(orderId)
-    setOrderError("")
-    try {
-      await approvalOrderApi(orderId, { status, reason: "-" })
-      await fetchOrders()
-    } catch (err: any) {
-      setOrderError(err?.message || "")
-    } finally {
-      setProcessingOrderId(null)
-    }
-  }
-
   const handleLogout = () => {
     clearTokens()
     setInvitation(DEFAULT_INVITATION)
@@ -242,21 +214,32 @@ export function AdminDashboard() {
     )
   }
 
-  const pendingOrdersCount = displayedOrders.filter((o) => {
+  const paidOrdersList = displayedOrders.filter((o) => {
+    const pay = getOrderPaymentInfo(o)
     const st = String(o.status || "").toLowerCase()
-    return st === "pending" || st === "waiting_approval"
-  }).length
-
-  const approvedOrdersList = displayedOrders.filter((o) => {
-    const st = String(o.status || "").toLowerCase()
-    return st === "approved" || st === "published"
+    return pay.isPaid || st === "approved" || st === "published"
   })
 
-  const rejectedOrdersCount = displayedOrders.filter(
-    (o) => String(o.status || "").toLowerCase() === "rejected"
-  ).length
+  const failedOrdersCount = displayedOrders.filter((o) => {
+    const pay = getOrderPaymentInfo(o)
+    const st = String(o.status || "").toLowerCase()
+    return (
+      pay.isExpired ||
+      pay.isFailed ||
+      st === "rejected" ||
+      st === "cancelled" ||
+      st === "canceled" ||
+      st === "expired" ||
+      st === "failed"
+    )
+  }).length
 
-  const totalRevenue = approvedOrdersList.reduce((acc, o) => {
+  const unpaidOrdersCount = Math.max(
+    0,
+    displayedOrders.length - paidOrdersList.length - failedOrdersCount
+  )
+
+  const totalRevenue = paidOrdersList.reduce((acc, o) => {
     const matched = resolveThemeById(o.theme_id || o.themeId)
     const priceVal =
       Number(
@@ -374,65 +357,34 @@ export function AdminDashboard() {
     {
       key: "status",
       header: "Status Order",
+      align: "right",
       render: (ord) => {
+        const pay = getOrderPaymentInfo(ord)
         const st = String(ord.status || "pending").toLowerCase()
-        const isPending = st === "pending" || st === "waiting_approval"
-        const isApproved = st === "approved" || st === "published"
+        const isActive = pay.isPaid || st === "approved" || st === "published"
+        const isFailed =
+          pay.isExpired ||
+          pay.isFailed ||
+          st === "rejected" ||
+          st === "cancelled" ||
+          st === "canceled" ||
+          st === "expired" ||
+          st === "failed"
         return (
           <Badge
             variant={
-              isApproved ? "success" : isPending ? "warning" : "outline"
+              isActive ? "success" : isFailed ? "destructive" : "warning"
             }
+            className="whitespace-nowrap"
           >
-            {ord.status}
+            {isActive
+              ? "Aktif"
+              : pay.isExpired || st === "expired"
+                ? "Kedaluwarsa"
+                : isFailed
+                  ? "Dibatalkan"
+                  : "Menunggu Bayar"}
           </Badge>
-        )
-      },
-    },
-    {
-      key: "action",
-      header: "Aksi",
-      align: "right",
-      render: (ord) => {
-        const st = String(ord.status || "pending").toLowerCase()
-        const isPending = st === "pending" || st === "waiting_approval"
-        if (!isPending) {
-          return <span className="text-xs text-[#A89B8F]">Selesai</span>
-        }
-        const pay = getOrderPaymentInfo(ord)
-        return (
-          <div className="flex flex-col items-end gap-1">
-            <div className="flex justify-end gap-2">
-              <Button
-                size="sm"
-                variant="gold"
-                className="h-8 rounded-xl px-3 text-xs"
-                title={
-                  pay.isPaid
-                    ? "Approve order ini"
-                    : "Menunggu customer menyelesaikan pembayaran"
-                }
-                disabled={!pay.isPaid || processingOrderId === ord.id}
-                onClick={() => handleApprovalOrder(ord.id, "approved")}
-              >
-                Approve
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                className="h-8 rounded-xl px-3 text-xs border-[#E5DDD5]"
-                disabled={processingOrderId === ord.id}
-                onClick={() => handleApprovalOrder(ord.id, "rejected")}
-              >
-                Tolak
-              </Button>
-            </div>
-            {!pay.isPaid && (
-              <span className="text-[10px] text-[#8C7868]">
-                Approve aktif setelah bayar
-              </span>
-            )}
-          </div>
         )
       },
     },
@@ -527,19 +479,14 @@ export function AdminDashboard() {
           <nav className="space-y-1">
             <button
               type="button"
-              onClick={() => setActiveTab("approval")}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium transition cursor-pointer ${
-                activeTab === "approval"
+              onClick={() => setActiveTab("orders")}
+              className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition cursor-pointer ${
+                activeTab === "orders"
                   ? "bg-[#2C2018] text-white"
                   : "text-[#6B5B4E] hover:bg-[#F2ECE4]"
               }`}
             >
-              <span>Approval Order</span>
-              {pendingOrdersCount > 0 && (
-                <span className="text-xs px-1.5 py-0.5 rounded bg-[#C89B57] text-white">
-                  {pendingOrdersCount}
-                </span>
-              )}
+              Daftar Order
             </button>
 
             <button
@@ -600,18 +547,18 @@ export function AdminDashboard() {
 
       {/* Main Content */}
       <main className="flex-1 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 overflow-y-auto">
-        {/* TAB 1: APPROVAL ORDER */}
-        {activeTab === "approval" && (
+        {/* TAB 1: DAFTAR ORDER (AUTO-AKTIF SETELAH PEMBAYARAN) */}
+        {activeTab === "orders" && (
           <div className="w-full space-y-5">
             {/* Header Row */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h1 className="text-lg sm:text-xl font-bold text-[#2C2018]">
-                  Approval Order
+                  Daftar Order
                 </h1>
                 <p className="text-xs sm:text-sm text-[#6B5B4E]">
-                  Tinjau pesanan masuk dari calon pengantin dan aktivasi akun
-                  undangan.
+                  Pantau pesanan masuk dan status pembayaran. Akun undangan
+                  aktif otomatis setelah pembayaran lunas.
                 </p>
               </div>
               <Button
@@ -642,26 +589,26 @@ export function AdminDashboard() {
               </div>
               <div className="rounded-2xl bg-white border border-[#E5DDD5] p-4">
                 <p className="text-[11px] font-medium text-[#6B5B4E]">
-                  Menunggu Approval
-                </p>
-                <p className="text-2xl font-bold text-amber-600 mt-0.5">
-                  {pendingOrdersCount}
-                </p>
-              </div>
-              <div className="rounded-2xl bg-white border border-[#E5DDD5] p-4">
-                <p className="text-[11px] font-medium text-[#6B5B4E]">
-                  Disetujui
+                  Lunas / Aktif
                 </p>
                 <p className="text-2xl font-bold text-emerald-700 mt-0.5">
-                  {approvedOrdersList.length}
+                  {paidOrdersList.length}
                 </p>
               </div>
               <div className="rounded-2xl bg-white border border-[#E5DDD5] p-4">
                 <p className="text-[11px] font-medium text-[#6B5B4E]">
-                  Ditolak
+                  Menunggu Bayar
+                </p>
+                <p className="text-2xl font-bold text-amber-600 mt-0.5">
+                  {unpaidOrdersCount}
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white border border-[#E5DDD5] p-4">
+                <p className="text-[11px] font-medium text-[#6B5B4E]">
+                  Gagal / Kedaluwarsa
                 </p>
                 <p className="text-2xl font-bold text-[#8C7868] mt-0.5">
-                  {rejectedOrdersCount}
+                  {failedOrdersCount}
                 </p>
               </div>
             </div>
@@ -694,13 +641,13 @@ export function AdminDashboard() {
                 </Button>
               </div>
 
-              <div className="flex items-center gap-1 bg-[#F2ECE4] p-1 rounded-xl self-start lg:self-auto">
+              <div className="flex flex-wrap items-center gap-1 bg-[#F2ECE4] p-1 rounded-xl self-start lg:self-auto">
                 {(
                   [
                     { id: "", label: "Semua" },
-                    { id: "pending", label: "Pending" },
-                    { id: "approved", label: "Approved" },
-                    { id: "rejected", label: "Rejected" },
+                    { id: "approved", label: "Aktif" },
+                    { id: "pending", label: "Menunggu Bayar" },
+                    { id: "rejected", label: "Batal / Gagal" },
                   ] as const
                 ).map((tab) => (
                   <button
@@ -769,7 +716,7 @@ export function AdminDashboard() {
                 Pendapatan
               </h1>
               <p className="text-xs sm:text-sm text-[#6B5B4E]">
-                Ringkasan transaksi pesanan undangan yang sudah disetujui.
+                Ringkasan transaksi pesanan undangan yang sudah dibayar lunas.
               </p>
             </div>
 
@@ -784,10 +731,10 @@ export function AdminDashboard() {
               </div>
               <div className="rounded-2xl bg-white border border-[#E5DDD5] p-4">
                 <p className="text-[11px] font-medium text-[#6B5B4E]">
-                  Order Disetujui
+                  Order Lunas
                 </p>
                 <p className="text-2xl font-bold text-emerald-700 mt-0.5">
-                  {approvedOrdersList.length}
+                  {paidOrdersList.length}
                 </p>
               </div>
               <div className="rounded-2xl bg-white border border-[#E5DDD5] p-4">
@@ -802,13 +749,13 @@ export function AdminDashboard() {
 
             <DataTable
               columns={revenueColumns}
-              data={approvedOrdersList}
+              data={paidOrdersList}
               getRowKey={(o) => o.id}
               loading={loadingOrders}
               loadingText="Memuat riwayat transaksi..."
               emptyIcon={<Wallet className="w-5 h-5" />}
-              emptyTitle="Belum ada transaksi disetujui"
-              emptyDescription="Order yang telah di-approve akan otomatis tercatat di sini."
+              emptyTitle="Belum ada transaksi lunas"
+              emptyDescription="Order yang telah dibayar akan otomatis tercatat di sini."
               itemLabel="transaksi"
             />
           </div>
@@ -819,7 +766,7 @@ export function AdminDashboard() {
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-3 pt-1 pointer-events-none">
         <nav className="pointer-events-auto mx-auto max-w-md bg-white/95 backdrop-blur-lg border border-[#E5DDD5] shadow-[0_8px_30px_rgba(44,32,24,0.14)] rounded-2xl grid grid-cols-4 p-1.5">
           {[
-            { id: "approval" as AdminTab, label: "Approval", Icon: CheckSquare },
+            { id: "orders" as AdminTab, label: "Order", Icon: Receipt },
             { id: "template" as AdminTab, label: "Tema", Icon: Palette },
             { id: "users" as AdminTab, label: "Users", Icon: Users },
             { id: "revenue" as AdminTab, label: "Pendapatan", Icon: Wallet },

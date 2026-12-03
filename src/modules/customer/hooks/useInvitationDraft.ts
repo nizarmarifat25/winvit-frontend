@@ -504,7 +504,7 @@ export function useInvitationDraft(
 
       if (token && !invId) {
         setSyncError(
-          "Akun yang sedang login belum memiliki data undangan (invitation_id kosong dari GET /api/v1/invitations). Gunakan akun customer yang ordernya sudah di-approve Admin (contoh: budi.santoso@example.com / rahasia123)."
+          "Akun yang sedang login belum memiliki undangan aktif. Pastikan pembayaran pesanan telah selesai."
         )
       }
 

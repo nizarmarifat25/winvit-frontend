@@ -284,9 +284,10 @@ export default function RegistrationPage() {
                         {orderResult?.customer_name || customerName}
                       </strong>
                       ! Pesanan tema <strong>{displayThemeName}</strong> telah
-                      kami terima. Tim Admin Invitaa akan segera menghubungi
-                      Anda via WhatsApp{" "}
-                      <strong>{orderResult?.whatsapp || whatsapp}</strong>.
+                      kami terima. Detail akses dashboard akan otomatis dikirim
+                      ke WhatsApp{" "}
+                      <strong>{orderResult?.whatsapp || whatsapp}</strong> &amp;
+                      email Anda setelah pembayaran selesai.
                     </>
                   )}
                 </p>

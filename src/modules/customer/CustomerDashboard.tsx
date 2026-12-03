@@ -90,9 +90,7 @@ export function CustomerDashboard() {
     })
   }, [detailTab])
 
-  const isLocked =
-    invitation.status === "PENDING_PAYMENT" ||
-    invitation.status === "WAITING_APPROVAL"
+  const isLocked = invitation.status === "PENDING_PAYMENT"
   const isPublished =
     invitation.status === "PUBLISHED" || Boolean(invitation.isPublished)
 
@@ -154,7 +152,7 @@ export function CustomerDashboard() {
   const canPreview =
     hasSavedInvitationData && !hasUnsavedChanges && !isGenerating && !isLocked
   const previewDisabledHint = isLocked
-    ? "Menunggu approval Admin"
+    ? "Selesaikan pembayaran terlebih dahulu untuk membuka Preview"
     : "Simpan data terlebih dahulu untuk membuka Preview"
   const isLoggedIn = Boolean(getAccessToken())
 
@@ -195,8 +193,8 @@ export function CustomerDashboard() {
                   : "gold"
             }
           >
-            {invitation.status === "WAITING_APPROVAL"
-              ? "Pending"
+            {invitation.status === "PENDING_PAYMENT"
+              ? "Menunggu Bayar"
               : invitation.status === "PUBLISHED"
                 ? "Sudah Publish"
                 : "Belum Publish"}
@@ -259,8 +257,8 @@ export function CustomerDashboard() {
                       : "gold"
                 }
               >
-                {invitation.status === "WAITING_APPROVAL"
-                  ? "Menunggu Approval"
+                {invitation.status === "PENDING_PAYMENT"
+                  ? "Menunggu Pembayaran"
                   : invitation.status === "PUBLISHED"
                     ? "Sudah Publish"
                     : "Belum Publish (Draft)"}
@@ -354,18 +352,8 @@ export function CustomerDashboard() {
         {isLocked && (
           <div className="mb-4 p-3.5 rounded-2xl border border-amber-300 bg-amber-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-xs sm:text-sm text-amber-900">
-              Akun sedang menunggu approval Admin Invitaa.
+              Pesanan menunggu pembayaran. Setelah pembayaran lunas, undangan akan aktif otomatis.
             </p>
-            <Button
-              size="sm"
-              variant="gold"
-              className="w-full sm:w-auto rounded-xl"
-              onClick={() =>
-                setInvitation((prev) => ({ ...prev, status: "ACTIVE_DRAFT" }))
-              }
-            >
-              Buka Kunci (Simulasi)
-            </Button>
           </div>
         )}
 

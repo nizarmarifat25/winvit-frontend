@@ -680,14 +680,6 @@ export async function getOrdersApi(params?: {
   return unwrap<any>(res.data)
 }
 
-export async function approvalOrderApi(
-  id: string,
-  payload: { status: "approved" | "rejected"; reason: string }
-) {
-  const res = await apiClient.patch(`/api/v1/orders/${id}`, payload)
-  return unwrap<any>(res.data)
-}
-
 // ==========================================
 // 11. THEME API
 // ==========================================

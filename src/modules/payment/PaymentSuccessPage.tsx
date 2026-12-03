@@ -72,8 +72,8 @@ export default function PaymentSuccessPage() {
                 Pembayaran Berhasil
               </h1>
               <p className="text-xs sm:text-sm text-[#6B5B4E] leading-relaxed">
-                Pembayaran Anda sudah kami terima dan pesanan sedang diproses.
-                Detail login dashboard akan dikirim ke WhatsApp &amp; email
+                Pembayaran Anda sudah kami terima dan akun undangan otomatis
+                aktif. Detail login dashboard dikirim ke WhatsApp &amp; email
                 Anda untuk mulai melengkapi undangan.
               </p>
             </div>
