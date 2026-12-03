@@ -476,6 +476,7 @@ export function AdminThemesTab({
         emptyIcon={<Palette className="w-5 h-5" />}
         emptyTitle="Tidak ada tema ditemukan"
         emptyDescription="Ubah kata kunci pencarian atau tambahkan tema baru."
+        itemLabel="tema"
       />
 
       {/* Quick Lightbox Preview Dialog for Table Thumbnails */}

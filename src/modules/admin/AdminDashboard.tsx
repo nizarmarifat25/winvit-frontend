@@ -75,7 +75,7 @@ export function AdminDashboard() {
     try {
       const res = await getOrdersApi({
         page: 1,
-        per_page: 25,
+        per_page: 100,
         search: orderSearch.trim() || undefined,
         status: activeStatus || undefined,
       })
@@ -94,7 +94,7 @@ export function AdminDashboard() {
     if (!getAccessToken()) return
     setLoadingThemes(true)
     try {
-      const res = await getAdminThemesApi({ page: 1, per_page: 50 })
+      const res = await getAdminThemesApi({ page: 1, per_page: 100 })
       const list = Array.isArray(res)
         ? res
         : res?.items || res?.themes || res?.data || []
@@ -112,7 +112,7 @@ export function AdminDashboard() {
     try {
       const res = await getUsersApi({
         page: 1,
-        per_page: 25,
+        per_page: 100,
         search: userSearch.trim() || undefined,
       })
       const list = Array.isArray(res)
@@ -732,6 +732,7 @@ export function AdminDashboard() {
               emptyIcon={<Receipt className="w-5 h-5" />}
               emptyTitle="Belum ada pesanan ditemukan"
               emptyDescription="Pesanan customer yang masuk akan tampil di tabel ini."
+              itemLabel="pesanan"
             />
           </div>
         )}
@@ -808,6 +809,7 @@ export function AdminDashboard() {
               emptyIcon={<Wallet className="w-5 h-5" />}
               emptyTitle="Belum ada transaksi disetujui"
               emptyDescription="Order yang telah di-approve akan otomatis tercatat di sini."
+              itemLabel="transaksi"
             />
           </div>
         )}

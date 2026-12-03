@@ -446,6 +446,7 @@ export function AdminUsersTab({
         emptyIcon={<Users className="w-5 h-5" />}
         emptyTitle="Tidak ada user ditemukan"
         emptyDescription="Coba ubah filter atau tambah akun baru."
+        itemLabel="user"
       />
 
       {/* Create / Edit User Modal */}
