@@ -623,3 +623,27 @@
 .animate-vinyl-spin {
   animation: vinyl-spin 7s linear infinite;
 }
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-scroll {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee-scroll {
+  animation-play-state: paused;
+}
+
+.section-dot-paper {
+  background-image: radial-gradient(rgba(168, 118, 62, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

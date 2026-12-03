@@ -106,6 +106,59 @@ const FAQ_ITEMS = [
   },
 ]
 
+const MARQUEE_ITEMS = [
+  "Adat Nusantara & Modern Luxury",
+  "Unlimited Nama Tamu Personal",
+  "Amplop Digital 0% Potongan",
+  "Aktif Selamanya · Sekali Bayar",
+  "Preview iPhone, iPad & MacBook",
+  "RSVP & Buku Tamu Real-Time",
+  "Backsound MP3 & Galeri HD",
+]
+
+function SectionCurve({
+  top,
+  bottom,
+  variant = "arch",
+  goldLine = "rgba(200, 155, 87, 0.34)",
+}: {
+  top: string
+  bottom: string
+  variant?: "arch" | "dip"
+  goldLine?: string
+}) {
+  const fillPath =
+    variant === "arch"
+      ? "M0,54 L0,34 Q720,-18 1440,34 L1440,54 Z"
+      : "M0,54 L0,8 Q720,60 1440,8 L1440,54 Z"
+  const strokePath =
+    variant === "arch"
+      ? "M0,34 Q720,-18 1440,34"
+      : "M0,8 Q720,60 1440,8"
+
+  return (
+    <div
+      aria-hidden="true"
+      style={{ backgroundColor: top }}
+      className="w-full overflow-hidden leading-none select-none -my-px"
+    >
+      <svg
+        viewBox="0 0 1440 54"
+        preserveAspectRatio="none"
+        className="block w-full h-8 sm:h-12"
+      >
+        <path d={fillPath} fill={bottom} />
+        <path
+          d={strokePath}
+          fill="none"
+          stroke={goldLine}
+          strokeWidth="1.25"
+        />
+      </svg>
+    </div>
+  )
+}
+
 export default function LandingPage() {
   const { themes, setInvitation } = useWinvit()
   const navigate = useNavigate()
@@ -476,12 +529,17 @@ export default function LandingPage() {
           }`}
       />
 
-      <main className="max-w-[1320px] mx-auto px-5 sm:px-6 w-full flex-1">
+      <main className="w-full flex-1">
         {/* ==================== 1. FLAGSHIP EDITORIAL INTERACTIVE HERO ==================== */}
         <section
-          className="pt-6 sm:pt-10 pb-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-9 items-center"
+          className="relative w-full bg-[#FAF6F1] overflow-hidden"
           id="home"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 right-0 w-[560px] h-[560px] rounded-full bg-[radial-gradient(circle,_rgba(200,155,87,0.11)_0%,_transparent_70%)]"
+          />
+          <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-6 pt-6 sm:pt-10 pb-16 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-9 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
             <h1
@@ -721,13 +779,41 @@ export default function LandingPage() {
               )}
             </div>
           </div>
+          </div>
         </section>
+
+        {/* ==================== EDITORIAL MARQUEE RIBBON ==================== */}
+        <div
+          aria-label="Keunggulan Invitaa"
+          className="marquee-wrap relative w-full overflow-hidden bg-[#1D1510] border-y border-[#C89B57]/30 py-3.5 select-none"
+        >
+          <div className="animate-marquee-scroll items-center">
+            {[0, 1].map((dupIdx) => (
+              <div
+                key={dupIdx}
+                aria-hidden={dupIdx === 1}
+                className="flex items-center shrink-0"
+              >
+                {MARQUEE_ITEMS.map((item) => (
+                  <div
+                    key={`${dupIdx}-${item}`}
+                    className="flex items-center gap-6 px-6 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF6F1]/85"
+                  >
+                    <span>{item}</span>
+                    <span className="text-[#E5C27A] text-[9px]">◆</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* ==================== 2. CARA KERJA (INTERACTIVE EDITORIAL STEPPER) ==================== */}
         <section
-          className="py-14 sm:py-16 border-t border-[#E5DDD5] scroll-mt-20"
+          className="w-full bg-[#FFFDF9] py-16 sm:py-20 scroll-mt-20"
           id="cara-kerja"
         >
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-6">
           <div data-aos="fade-up" className="mb-9">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#A8763E]">
               Alur Praktis
@@ -903,7 +989,7 @@ export default function LandingPage() {
                   {activeHowStep === 1 && (
                     <div className="rounded-2xl bg-[#FAF6F1] text-[#2C2018] border border-white/15 p-4 sm:p-5 shadow-xl space-y-3.5">
                       {/* Mini Dashboard Tabs */}
-                      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         {[
                           { label: "Mempelai", Icon: Heart, active: true },
                           { label: "Acara", Icon: CalendarHeart, active: false },
@@ -1017,13 +1103,21 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
+          </div>
         </section>
+
+        <SectionCurve top="#FFFDF9" bottom="#F3ECE0" variant="arch" />
 
         {/* ==================== 3. KATALOG TEMA PILIHAN (#tema) ==================== */}
         <section
-          className="py-14 sm:py-16 border-t border-[#E5DDD5] scroll-mt-20"
+          className="relative w-full bg-[#F3ECE0] py-14 sm:py-18 scroll-mt-20"
           id="tema"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 section-dot-paper opacity-55"
+          />
+          <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-6">
           {/* Editorial Section Header */}
           <div
             data-aos="fade-up"
@@ -1121,19 +1215,29 @@ export default function LandingPage() {
               </Button>
             </div>
           </div>
+          </div>
         </section>
+
+        <SectionCurve top="#F3ECE0" bottom="#FFFDF9" variant="dip" />
 
         {/* ==================== 4. INTERACTIVE FEATURES SHOWCASE (#fitur) ==================== */}
         <FeaturesShowcase onToast={triggerToast} />
 
+        <SectionCurve top="#FFFDF9" bottom="#F4ECE2" variant="arch" />
+
         {/* ==================== 5. TRANSPARANSI HARGA (ALL-INCLUSIVE) ==================== */}
         <section
-          className="py-14 border-t border-[#E5DDD5] scroll-mt-20"
+          className="relative w-full bg-[#F4ECE2] py-16 sm:py-20 scroll-mt-20"
           id="harga"
         >
           <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 section-dot-paper opacity-45"
+          />
+          <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-6">
+          <div
             data-aos="zoom-in-up"
-            className="rounded-[32px] overflow-hidden border border-[#E5DDD5] bg-white shadow-xs grid grid-cols-1 lg:grid-cols-12"
+            className="rounded-[32px] overflow-hidden border border-[#E5DDD5] bg-white shadow-[0_28px_64px_-28px_rgba(44,32,24,0.18)] grid grid-cols-1 lg:grid-cols-12"
           >
             {/* Left Espresso Summary */}
             <div
@@ -1216,13 +1320,17 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
+          </div>
         </section>
+
+        <SectionCurve top="#F4ECE2" bottom="#FAF6F1" variant="dip" />
 
         {/* ==================== 6. FAQ SECTION ==================== */}
         <section
-          className="py-14 sm:py-16 border-t border-[#E5DDD5] scroll-mt-20"
+          className="w-full bg-[#FAF6F1] py-16 sm:py-20 scroll-mt-20"
           id="kontak"
         >
+          <div className="max-w-[1320px] mx-auto px-5 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Editorial Intro + Quick Highlights */}
             <div
@@ -1298,96 +1406,134 @@ export default function LandingPage() {
               </Accordion>
             </div>
           </div>
+          </div>
         </section>
+      </main>
 
-        {/* ==================== 7. EDITORIAL CTA BANNER ==================== */}
-        <section className="py-10">
+      <SectionCurve
+        top="#FAF6F1"
+        bottom="#1B130E"
+        variant="arch"
+        goldLine="rgba(229, 194, 122, 0.48)"
+      />
+
+      {/* ==================== CLOSING CTA + EDITORIAL ATELIER FOOTER ==================== */}
+      <footer className="relative overflow-hidden bg-[#1B130E] bg-gradient-to-b from-[#1B130E] via-[#17100C] to-[#120C09] text-[#FAF6F1]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hero-stage-grid opacity-80"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full bg-[#C89B57]/14 blur-3xl"
+        />
+
+        {/* Integrated Closing CTA */}
+        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-6 pt-12 sm:pt-16 pb-12">
           <div
-            data-aos="zoom-in"
-            className="relative overflow-hidden rounded-[32px] bg-[#2C2018] text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6"
+            data-aos="fade-up"
+            className="flex flex-col md:flex-row items-center justify-between gap-7 text-center md:text-left"
           >
-            <div className="pointer-events-none absolute -right-24 -top-24 w-80 h-80 rounded-full bg-[#C89B57]/25 blur-3xl animate-aura-pulse" />
-            <div className="relative z-10 space-y-2 text-center md:text-left">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E5C27A]">
+            <div className="space-y-2 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#E5C27A]">
                 Mulai Hari Spesialmu
               </p>
-              <h2 className="font-serif-display text-2xl sm:text-4xl font-bold leading-tight">
-                Siap Membuat Undangan Pernikahan Impian?
+              <h2 className="font-serif-display text-3xl sm:text-4xl font-bold leading-tight text-[#FAF6F1]">
+                Siap Membuat Undangan Pernikahan{" "}
+                <em className="text-[#E5C27A] italic font-semibold">Impian?</em>
               </h2>
             </div>
-            <div className="relative z-10 flex flex-wrap gap-3 shrink-0">
+
+            <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
               <Button
                 variant="gold"
                 size="lg"
-                className="px-7"
+                className="px-7 rounded-2xl"
                 onClick={() => handleOpenOrder(activeHeroTheme)}
               >
                 <Heart className="w-4 h-4" />
                 Buat Undangan Sekarang
               </Button>
+              <Button
+                variant="outline"
+                size="lg"
+                className="rounded-2xl border-white/20 bg-white/[0.04] text-[#FAF6F1] hover:bg-white hover:text-[#1B130E]"
+                asChild
+              >
+                <Link to="/tema">Lihat Semua Tema</Link>
+              </Button>
             </div>
           </div>
-        </section>
-      </main>
 
-      {/* ==================== EDITORIAL FOOTER ==================== */}
-      <footer
-        data-aos="fade-up"
-        className="mt-10 border-t border-[#E5DDD5] bg-white/70"
-      >
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          <div className="md:col-span-5 space-y-2.5">
+          {/* Signature Gold Diamond Hairline Divider */}
+          <div
+            aria-hidden="true"
+            className="mt-12 flex items-center gap-4"
+          >
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#C89B57]/40 to-[#C89B57]/40" />
+            <span className="text-[#E5C27A] text-[10px]">◆</span>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#C89B57]/40 to-[#C89B57]/40" />
+          </div>
+        </div>
+
+        {/* Footer Links Grid */}
+        <div className="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-6 pb-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div className="md:col-span-5 space-y-3">
             <a href="#home" className="inline-flex items-center" aria-label="Invitaa.id">
-              <BrandLogo variant="light" className="h-9 w-auto" />
+              <BrandLogo variant="dark" className="h-9 w-auto" />
             </a>
-            <p className="text-xs sm:text-sm text-[#6B5B4E] max-w-sm leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/60 max-w-sm leading-relaxed">
               Platform undangan pernikahan digital dengan desain adat Nusantara
               hingga modern luxury. Praktis dikelola, elegan dibagikan.
             </p>
           </div>
 
-          <div className="md:col-span-4 space-y-2 text-xs sm:text-sm">
-            <p className="font-bold text-[#2C2018]">Navigasi</p>
-            <div className="grid grid-cols-2 gap-1.5 text-[#6B5B4E]">
-              <a href="#cara-kerja" className="hover:text-[#A8763E] transition">
+          <div className="md:col-span-4 space-y-2.5 text-xs sm:text-sm">
+            <p className="font-bold text-[#E5C27A] text-xs uppercase tracking-[0.18em]">
+              Navigasi
+            </p>
+            <div className="grid grid-cols-2 gap-2 text-white/70">
+              <a href="#cara-kerja" className="hover:text-[#E5C27A] transition">
                 Cara Kerja
               </a>
-              <Link to="/tema" className="hover:text-[#A8763E] transition">
+              <Link to="/tema" className="hover:text-[#E5C27A] transition">
                 Katalog Tema
               </Link>
-              <a href="#fitur" className="hover:text-[#A8763E] transition">
+              <a href="#fitur" className="hover:text-[#E5C27A] transition">
                 Fitur Lengkap
               </a>
-              <a href="#harga" className="hover:text-[#A8763E] transition">
+              <a href="#harga" className="hover:text-[#E5C27A] transition">
                 Harga
               </a>
-              <a href="#kontak" className="hover:text-[#A8763E] transition">
+              <a href="#kontak" className="hover:text-[#E5C27A] transition">
                 FAQ
               </a>
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-2 text-xs sm:text-sm">
-            <p className="font-bold text-[#2C2018]">Akses Cepat</p>
-            <div className="flex flex-col gap-1.5 text-[#6B5B4E]">
+          <div className="md:col-span-3 space-y-2.5 text-xs sm:text-sm">
+            <p className="font-bold text-[#E5C27A] text-xs uppercase tracking-[0.18em]">
+              Akses Cepat
+            </p>
+            <div className="flex flex-col gap-2 text-white/70">
               {authUser ? (
                 <Link
                   to={authUser.role === "admin" ? "/admin" : "/customer"}
-                  className="hover:text-[#A8763E] font-medium transition"
+                  className="hover:text-[#E5C27A] font-medium transition"
                 >
                   Dashboard ({authUser.name})
                 </Link>
               ) : (
                 <Link
                   to="/login"
-                  className="hover:text-[#A8763E] font-medium transition"
+                  className="hover:text-[#E5C27A] font-medium transition"
                 >
                   Masuk / Login Akun
                 </Link>
               )}
               <Link
                 to="/daftar"
-                className="hover:text-[#A8763E] font-medium transition"
+                className="hover:text-[#E5C27A] font-medium transition"
               >
                 Pesan Undangan
               </Link>
@@ -1395,8 +1541,8 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <div className="border-t border-[#E5DDD5] py-4 text-center text-xs text-[#8C7868]">
-          &copy; 2026 <strong className="text-[#2C2018]">Invitaa.id</strong>.
+        <div className="relative z-10 border-t border-white/10 py-4 text-center text-xs text-white/45">
+          &copy; 2026 <strong className="text-[#E5C27A]">Invitaa.id</strong>.
           Seluruh hak cipta dilindungi.
         </div>
       </footer>
