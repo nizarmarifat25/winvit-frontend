@@ -2,6 +2,28 @@ import type { ThemeItem, InvitationData, CustomerOrder } from "@/types/winvit"
 
 export const INITIAL_THEMES: ThemeItem[] = [
   {
+    id: "mahligai-rose",
+    title: "Mahligai Rose",
+    tagline: "Taman Istana Melayu Cat Air, Peony Dusty Rose & Bingkai Ogee",
+    category: "adat",
+    categoryName: "Adat Melayu",
+    tag: "Mahligai Rose",
+    desc: "Keanggunan undangan istana Melayu bernuansa cat air ivory lembut dengan motif songket halus, panorama taman istana & air mancur marmer, buket peony dusty magenta, monogram emas champagne, bingkai ogee arch berhias mahkota, dan kartu majlis bergaris sage klasik.",
+    thumb: "/themes/mahligai-rose/assets/mahligai-thumb.jpg",
+    thumb2: "/asset/img/pre3.jpeg",
+    thumb3: "/asset/img/pre5.jpeg",
+    thumbDesktop: "/themes/mahligai-rose/assets/mahligai-thumb.jpg",
+    thumbTablet: "/themes/mahligai-rose/assets/mahligai-thumb.jpg",
+    thumbMobile: "/themes/mahligai-rose/assets/mahligai-thumb.jpg",
+    path: "/themes/mahligai-rose/index.html",
+    palette: ["#fbf6ec", "#b85b7c", "#587564", "#a58952"],
+    vibeIcon: "fa-spa",
+    tags: ["Mahligai Rose", "Adat Melayu", "Istana Taman", "Peony Cat Air", "Ogee Arch"],
+    priceRegular: "Rp 249.000",
+    pricePromo: "Rp 129.000",
+    discount: "NEW",
+  },
+  {
     id: "velvet-bordeaux",
     title: "Velvet Bordeaux",
     tagline: "Amplop Beludru Burgundy, Segel Lilin Mawar & Garland Cat Air",

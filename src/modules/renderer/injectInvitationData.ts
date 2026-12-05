@@ -706,7 +706,7 @@ export function injectInvitationIntoIframe(
     dateParts ? `${dateParts.dayName} · ${dateParts.monthYear}` : ""
   )
   setDateWidgetText(
-    ".hero .date, .hero .chip, #acara .section-head .sub, .acara-bg .section-sub, .pink-scallop-date",
+    ".hero .date, .hero .chip, #acara .section-head .sub, .acara-bg .section-sub, .pink-scallop-date, .cover-date-line",
     dateParts ? dateParts.fullDateComma : ""
   )
   setDateWidgetText(
