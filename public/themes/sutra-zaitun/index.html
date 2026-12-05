@@ -1,0 +1,2283 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Undangan Pernikahan Unnamed & Unnamed — Sutra Zaitun.">
+    <meta name="theme-color" content="#202a17">
+    <meta property="og:title" content="The Wedding of Unnamed & Unnamed">
+    <meta property="og:description" content="Undangan Pernikahan Digital — Sutra Zaitun">
+    <meta property="og:image" content="assets/sutra-zaitun-thumb.jpg">
+    <link rel="icon" type="image/jpeg" href="assets/sutra-zaitun-thumb.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>The Wedding of Unnamed &amp; Unnamed — Sutra Zaitun</title>
+
+    <style>
+        /* =====================================================================
+           THEME: SUTRA ZAITUN v2 — Bridal Haute Couture Olive Satin & Pearl Suite
+           Alabaster Raw-Silk × Deep Olive Charmeuse Alternating Contrast Rhythm
+           3D Cascading Olive Silk Drapes · 3D Akoya Pearl Brooch & Necklaces
+           Chantilly Lace Veils · Sculptural Calla Lilies · Olive Branch Garlands
+        ===================================================================== */
+        :root {
+            --silk-bg: #f7f4ec;
+            --silk-card: #fcfaf4;
+            --silk-warm: #efe9dc;
+            --olive: #2c3921;
+            --olive-deep: #1e2816;
+            --olive-dark: #141b0e;
+            --olive-mid: #4a5b38;
+            --olive-soft: #7b8a68;
+            --ink: #2b3422;
+            --ink-mid: #58624c;
+            --ink-soft: #858d7a;
+            --pearl-line: rgba(154, 150, 136, 0.36);
+            --champagne: #b8a171;
+            --champagne-bright: #dfd0ac;
+            --champagne-soft: #efe5cc;
+            --champagne-line: rgba(184, 161, 113, 0.38);
+            --shadow-soft: 0 24px 54px -26px rgba(30, 40, 22, 0.22);
+            --shadow-deep: 0 32px 66px -22px rgba(16, 22, 11, 0.54);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+            /* Subtle raw-silk woven texture */
+            --silk-weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg stroke='%238d957d' stroke-width='0.5' opacity='.09'%3E%3Cline x1='0' y1='26' x2='52' y2='26'/%3E%3Cline x1='26' y1='0' x2='26' y2='52'/%3E%3C/g%3E%3C/svg%3E");
+            /* Fine couture diamond-pearl damask for deep olive satin zones */
+            --silk-damask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23dfd0ac' stroke-width='0.6' opacity='.11'%3E%3Cpath d='M36,4 L68,36 L36,68 L4,36 Z'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--silk-bg);
+            background-image:
+                var(--silk-weave),
+                radial-gradient(ellipse 84% 44% at 50% 0%, rgba(255, 254, 250, 0.94) 0%, transparent 72%);
+            color: var(--ink);
+            line-height: 1.75;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        body.locked { overflow: hidden; height: 100vh; }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; }
+        :focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+
+        #sutra-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 860;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2.5px; width: 0;
+            z-index: 10040;
+            background: linear-gradient(90deg, var(--olive), var(--champagne-bright), var(--olive-soft));
+            transition: width 0.08s linear;
+        }
+
+        /* =====================================================================
+           MOTION
+        ===================================================================== */
+        @keyframes callaSway {
+            0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+            50% { transform: rotate(1.8deg) translate3d(2px, -3px, 0); }
+        }
+
+        @keyframes silkSheen {
+            0%, 72%, 100% { transform: translateX(-160%) skewX(-24deg); opacity: 0; }
+            84% { opacity: 0.88; }
+            96% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
+        }
+
+        @keyframes btnPulseOlive {
+            0% { box-shadow: 0 10px 24px -10px rgba(14, 20, 9, 0.56), 0 0 0 0 rgba(239, 229, 204, 0.44); }
+            70% { box-shadow: 0 10px 24px -10px rgba(14, 20, 9, 0.56), 0 0 0 13px rgba(239, 229, 204, 0); }
+            100% { box-shadow: 0 10px 24px -10px rgba(14, 20, 9, 0.56), 0 0 0 0 rgba(239, 229, 204, 0); }
+        }
+
+        @keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+        .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+        .rv.in { opacity: 1; transform: none; }
+
+        .container { width: min(1040px, 100%); margin: 0 auto; padding: 0 1.4rem; position: relative; z-index: 4; }
+        .narrow { width: min(740px, 100%); margin: 0 auto; }
+        .section { position: relative; padding: 6.2rem 0; overflow: hidden; }
+
+        .section-head { text-align: center; margin-bottom: 3.1rem; position: relative; z-index: 4; }
+
+        .kicker {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.36em;
+            text-transform: uppercase;
+            color: var(--olive-soft);
+            margin-bottom: 0.28rem;
+        }
+
+        .section-head h2 {
+            font-family: 'Allura', Georgia, serif;
+            font-weight: 400;
+            font-size: clamp(2.85rem, 7.6vw, 4.15rem);
+            color: var(--olive);
+            line-height: 1.04;
+            margin-bottom: 0.42rem;
+        }
+
+        .section-head h2 span {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 0.62em;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--olive-mid);
+            margin-left: 0.14em;
+        }
+
+        .section-head .sub {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.09rem;
+            color: var(--ink-mid);
+            max-width: 48ch;
+            margin: 0 auto;
+        }
+
+        /* Shared Couture Decorative Elements */
+        .olive-garland {
+            width: min(360px, 82vw);
+            aspect-ratio: 1200 / 320;
+            margin: 0.7rem auto 0;
+            background: url('assets/olive-branch-garland.png') center / contain no-repeat;
+        }
+
+        .lace-corner {
+            position: absolute;
+            width: clamp(160px, 24vw, 310px);
+            aspect-ratio: 1;
+            background: url('assets/chantilly-lace-corner.png') top left / contain no-repeat;
+            opacity: 0.76;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .lace-corner.tl { top: 0; left: 0; }
+        .lace-corner.tr { top: 0; right: 0; transform: scaleX(-1); }
+        .lace-corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
+        .lace-corner.br { bottom: 0; right: 0; transform: scale(-1); }
+
+        .silk-corner {
+            position: absolute;
+            width: clamp(175px, 27vw, 390px);
+            aspect-ratio: 920 / 740;
+            background: url('assets/olive-silk-corner.png') top left / contain no-repeat;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .silk-corner.tl { top: 0; left: 0; }
+        .silk-corner.tr { top: 0; right: 0; transform: scaleX(-1); }
+        .silk-corner.bl { bottom: 0; left: 0; transform: scaleY(-1); }
+        .silk-corner.br { bottom: 0; right: 0; transform: scale(-1); }
+
+        .brooch-pin {
+            width: 56px;
+            height: 56px;
+            background: url('assets/olive-pearl-brooch.png') center / contain no-repeat;
+            margin: 0 auto;
+            pointer-events: none;
+        }
+
+        /* Seamless Silk Arch Waves Into/Out Of Deep Olive Charmeuse Zones */
+        .silk-wave {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            height: 44px;
+            overflow: hidden;
+            line-height: 0;
+            pointer-events: none;
+        }
+        .silk-wave svg { display: block; width: 100%; height: 100%; }
+        .silk-wave.into-dark { margin-bottom: -2px; }
+        .silk-wave.out-dark { margin-top: -2px; }
+
+        /* =====================================================================
+           COUTURE BUTTONS
+        ===================================================================== */
+        .btn-olive {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+            padding: 0.88rem 1.95rem; border-radius: 999px;
+            border: 1px solid rgba(239, 229, 204, 0.5);
+            background: linear-gradient(135deg, var(--olive-mid) 0%, var(--olive) 54%, var(--olive-deep) 100%);
+            color: var(--silk-card);
+            font-size: 0.68rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase;
+            box-shadow: 0 14px 28px -12px rgba(30, 40, 22, 0.52);
+            transition: transform 0.3s var(--ease), filter 0.28s;
+        }
+        .btn-olive:hover { transform: translateY(-2px); filter: brightness(1.08); }
+
+        .btn-outline {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+            padding: 0.8rem 1.65rem; border-radius: 999px;
+            border: 1px solid var(--olive-mid);
+            background: rgba(252, 250, 244, 0.94);
+            color: var(--olive);
+            font-size: 0.67rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+            transition: background 0.28s, color 0.28s, transform 0.28s;
+        }
+        .btn-outline:hover { background: var(--olive); color: var(--silk-card); transform: translateY(-2px); }
+
+        .btn-ivory-ghost {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+            padding: 0.84rem 1.85rem; border-radius: 999px;
+            border: 1px solid rgba(239, 229, 204, 0.72);
+            background: rgba(20, 27, 14, 0.42);
+            color: var(--silk-card);
+            font-size: 0.68rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase;
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            transition: background 0.28s, color 0.28s, transform 0.28s;
+        }
+        .btn-ivory-ghost:hover, .btn-ivory-ghost.copied { background: var(--silk-card); color: var(--olive-deep); transform: translateY(-2px); }
+
+        .btn-champagne {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+            padding: 0.86rem 1.85rem; border-radius: 999px;
+            border: 1px solid var(--silk-card);
+            background: linear-gradient(135deg, #f8f3e6 0%, var(--champagne-bright) 100%);
+            color: var(--olive-deep);
+            font-size: 0.68rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+            box-shadow: 0 14px 28px -12px rgba(10, 14, 7, 0.52);
+            transition: transform 0.3s var(--ease), filter 0.28s;
+        }
+        .btn-champagne:hover { transform: translateY(-2px); filter: brightness(1.04); }
+
+        /* =====================================================================
+           1. COVER — HAUTE COUTURE SILK-DRAPED VEIL & BROOCH PORTAL (0 <img>!)
+        ===================================================================== */
+        #cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--silk-bg);
+            overflow: hidden;
+            transition: opacity 0.85s var(--ease), transform 0.95s var(--ease), visibility 0.85s;
+        }
+
+        #cover.gone { opacity: 0; transform: translateY(-6%); visibility: hidden; pointer-events: none; }
+
+        .cover-upper {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(5.2rem, 12vh, 7.6rem) 1.4rem clamp(2.8rem, 6vh, 4rem);
+            text-align: center;
+            background:
+                var(--silk-weave),
+                radial-gradient(ellipse 80% 70% at 50% 44%, #fffefa 0%, #f5f1e6 68%, #ebe5d7 100%);
+            z-index: 2;
+        }
+
+        .cover-pearl-top {
+            position: absolute;
+            top: clamp(24px, 4.5vh, 52px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1060px, 104vw);
+            height: clamp(68px, 10vh, 108px);
+            background: url('assets/pearl-drape.png') center top / contain no-repeat;
+            opacity: 0.92;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .cover-lace-stage {
+            position: relative;
+            z-index: 4;
+            width: min(390px, 86vw);
+            aspect-ratio: 860 / 980;
+            max-height: 46vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.9rem 2.2rem;
+            background: url('assets/chantilly-lace-oval.png') center / contain no-repeat;
+        }
+
+        .cover-brooch {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 54px;
+            height: 54px;
+            background: url('assets/olive-pearl-brooch.png') center / contain no-repeat;
+            z-index: 6;
+        }
+
+        .cover-calla-flank {
+            position: absolute;
+            left: clamp(-36px, -5vw, -8px);
+            bottom: -14px;
+            width: clamp(106px, 22vw, 156px);
+            aspect-ratio: 640 / 860;
+            background: url('assets/calla-lily-spray.png') center bottom / contain no-repeat;
+            animation: callaSway 8.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .cover-script {
+            font-family: 'Allura', Georgia, serif;
+            font-size: clamp(2.25rem, 7.6vw, 3.2rem);
+            color: var(--olive);
+            line-height: 1;
+            margin-bottom: 0.22rem;
+        }
+
+        .cover-names {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: clamp(1.04rem, 3.6vw, 1.42rem);
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--olive-deep);
+            line-height: 1.4;
+            margin-bottom: 0.4rem;
+        }
+
+        .cover-date-line {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--ink-mid);
+        }
+
+        .cover-lower {
+            position: relative;
+            z-index: 6;
+            padding: clamp(4.8rem, 9.5vh, 6.2rem) 1.4rem clamp(1.8rem, 4.5vh, 2.8rem);
+            text-align: center;
+            color: var(--silk-card);
+            background:
+                var(--silk-damask),
+                linear-gradient(180deg, #2b3820 0%, var(--olive-deep) 58%, var(--olive-dark) 100%);
+        }
+
+        .cover-silk-bridge {
+            position: absolute;
+            top: clamp(-58px, -7vh, -40px);
+            left: 50%;
+            transform: translateX(-50%) scaleX(-1);
+            width: 112%;
+            height: clamp(92px, 13.5vh, 136px);
+            background: url('assets/olive-silk-ribbon.png') center / 100% 100% no-repeat;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .cover-guest-plaque {
+            position: relative;
+            z-index: 4;
+            max-width: 310px;
+            margin: 0 auto 1.2rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 14px;
+            background: rgba(252, 250, 244, 0.06);
+            border: 1px solid rgba(223, 208, 172, 0.3);
+        }
+
+        .cover-guest-plaque small {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 500;
+            letter-spacing: 0.34em;
+            text-transform: uppercase;
+            color: var(--champagne-bright);
+            margin-bottom: 0.2rem;
+        }
+
+        #guest-name {
+            display: block;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(1.28rem, 4.2vw, 1.62rem);
+            font-weight: 500;
+            color: var(--silk-card);
+            word-break: break-word;
+        }
+
+        #btn-open { position: relative; z-index: 4; animation: btnPulseOlive 3s infinite; }
+
+        .cover-hint {
+            position: relative;
+            z-index: 4;
+            margin-top: 0.72rem;
+            font-size: 0.7rem;
+            font-style: italic;
+            color: rgba(247, 244, 236, 0.62);
+        }
+
+        /* =====================================================================
+           2. HERO — VOGUE BRIDAL COUTURE LOOKBOOK (STRICTLY 1 <img>!)
+        ===================================================================== */
+        .hero {
+            position: relative;
+            padding: clamp(6.6rem, 11vw, 8.8rem) 0 clamp(3.6rem, 6vw, 4.8rem);
+            background:
+                var(--silk-weave),
+                radial-gradient(ellipse 80% 56% at 50% 24%, #fffefa 0%, #f5f2e8 68%, #ebe6da 100%);
+            overflow: hidden;
+        }
+
+        .hero-pearl-top {
+            position: absolute;
+            top: clamp(22px, 4vw, 48px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1160px, 104vw);
+            height: clamp(68px, 9vw, 116px);
+            background: url('assets/pearl-drape.png') center top / contain no-repeat;
+            opacity: 0.92;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 0.98fr 1.02fr;
+            gap: clamp(2.4rem, 5vw, 4.6rem);
+            align-items: center;
+            max-width: 960px;
+            margin: 0 auto 2.4rem;
+        }
+
+        .hero-portrait-stage {
+            position: relative;
+            width: min(360px, 84vw);
+            margin: 0 auto;
+        }
+
+        /* Subtle Chantilly Lace Halo Behind Arched Hero Portrait */
+        .hero-lace-halo {
+            position: absolute;
+            inset: -26px -28px -14px;
+            background: url('assets/chantilly-lace-oval.png') center / contain no-repeat;
+            opacity: 0.72;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-brooch-apex {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 58px;
+            height: 58px;
+            background: url('assets/olive-pearl-brooch.png') center / contain no-repeat;
+            z-index: 5;
+        }
+
+        .hero-photo {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            aspect-ratio: 4 / 5.1;
+            border-radius: 195px 195px 18px 18px;
+            padding: 10px;
+            background: var(--silk-card);
+            border: 1px solid var(--champagne-line);
+            box-shadow: var(--shadow-soft), inset 0 0 0 4px rgba(252, 250, 244, 0.9), inset 0 0 0 5px rgba(184, 161, 113, 0.32);
+            overflow: hidden;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 186px 186px 10px 10px;
+        }
+
+        .hero-calla {
+            position: absolute;
+            left: -46px;
+            bottom: -24px;
+            width: clamp(134px, 24vw, 186px);
+            aspect-ratio: 640 / 860;
+            background: url('assets/calla-lily-spray.png') center bottom / contain no-repeat;
+            animation: callaSway 9s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .hero-copy { text-align: left; position: relative; z-index: 4; }
+
+        .hero-script {
+            font-family: 'Allura', Georgia, serif;
+            font-size: clamp(2.5rem, 6vw, 3.55rem);
+            color: var(--olive-mid);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-names {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 500;
+            font-size: clamp(2.55rem, 6.2vw, 3.95rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--olive);
+            line-height: 1.06;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.72rem;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.18rem;
+            color: var(--ink-mid);
+            padding: 0.36rem 1.25rem;
+            border-radius: 999px;
+            background: rgba(252, 250, 244, 0.85);
+            border: 1px solid var(--champagne-line);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-date span:first-child { font-style: italic; color: var(--olive-mid); }
+        .hero-date b { font-weight: 600; letter-spacing: 0.2em; color: var(--olive); }
+
+        .hero-poem {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.14rem;
+            color: var(--ink-mid);
+            max-width: 42ch;
+            margin-bottom: 1.75rem;
+            line-height: 1.84;
+        }
+
+        /* =====================================================================
+           3. AYAT — DEEP OLIVE CHARMEUSE SILK SANCTUARY (DARK CONTRAST BAND #1!)
+        ===================================================================== */
+        .ayat-sanctuary {
+            position: relative;
+            padding: 5.2rem 0 5.6rem;
+            text-align: center;
+            color: var(--silk-card);
+            background:
+                var(--silk-damask),
+                radial-gradient(ellipse 68% 58% at 50% 48%, rgba(164, 182, 130, 0.16) 0%, transparent 66%),
+                linear-gradient(180deg, var(--olive-deep) 0%, var(--olive) 52%, var(--olive-deep) 100%);
+            overflow: hidden;
+        }
+
+        .ayat-pearl-swag {
+            width: min(820px, 96vw);
+            height: clamp(58px, 8vw, 96px);
+            margin: -1.8rem auto 0.5rem;
+            background: url('assets/pearl-drape.png') center / contain no-repeat;
+            opacity: 0.88;
+        }
+
+        .ayat-card {
+            position: relative;
+            z-index: 4;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .ayat-card .brooch-pin { margin-bottom: 1.15rem; }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.38rem, 4.1vw, 1.92rem);
+            line-height: 2.2;
+            direction: rtl;
+            color: var(--champagne-soft);
+            margin-bottom: 0.8rem;
+        }
+
+        .ayat-quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.08rem, 2.8vw, 1.24rem);
+            color: rgba(252, 250, 244, 0.9);
+            max-width: 54ch;
+            margin: 1rem auto 0.95rem;
+            line-height: 1.86;
+        }
+
+        .ayat-src {
+            font-size: 0.69rem;
+            font-weight: 500;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            color: var(--champagne-bright);
+        }
+
+        /* =====================================================================
+           4. SANG MEMPELAI — SCULPTED ARCHED LACE-VEILED BRIDAL PAVILIONS!
+        ===================================================================== */
+        .salam-wrap { text-align: center; max-width: 610px; margin: 0 auto 3.8rem; position: relative; z-index: 4; }
+
+        .salam {
+            font-family: 'Allura', Georgia, serif;
+            font-size: clamp(2.9rem, 7.6vw, 4.1rem);
+            color: var(--olive);
+            line-height: 1.06;
+            margin-bottom: 0.45rem;
+        }
+
+        .salam-wrap p {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.09rem;
+            color: var(--ink-mid);
+        }
+
+        .pavilion-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: start;
+            max-width: 940px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 4;
+        }
+
+        .person {
+            position: relative;
+            text-align: center;
+            background: linear-gradient(180deg, #fffefa 0%, var(--silk-card) 100%);
+            border: 1px solid var(--champagne-line);
+            border-radius: 260px 260px 26px 26px;
+            padding: 1.7rem 1.65rem 2.7rem;
+            box-shadow:
+                var(--shadow-soft),
+                inset 0 0 0 7px rgba(252, 250, 244, 0.92),
+                inset 0 0 0 8.5px rgba(184, 161, 113, 0.28);
+            overflow: visible;
+            transition: transform 0.5s var(--ease);
+        }
+
+        .person:nth-child(3) { margin-top: 2.5rem; }
+        .person:hover { transform: translateY(-6px); }
+
+        .person-lace-crown {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 88%;
+            aspect-ratio: 860 / 980;
+            background: url('assets/chantilly-lace-oval.png') top center / contain no-repeat;
+            opacity: 0.44;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .person-photo {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            aspect-ratio: 4 / 4.85;
+            border-radius: 220px 220px 14px 14px;
+            padding: 7px;
+            background: linear-gradient(155deg, var(--champagne-bright), var(--silk-warm), var(--champagne));
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 18px 34px -16px rgba(30, 40, 22, 0.34);
+        }
+
+        .person-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            border-radius: 212px 212px 9px 9px;
+            transition: transform 0.85s var(--ease);
+        }
+
+        .person:hover .person-photo img { transform: scale(1.05); }
+
+        .person-calla {
+            position: absolute;
+            bottom: 112px;
+            width: 96px;
+            aspect-ratio: 640 / 860;
+            background: url('assets/calla-lily-spray.png') center bottom / contain no-repeat;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .person-calla.left { left: -24px; }
+        .person-calla.right { right: -24px; transform: scaleX(-1); }
+
+        .person-role {
+            display: inline-block;
+            padding: 0.24rem 0.95rem;
+            border-radius: 999px;
+            background: rgba(74, 91, 56, 0.08);
+            border: 1px solid rgba(74, 91, 56, 0.22);
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--olive-mid);
+            margin-bottom: 0.6rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .person-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(1.52rem, 3.6vw, 1.98rem);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--olive);
+            line-height: 1.2;
+            margin-bottom: 0.55rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .person p {
+            font-size: 0.83rem;
+            color: var(--ink-mid);
+            max-width: 28ch;
+            margin: 0 auto;
+            line-height: 1.72;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 3D Olive-Pearl Brooch & Calligraphic Ampersand Crest */
+        .pavilion-amp {
+            align-self: center;
+            width: 82px;
+            height: 82px;
+            background: url('assets/olive-pearl-brooch.png') center / contain no-repeat;
+            display: grid;
+            place-items: center;
+            font-family: 'Allura', Georgia, serif;
+            font-size: 2.3rem;
+            color: var(--champagne-soft);
+            text-shadow: 0 2px 6px rgba(10, 14, 7, 0.7);
+        }
+
+        /* =====================================================================
+           5. SAVE THE DATE — DEEP OLIVE CHARMEUSE & PEARL DOMES (DARK BAND #2!)
+        ===================================================================== */
+        .silk-sanctuary {
+            position: relative;
+            padding: clamp(6.6rem, 11vw, 8.6rem) 0 clamp(6.2rem, 10vw, 8rem);
+            text-align: center;
+            color: var(--silk-card);
+            background:
+                var(--silk-damask),
+                radial-gradient(ellipse 70% 56% at 50% 48%, rgba(164, 182, 130, 0.16) 0%, transparent 66%),
+                linear-gradient(180deg, var(--olive-deep) 0%, var(--olive) 50%, var(--olive-deep) 100%);
+            overflow: hidden;
+        }
+
+        .sanctuary-pearl-top {
+            width: min(880px, 96vw);
+            height: clamp(56px, 8vw, 94px);
+            margin: -2.2rem auto 0.6rem;
+            background: url('assets/pearl-drape.png') center / contain no-repeat;
+            opacity: 0.88;
+        }
+
+        .silk-sanctuary .kicker { color: var(--champagne-bright); }
+        .silk-sanctuary .section-head h2 { color: var(--silk-card); }
+        .silk-sanctuary .section-head .sub { color: rgba(252, 250, 244, 0.8); }
+
+        .silk-date-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            padding: 0.6rem 1.6rem;
+            border-radius: 999px;
+            background: rgba(252, 250, 244, 0.08);
+            border: 1px solid rgba(223, 208, 172, 0.48);
+            margin-bottom: 2.4rem;
+        }
+
+        .silk-date-pill i { color: var(--champagne-bright); font-size: 0.88rem; }
+
+        .silk-date-pill .cover-date-line {
+            margin: 0;
+            color: var(--silk-card);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.16rem;
+            line-height: 1.25;
+        }
+
+        /* 4 Sculpted Pearl-Crowned Arched Timepiece Domes */
+        #countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.2rem;
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cd-dome {
+            position: relative;
+            padding: 1.95rem 0.6rem 1.45rem;
+            border-radius: 120px 120px 20px 20px;
+            background: linear-gradient(180deg, rgba(252, 250, 244, 0.11) 0%, rgba(20, 27, 14, 0.45) 100%);
+            border: 1px solid rgba(223, 208, 172, 0.56);
+            box-shadow: 0 22px 40px -18px rgba(8, 12, 5, 0.58), inset 0 0 0 5px rgba(20, 27, 14, 0.45), inset 0 0 0 6px rgba(223, 208, 172, 0.24);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.35s var(--ease), border-color 0.3s;
+        }
+
+        .cd-dome::before {
+            content: '';
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #ffffff 0%, #ede9df 45%, #a7a398 100%);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .cd-dome:hover { transform: translateY(-5px); border-color: var(--champagne-soft); }
+
+        .cd-num {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.2rem, 6vw, 3.35rem);
+            font-weight: 500;
+            color: var(--silk-card);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cd-label {
+            font-size: 0.63rem;
+            font-weight: 500;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+            color: var(--champagne-bright);
+            margin-top: 0.52rem;
+        }
+
+        .silk-actions { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+
+        /* =====================================================================
+           6. RANGKAIAN ACARA — CHANTILLY LACE CREST & LETTERPRESS STATIONERY!
+        ===================================================================== */
+        .lace-crest-stage {
+            position: relative;
+            width: min(290px, 74vw);
+            aspect-ratio: 860 / 980;
+            margin: -0.6rem auto 2.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: url('assets/chantilly-lace-oval.png') center / contain no-repeat;
+            text-align: center;
+            padding: 2.2rem;
+            z-index: 4;
+        }
+
+        .lace-inner-disc {
+            width: 68%;
+            aspect-ratio: 860 / 980;
+            border-radius: 50%;
+            background:
+                var(--silk-damask),
+                radial-gradient(ellipse 75% 70% at 50% 35%, rgba(154, 174, 120, 0.26) 0%, transparent 72%),
+                linear-gradient(160deg, var(--olive-mid) 0%, var(--olive) 55%, var(--olive-deep) 100%);
+            border: 1.5px solid rgba(223, 208, 172, 0.65);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            color: var(--silk-card);
+            box-shadow: inset 0 0 26px rgba(12, 18, 8, 0.48), 0 18px 34px -16px rgba(20, 27, 14, 0.45);
+        }
+
+        .lace-inner-disc i { font-size: 1.25rem; color: var(--champagne-bright); margin-bottom: 0.42rem; }
+        .lace-inner-disc span { font-family: 'Allura', Georgia, serif; font-size: 1.95rem; line-height: 1.05; color: var(--silk-card); }
+        .lace-inner-disc small { font-size: 0.56rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--champagne-soft); margin-top: 0.35rem; }
+
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.9rem;
+            max-width: 880px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 4;
+        }
+
+        .event-card {
+            position: relative;
+            background: linear-gradient(180deg, #fffefa 0%, var(--silk-card) 100%);
+            border: 1px solid var(--champagne-line);
+            border-radius: 28px;
+            padding: 3.1rem 1.85rem 2.3rem;
+            text-align: center;
+            box-shadow:
+                var(--shadow-soft),
+                inset 0 0 0 8px rgba(252, 250, 244, 0.92),
+                inset 0 0 0 9.5px rgba(184, 161, 113, 0.32);
+            overflow: visible;
+            transition: transform 0.45s var(--ease);
+        }
+
+        .event-card::before,
+        .event-card::after {
+            content: '';
+            position: absolute;
+            top: 9px;
+            width: 88px;
+            height: 88px;
+            background: url('assets/chantilly-lace-corner.png') top left / contain no-repeat;
+            opacity: 0.42;
+            pointer-events: none;
+        }
+        .event-card::before { left: 9px; }
+        .event-card::after { right: 9px; transform: scaleX(-1); }
+
+        .event-card:hover { transform: translateY(-6px); }
+
+        .event-brooch {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 52px;
+            height: 52px;
+            background: url('assets/olive-pearl-brooch.png') center / contain no-repeat;
+            z-index: 4;
+        }
+
+        .event-card h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--olive);
+            margin-bottom: 0.55rem;
+        }
+
+        .event-day { font-size: 0.67rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--olive-soft); margin-bottom: 0.38rem; }
+
+        .event-time {
+            display: inline-block;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--olive-deep);
+            padding: 0.26rem 1.2rem;
+            border-radius: 999px;
+            background: rgba(184, 161, 113, 0.14);
+            border: 1px solid var(--champagne-line);
+            margin-bottom: 1.18rem;
+        }
+
+        .event-venue { font-weight: 600; font-size: 0.94rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); margin-bottom: 0.3rem; }
+        .event-addr { font-size: 0.84rem; color: var(--ink-mid); max-width: 30ch; margin: 0 auto 1.4rem; line-height: 1.65; }
+
+        .event-global-actions { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; margin-top: 2.4rem; position: relative; z-index: 4; }
+
+        /* =====================================================================
+           7. KISAH CINTA — ALTERNATING ZIG-ZAG PEARL-STRUNG LOVE LETTERS!
+        ===================================================================== */
+        .timeline {
+            position: relative;
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 4;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            background: linear-gradient(180deg, transparent, var(--champagne) 14%, var(--olive-soft) 50%, var(--champagne) 86%, transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            width: calc(50% - 2.35rem);
+            background: linear-gradient(180deg, #fffefa 0%, var(--silk-card) 100%);
+            border: 1px solid var(--champagne-line);
+            border-radius: 22px;
+            padding: 1.8rem 1.85rem;
+            box-shadow:
+                var(--shadow-soft),
+                inset 0 0 0 6px rgba(252, 250, 244, 0.9),
+                inset 0 0 0 7px rgba(184, 161, 113, 0.24);
+        }
+
+        .timeline-item:nth-child(odd) { align-self: flex-start; text-align: right; }
+        .timeline-item:nth-child(even) { align-self: flex-end; text-align: left; }
+
+        .timeline-dot {
+            position: absolute;
+            top: 26px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #ffffff 0%, #ede9df 45%, #a7a398 100%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 10px rgba(30, 40, 22, 0.34), 0 0 0 4px var(--silk-bg);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot { right: calc(-2.35rem - 9px); }
+        .timeline-item:nth-child(even) .timeline-dot { left: calc(-2.35rem - 9px); }
+
+        .story-date {
+            display: inline-block;
+            font-size: 0.63rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--champagne);
+            margin-bottom: 0.32rem;
+        }
+
+        .timeline-item h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.62rem; font-weight: 600; color: var(--olive); margin-bottom: 0.42rem; }
+        .timeline-item p { font-size: 0.87rem; color: var(--ink-mid); }
+
+        /* =====================================================================
+           8. GALERI — DEEP OLIVE COUTURE GALLERY SALON! (DARK CONTRAST BAND #3!)
+        ===================================================================== */
+        .gallery-salon {
+            position: relative;
+            padding: 5.8rem 0 6.2rem;
+            color: var(--silk-card);
+            background:
+                var(--silk-damask),
+                radial-gradient(ellipse 72% 52% at 50% 42%, rgba(164, 182, 130, 0.14) 0%, transparent 68%),
+                linear-gradient(180deg, var(--olive-deep) 0%, var(--olive) 50%, var(--olive-deep) 100%);
+            overflow: hidden;
+        }
+
+        .gallery-salon .kicker { color: var(--champagne-bright); }
+        .gallery-salon .section-head h2 { color: var(--silk-card); }
+        .gallery-salon .section-head .sub { color: rgba(252, 250, 244, 0.78); }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-rows: 226px;
+            gap: 1.15rem;
+            position: relative;
+            z-index: 4;
+        }
+
+        .g-item {
+            padding: 8px;
+            background: linear-gradient(145deg, #fcfaf4, #ece6d8);
+            border: 1px solid rgba(223, 208, 172, 0.55);
+            border-radius: 16px;
+            box-shadow: 0 24px 44px -18px rgba(8, 12, 5, 0.62);
+            cursor: zoom-in;
+            overflow: hidden;
+            transition: transform 0.5s var(--ease), border-color 0.3s;
+        }
+
+        .g-item:nth-child(1) { grid-row: span 2; border-radius: 210px 210px 16px 16px; }
+        .g-item:nth-child(1) img { border-radius: 202px 202px 10px 10px; }
+        .g-item:nth-child(4),
+        .g-item:nth-child(5) { grid-column: span 2; }
+
+        .g-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; transition: transform 0.95s var(--ease); }
+        .g-item:hover { transform: translateY(-5px); border-color: var(--champagne-soft); }
+        .g-item:hover img { transform: scale(1.06); }
+
+        .lb-backdrop { position: fixed; inset: 0; z-index: 99999; background: rgba(16, 22, 11, 0.95); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+        .lb-backdrop.active { opacity: 1; pointer-events: all; }
+        .lb-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 4rem 1rem; }
+        #lb-img { max-width: min(92vw, 900px); max-height: 80vh; object-fit: contain; border: 2px solid var(--champagne-bright); transition: opacity 0.22s, transform 0.35s var(--ease); }
+        .lb-btn { position: fixed; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(223, 208, 172, 0.55); background: rgba(30, 40, 22, 0.78); color: var(--silk-card); display: grid; place-items: center; transition: background 0.25s; }
+        .lb-btn:hover { background: var(--champagne-soft); color: var(--olive-deep); }
+        .lb-close { top: 1.2rem; right: 1.2rem; }
+        .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+        .lb-counter { position: fixed; top: 1.7rem; left: 1.4rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.1rem; color: var(--champagne-soft); letter-spacing: 0.16em; }
+
+        /* =====================================================================
+           9. TANDA KASIH — V-FLAP OLIVE SATIN ENVELOPES & PEARL BROOCH CLASP!
+        ===================================================================== */
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+            gap: 1.75rem;
+            max-width: 840px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 4;
+        }
+
+        .gift-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            padding: 2.3rem 1.85rem;
+            text-align: left;
+            color: var(--silk-card);
+            background:
+                var(--silk-damask),
+                radial-gradient(ellipse 85% 60% at 18% 12%, rgba(164, 182, 130, 0.26) 0%, transparent 56%),
+                linear-gradient(135deg, #3c4d2d 0%, var(--olive) 54%, var(--olive-deep) 100%);
+            border: 1.5px solid rgba(223, 208, 172, 0.56);
+            box-shadow: var(--shadow-deep), inset 0 0 0 6px rgba(20, 27, 14, 0.45), inset 0 0 0 7px rgba(223, 208, 172, 0.24);
+            transition: transform 0.45s var(--ease);
+        }
+
+        /* Couture Satin Envelope Diagonal Flap Line */
+        .gift-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 76px;
+            background: linear-gradient(180deg, rgba(252, 250, 244, 0.08) 0%, transparent 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-bottom: 1px solid rgba(223, 208, 172, 0.18);
+            pointer-events: none;
+        }
+
+        .gift-card::after {
+            content: '';
+            position: absolute;
+            top: -20%; bottom: -20%; left: 0;
+            width: 42%;
+            background: linear-gradient(90deg, transparent, rgba(247, 244, 236, 0.16), transparent);
+            transform: translateX(-160%) skewX(-24deg);
+            animation: silkSheen 8s var(--ease) infinite;
+            pointer-events: none;
+        }
+
+        .gift-card:hover { transform: translateY(-6px); }
+
+        .gift-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; position: relative; z-index: 2; }
+        .gift-bank-pill { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.96); }
+        .gift-bank-logo { height: 22px; width: auto; object-fit: contain; }
+        .gift-brooch-clasp { width: 40px; height: 40px; background: url('assets/olive-pearl-brooch.png') center / contain no-repeat; }
+        .gift-number { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.36rem, 4.4vw, 1.72rem); font-weight: 500; color: var(--champagne-soft); letter-spacing: 0.06em; word-break: break-word; margin-bottom: 0.28rem; position: relative; z-index: 2; }
+        .gift-owner { font-size: 0.84rem; color: rgba(247, 244, 236, 0.8); margin-bottom: 1.45rem; position: relative; z-index: 2; }
+
+        /* =====================================================================
+           10. FAQ & 11. UCAPAN — LETTERPRESS CHANTILLY BRIDAL STATIONERY!
+        ===================================================================== */
+        .faq-list { max-width: 740px; margin: 0 auto; display: grid; gap: 0.95rem; position: relative; z-index: 4; }
+        .faq-list details {
+            background: linear-gradient(180deg, #fffefa 0%, var(--silk-card) 100%);
+            border: 1px solid var(--champagne-line);
+            border-radius: 18px;
+            padding: 1.25rem 1.55rem;
+            box-shadow: var(--shadow-soft);
+            transition: border-color 0.28s;
+        }
+        .faq-list details[open] { border-color: var(--olive-mid); }
+        .faq-list summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.26rem; font-weight: 600; color: var(--olive); }
+        .faq-list summary::-webkit-details-marker { display: none; }
+        .faq-list summary::after { content: '+'; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--champagne-line); background: var(--silk-bg); color: var(--olive); display: grid; place-items: center; font-family: 'Montserrat', sans-serif; font-size: 0.95rem; transition: transform 0.3s var(--ease), background 0.3s, color 0.3s; }
+        .faq-list details[open] summary::after { transform: rotate(45deg); background: var(--olive); border-color: var(--olive); color: var(--champagne-soft); }
+        .faq-list details p { margin-top: 0.8rem; padding-top: 0.8rem; border-top: 1px solid var(--champagne-line); font-size: 0.87rem; color: var(--ink-mid); }
+
+        .ucapan-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 1.7rem; max-width: 920px; margin: 0 auto; position: relative; z-index: 4; }
+        .uc-panel {
+            background: linear-gradient(180deg, #fffefa 0%, var(--silk-card) 100%);
+            border: 1px solid var(--champagne-line);
+            border-radius: 24px;
+            padding: 2.1rem 1.8rem;
+            box-shadow:
+                var(--shadow-soft),
+                inset 0 0 0 7px rgba(252, 250, 244, 0.92),
+                inset 0 0 0 8.5px rgba(184, 161, 113, 0.24);
+        }
+        .uc-panel h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.68rem; font-weight: 600; color: var(--olive); margin-bottom: 0.25rem; }
+        .uc-panel > p { font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+        .field-label { display: block; font-size: 0.67rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--olive); margin-bottom: 0.35rem; }
+        .uc-input { width: 100%; background: var(--silk-bg); border: 1px solid var(--pearl-line); border-radius: 12px; padding: 0.78rem 0.95rem; margin-bottom: 1rem; font: 0.9rem 'Montserrat', sans-serif; color: var(--ink); outline: none; transition: border-color 0.25s; }
+        .uc-input:focus { border-color: var(--olive-mid); }
+        textarea.uc-input { resize: vertical; min-height: 110px; }
+        .attend-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin-bottom: 1rem; }
+        .attend-opts input { position: absolute; opacity: 0; pointer-events: none; }
+        .attend-opts label { cursor: pointer; text-align: center; padding: 0.65rem 0.25rem; border: 1px solid var(--pearl-line); border-radius: 12px; background: var(--silk-bg); color: var(--ink-mid); font-size: 0.74rem; transition: all 0.25s var(--ease); }
+        .attend-opts label i { display: block; margin-bottom: 0.22rem; color: var(--olive-soft); }
+        .attend-opts input:checked + label { background: var(--olive); border-color: var(--olive); color: var(--silk-card); }
+        .attend-opts input:checked + label i { color: var(--champagne-bright); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 1.2rem; }
+        .stat { background: var(--silk-bg); border: 1px solid var(--champagne-line); border-radius: 14px; padding: 0.68rem 0.35rem; text-align: center; }
+        .stat b { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.68rem; font-weight: 600; color: var(--olive); line-height: 1.1; }
+        .stat span { font-size: 0.72rem; color: var(--ink-soft); }
+        .ucapan-list { display: flex; flex-direction: column; gap: 0.75rem; max-height: 410px; overflow-y: auto; padding-right: 4px; }
+        .ucapan-list::-webkit-scrollbar { width: 4px; }
+        .ucapan-list::-webkit-scrollbar-thumb { background: var(--olive-soft); border-radius: 99px; }
+        .wish { display: grid; grid-template-columns: 38px 1fr; gap: 0.8rem; padding: 0.9rem; background: var(--silk-bg); border-radius: 12px; border-left: 3px solid var(--olive-mid); }
+        .wish-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 1.1rem; color: #fff; }
+        .wish-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .wish-name { font-weight: 600; font-size: 0.86rem; color: var(--olive); }
+        .wish-attend { font-size: 0.68rem; padding: 1px 9px; border-radius: 999px; font-weight: 500; }
+        .wish-attend.hadir { background: rgba(44, 57, 33, 0.14); color: var(--olive); }
+        .wish-attend.mungkin { background: rgba(184, 161, 113, 0.24); color: #7a663b; }
+        .wish-attend.tidak { background: rgba(133, 141, 122, 0.2); color: #58624d; }
+        .wish p { margin-top: 0.22rem; font-size: 0.84rem; color: var(--ink-mid); line-height: 1.55; word-break: break-word; }
+        .ucapan-empty { text-align: center; color: var(--ink-soft); font-style: italic; font-size: 0.86rem; padding: 2.2rem 0.5rem; }
+
+        /* =====================================================================
+           12. FOOTER — GRAND ALABASTER, OLIVE SILK & CALLA LILY FINALE!
+        ===================================================================== */
+        footer {
+            position: relative;
+            padding: clamp(7.4rem, 12vw, 9.8rem) 1.4rem 7.8rem;
+            text-align: center;
+            color: var(--ink);
+            background:
+                var(--silk-weave),
+                linear-gradient(180deg, #f3efe4 0%, var(--silk-bg) 48%, #ebe6d9 100%);
+            border-top: 1px solid var(--champagne-line);
+            overflow: hidden;
+        }
+
+        .footer-pearl-top {
+            position: absolute;
+            top: clamp(22px, 4vw, 48px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1100px, 104vw);
+            height: clamp(66px, 9vw, 110px);
+            background: url('assets/pearl-drape.png') center top / contain no-repeat;
+            opacity: 0.92;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .footer-card { position: relative; z-index: 4; max-width: 560px; margin: 0 auto; }
+
+        .footer-portrait-stage { position: relative; width: 232px; margin: 0 auto 1.7rem; }
+
+        .footer-lace-halo {
+            position: absolute;
+            inset: -20px -22px -12px;
+            background: url('assets/chantilly-lace-oval.png') center / contain no-repeat;
+            opacity: 0.72;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .footer-photo {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            aspect-ratio: 4 / 4.7;
+            border-radius: 130px 130px 12px 12px;
+            padding: 8px;
+            background: var(--silk-card);
+            border: 1px solid var(--champagne-line);
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+        }
+
+        .footer-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 122px 122px 6px 6px; }
+
+        .footer-calla {
+            position: absolute;
+            left: -48px;
+            bottom: -18px;
+            width: 128px;
+            aspect-ratio: 640 / 860;
+            background: url('assets/calla-lily-spray.png') center bottom / contain no-repeat;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .footer-thanks { font-family: 'Allura', Georgia, serif; font-size: clamp(3.15rem, 9.5vw, 4.35rem); color: var(--olive); line-height: 1.04; margin-bottom: 0.6rem; }
+        .footer-note { font-size: 0.86rem; color: var(--ink-mid); max-width: 44ch; margin: 0 auto 1.5rem; line-height: 1.78; }
+        .footer-happy-label { font-size: 0.64rem; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; color: var(--olive-soft); margin-bottom: 0.22rem; }
+        .footer-names { font-family: 'Allura', Georgia, serif; font-size: clamp(2.4rem, 7.2vw, 3.2rem); color: var(--olive); line-height: 1.1; }
+        .footer-date { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.32em; color: var(--olive-mid); margin: 0.35rem 0 0.8rem; }
+
+        /* =====================================================================
+           FLOATING DEEP OLIVE SATIN GLASS DOCK
+        ===================================================================== */
+        .dock {
+            position: fixed;
+            left: 50%;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            transform: translate(-50%, 150%);
+            z-index: 10050;
+            display: flex; align-items: center; gap: 5px;
+            padding: 6px 8px; border-radius: 999px;
+            background: rgba(30, 40, 22, 0.92);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(223, 208, 172, 0.42);
+            box-shadow: 0 18px 40px -12px rgba(14, 20, 9, 0.58);
+            transition: transform 0.75s var(--ease);
+        }
+        .dock.show { transform: translate(-50%, 0); }
+        .dock a, .dock button { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: var(--silk-card); display: grid; place-items: center; font-size: 0.88rem; transition: background 0.25s, color 0.25s; }
+        .dock a.active, .dock a:hover { background: var(--champagne-soft); color: var(--olive-deep); }
+        .dock .sep { width: 1px; height: 20px; margin: 0 3px; background: rgba(223, 208, 172, 0.34); }
+        #audioControl.playing i { animation: orbitSpin 4.5s linear infinite; }
+
+        .toast {
+            position: fixed; left: 50%; top: 22px; transform: translate(-50%, -28px);
+            z-index: 100001; background: var(--olive-deep); color: var(--silk-card);
+            border: 1px solid var(--champagne-bright); border-radius: 999px;
+            padding: 0.62rem 1.35rem; font-size: 0.8rem;
+            box-shadow: 0 14px 30px rgba(14, 20, 9, 0.48);
+            opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.35s var(--ease);
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* =====================================================================
+           RESPONSIVE
+        ===================================================================== */
+        @media (max-width: 860px) {
+            .section { padding: 4.8rem 0; }
+            .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 2.2rem; }
+            .hero-copy { text-align: center; }
+            .hero-poem { margin-left: auto; margin-right: auto; }
+            .pavilion-grid { grid-template-columns: 1fr; max-width: 390px; gap: 1.6rem; }
+            .person:nth-child(3) { margin-top: 0; }
+            .pavilion-amp { margin: 0 auto; }
+            .event-list { grid-template-columns: 1fr; max-width: 440px; gap: 2.4rem; }
+            .timeline::before { left: 16px; transform: none; }
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                width: calc(100% - 42px);
+                align-self: flex-end;
+                text-align: left;
+            }
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: -35px;
+                right: auto;
+            }
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 192px; }
+            .g-item:nth-child(1) { grid-row: span 2; }
+            .g-item:nth-child(4),
+            .g-item:nth-child(5) { grid-column: span 1; }
+            .g-item:nth-child(6) { grid-column: span 2; }
+            .ucapan-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .hero { padding-top: 5.8rem; }
+            .hero-calla { left: -24px; bottom: -16px; width: 122px; }
+            .person-calla { width: 82px; bottom: 118px; }
+            .person-calla.left { left: -14px; }
+            .person-calla.right { right: -14px; }
+            #countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 310px; gap: 1rem; }
+            .silk-sanctuary { padding: 5.4rem 0 5.4rem; }
+            .uc-panel { padding: 1.65rem 1.25rem; }
+            .footer-calla { left: -30px; width: 108px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* ================= INVITAA.ID BRAND WATERMARK ================= */
+        #invitaa-watermark {
+            position: relative !important; z-index: 6 !important;
+            margin: 1.6rem auto 0 !important; padding: 1.2rem 0 0 !important;
+            display: flex !important; flex-direction: column !important; align-items: center !important;
+            justify-content: center !important; gap: 0.55rem !important; text-align: center !important;
+            max-width: 300px !important; font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        }
+        #invitaa-watermark.invitaa-wm-light::before {
+            content: "" !important; display: block !important; width: 44px !important; height: 1px !important;
+            margin-bottom: 0.35rem !important; background: linear-gradient(90deg, transparent, rgba(74, 91, 56, 0.44), transparent) !important;
+        }
+        #invitaa-watermark.invitaa-wm-light .inv-wm-label {
+            margin: 0 !important; padding: 0 !important; font-size: 9px !important; font-weight: 600 !important;
+            letter-spacing: 0.24em !important; text-transform: uppercase !important; color: rgba(44, 57, 33, 0.62) !important;
+        }
+        #invitaa-watermark.invitaa-wm-light .inv-wm-link {
+            display: inline-flex !important; align-items: center !important; justify-content: center !important;
+            padding: 7px 16px !important; border-radius: 999px !important; text-decoration: none !important;
+            background: rgba(30, 40, 22, 0.94) !important; border: 1px solid rgba(184, 161, 113, 0.48) !important;
+            opacity: 0.96 !important; transition: transform 0.25s ease, opacity 0.25s ease !important;
+        }
+        #invitaa-watermark.invitaa-wm-light .inv-wm-link:hover { opacity: 1 !important; transform: translateY(-1px) !important; }
+        #invitaa-watermark .inv-wm-logo { display: block !important; height: 22px !important; width: auto !important; object-fit: contain !important; }
+        #invitaa-watermark.invitaa-wm-light .inv-wm-sub { margin: 0 !important; padding: 0 !important; font-size: 10px !important; letter-spacing: 0.08em !important; color: rgba(44, 57, 33, 0.56) !important; }
+    </style>
+</head>
+
+<body class="locked">
+
+    <canvas id="sutra-canvas" aria-hidden="true"></canvas>
+
+    <audio src="../../asset/audio/bs.mp3" id="myAudio" loop preload="metadata"></audio>
+    <div class="progress-bar" id="progress"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ================= 1. COVER — HAUTE COUTURE SILK & BROOCH PORTAL ================= -->
+    <div id="cover">
+        <div class="cover-upper">
+            <div class="silk-corner tl" aria-hidden="true"></div>
+            <div class="silk-corner tr" aria-hidden="true"></div>
+            <div class="cover-pearl-top" aria-hidden="true"></div>
+
+            <div class="cover-lace-stage">
+                <div class="cover-brooch" aria-hidden="true"></div>
+                <div class="cover-calla-flank" aria-hidden="true"></div>
+                <div class="cover-script">Save the Date</div>
+                <div class="cover-names">Unnamed &amp; Unnamed</div>
+                <p class="cover-date-line">Sabtu, 14 Juni 2026</p>
+            </div>
+        </div>
+
+        <div class="cover-lower">
+            <div class="cover-silk-bridge" aria-hidden="true"></div>
+            <div class="cover-guest-plaque">
+                <small>Kepada Yth.</small>
+                <span id="guest-name">Bapak / Ibu / Saudara/i</span>
+            </div>
+
+            <button type="button" class="btn-ivory-ghost" id="btn-open" onclick="openInvitation()">
+                <i class="far fa-envelope-open"></i>
+                <span>Buka Undangan</span>
+            </button>
+            <p class="cover-hint">Ketuk untuk membuka undangan</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- ================= 2. HERO — VOGUE BRIDAL LOOKBOOK ================= -->
+        <header class="hero" id="home">
+            <div class="silk-corner tl" aria-hidden="true"></div>
+            <div class="silk-corner tr" aria-hidden="true"></div>
+            <div class="hero-pearl-top" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="hero-grid rv">
+                    <div class="hero-portrait-stage">
+                        <div class="hero-lace-halo" aria-hidden="true"></div>
+                        <div class="hero-brooch-apex" aria-hidden="true"></div>
+                        <div class="hero-photo">
+                            <img src="../../asset/img/pre3.jpeg" alt="Unnamed &amp; Unnamed">
+                        </div>
+                        <div class="hero-calla" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="hero-copy">
+                        <div class="hero-script">The Wedding Of</div>
+                        <h1 class="hero-names">Unnamed &amp; Unnamed</h1>
+                        <p class="hero-date">
+                            <span>Sabtu</span><span>·</span><b>14.06.2026</b>
+                        </p>
+                        <p class="hero-poem">
+                            Sebagaimana sutra yang menenun kelembutan dan mutiara yang terangkai utuh, dua hati bersatu dalam janji suci sepanjang masa.
+                        </p>
+                        <a class="btn-olive" id="btn-calendar-hero" href="#acara" target="_blank" rel="noopener">
+                            <i class="far fa-calendar-plus"></i>
+                            <span>Simpan Tanggal</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="olive-garland rv" aria-hidden="true"></div>
+            </div>
+        </header>
+
+        <!-- Seamless Silk Arch Into Deep Olive Charmeuse Ayat Sanctuary -->
+        <div class="silk-wave into-dark" aria-hidden="true">
+            <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+                <path d="M0,44 C420,4 1020,4 1440,44 Z" fill="#1e2816" />
+                <path d="M0,42 C420,4 1020,4 1440,42" fill="none" stroke="#dfd0ac" stroke-width="1.4" opacity="0.7" />
+            </svg>
+        </div>
+
+        <!-- ================= 3. AYAT — DEEP OLIVE CHARMEUSE SILK SANCTUARY ================= -->
+        <section class="ayat-sanctuary" id="ayat">
+            <div class="container narrow rv">
+                <div class="ayat-pearl-swag" aria-hidden="true"></div>
+                <div class="ayat-card">
+                    <div class="brooch-pin" aria-hidden="true"></div>
+                    <p class="arabic">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+                    <div class="olive-garland" aria-hidden="true"></div>
+                    <p class="ayat-quote">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+                    <p class="ayat-src">Q.S. Ar-Rum : 21</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seamless Silk Arch Out Of Ayat Sanctuary -->
+        <div class="silk-wave out-dark" aria-hidden="true">
+            <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+                <path d="M0,0 C420,40 1020,40 1440,0 Z" fill="#1e2816" />
+                <path d="M0,2 C420,40 1020,40 1440,2" fill="none" stroke="#dfd0ac" stroke-width="1.4" opacity="0.7" />
+            </svg>
+        </div>
+
+        <!-- ================= 4. SANG MEMPELAI — SCULPTED ARCHED BRIDAL PAVILIONS ================= -->
+        <section class="section" id="mempelai">
+            <div class="lace-corner tl" aria-hidden="true"></div>
+            <div class="lace-corner br" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="salam-wrap rv">
+                    <span class="kicker">Bride &amp; Groom</span>
+                    <div class="salam">Mempelai</div>
+                    <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri hari bahagia putra-putri kami:</p>
+                    <div class="olive-garland" aria-hidden="true"></div>
+                </div>
+
+                <div class="pavilion-grid">
+                    <article class="person rv">
+                        <div class="person-lace-crown" aria-hidden="true"></div>
+                        <div class="person-photo">
+                            <img src="../../asset/img/crop1.jpeg" alt="Unnamed (Mempelai Wanita)">
+                        </div>
+                        <div class="person-calla left" aria-hidden="true"></div>
+                        <span class="person-role">Mempelai Wanita</span>
+                        <h3 class="person-name">Unnamed (Mempelai Wanita)</h3>
+                        <p>Info orang tua mempelai wanita belum diisi</p>
+                    </article>
+
+                    <div class="pavilion-amp rv" aria-hidden="true">&amp;</div>
+
+                    <article class="person rv">
+                        <div class="person-lace-crown" aria-hidden="true"></div>
+                        <div class="person-photo">
+                            <img src="../../asset/img/crop2.jpeg" alt="Unnamed (Mempelai Pria)">
+                        </div>
+                        <div class="person-calla right" aria-hidden="true"></div>
+                        <span class="person-role">Mempelai Pria</span>
+                        <h3 class="person-name">Unnamed (Mempelai Pria)</h3>
+                        <p>Info orang tua mempelai pria belum diisi</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seamless Silk Arch Into Deep Olive Save The Date Pavilion -->
+        <div class="silk-wave into-dark" aria-hidden="true">
+            <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+                <path d="M0,44 C420,4 1020,4 1440,44 Z" fill="#1e2816" />
+                <path d="M0,42 C420,4 1020,4 1440,42" fill="none" stroke="#dfd0ac" stroke-width="1.4" opacity="0.7" />
+            </svg>
+        </div>
+
+        <!-- ================= 5. SAVE THE DATE — OLIVE CHARMEUSE & PEARL DOMES ================= -->
+        <section class="silk-sanctuary" id="countdown-section">
+            <div class="silk-corner tl" aria-hidden="true"></div>
+            <div class="silk-corner br" aria-hidden="true"></div>
+
+            <div class="container rv">
+                <div class="sanctuary-pearl-top" aria-hidden="true"></div>
+                <div class="section-head" style="margin-bottom:1.9rem;">
+                    <span class="kicker">Menuju Hari Bahagia</span>
+                    <h2>Save the Date</h2>
+                    <p class="sub">Menghitung setiap langkah menuju momen istimewa yang kami nantikan bersama keluarga dan sahabat tercinta.</p>
+                </div>
+
+                <div class="silk-date-pill">
+                    <i class="far fa-calendar"></i>
+                    <span class="cover-date-line">Sabtu, 14 Juni 2026</span>
+                </div>
+
+                <div id="countdown">
+                    <div class="cd-dome">
+                        <div class="cd-num" id="cd-days">00</div>
+                        <div class="cd-label">Hari</div>
+                    </div>
+                    <div class="cd-dome">
+                        <div class="cd-num" id="cd-hours">00</div>
+                        <div class="cd-label">Jam</div>
+                    </div>
+                    <div class="cd-dome">
+                        <div class="cd-num" id="cd-min">00</div>
+                        <div class="cd-label">Menit</div>
+                    </div>
+                    <div class="cd-dome">
+                        <div class="cd-num" id="cd-sec">00</div>
+                        <div class="cd-label">Detik</div>
+                    </div>
+                </div>
+
+                <div class="silk-actions">
+                    <a class="btn-champagne" id="btn-calendar-cd" href="#acara" target="_blank" rel="noopener">
+                        <i class="far fa-calendar-check"></i>
+                        <span>Simpan ke Kalender</span>
+                    </a>
+                    <a class="btn-ivory-ghost" href="#acara">
+                        <i class="far fa-clock"></i>
+                        <span>Lihat Acara</span>
+                    </a>
+                </div>
+
+                <div class="olive-garland" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- Seamless Silk Arch Out Of Save The Date -->
+        <div class="silk-wave out-dark" aria-hidden="true">
+            <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+                <path d="M0,0 C420,40 1020,40 1440,0 Z" fill="#1e2816" />
+                <path d="M0,2 C420,40 1020,40 1440,2" fill="none" stroke="#dfd0ac" stroke-width="1.4" opacity="0.7" />
+            </svg>
+        </div>
+
+        <!-- ================= 6. RANGKAIAN ACARA — LETTERPRESS CHANTILLY STATIONERY ================= -->
+        <section class="section" id="acara">
+            <div class="lace-corner tr" aria-hidden="true"></div>
+            <div class="lace-corner bl" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="section-head rv" style="margin-bottom:1.8rem;">
+                    <span class="kicker">Wedding Events</span>
+                    <h2>Tempat Acara</h2>
+                    <p class="sub">Sabtu, 14 Juni 2026</p>
+                    <div class="olive-garland" aria-hidden="true"></div>
+                </div>
+
+                <div class="lace-crest-stage rv" aria-hidden="true">
+                    <div class="lace-inner-disc">
+                        <i class="fas fa-leaf"></i>
+                        <span>Sakral &amp; Hangat</span>
+                        <small>Akad · Resepsi</small>
+                    </div>
+                </div>
+
+                <div class="event-list rv">
+                    <div class="event-card">
+                        <div class="event-brooch" aria-hidden="true"></div>
+                        <h4>Akad Nikah</h4>
+                        <div class="event-day">Sabtu, 14 Juni 2026</div>
+                        <span class="event-time">08:00 WIB — 10:00 WIB</span>
+                        <div class="event-venue">Lokasi Akad</div>
+                        <p class="event-addr">Lokasi acara belum diisi</p>
+                        <a href="#acara" target="_blank" rel="noopener" class="btn-outline">
+                            <i class="fas fa-location-dot"></i>
+                            <span>Buka Peta</span>
+                        </a>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-brooch" aria-hidden="true"></div>
+                        <h4>Resepsi</h4>
+                        <div class="event-day">Sabtu, 14 Juni 2026</div>
+                        <span class="event-time">11:00 WIB — Selesai</span>
+                        <div class="event-venue">Lokasi Resepsi</div>
+                        <p class="event-addr">Lokasi acara belum diisi</p>
+                        <a href="#acara" target="_blank" rel="noopener" class="btn-outline">
+                            <i class="fas fa-location-dot"></i>
+                            <span>Buka Peta</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="event-global-actions rv">
+                    <a id="btn-maps" href="#acara" target="_blank" rel="noopener" class="btn-olive">
+                        <i class="fas fa-map-location-dot"></i>
+                        <span>Petunjuk Lokasi</span>
+                    </a>
+                    <a id="btn-calendar" href="#acara" target="_blank" rel="noopener" class="btn-outline">
+                        <i class="far fa-calendar-plus"></i>
+                        <span>Simpan Kalender</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. KISAH CINTA — ZIG-ZAG PEARL-STRUNG LOVE LETTERS ================= -->
+        <section class="section" id="story" style="padding-top:2.2rem;">
+            <div class="lace-corner tl" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Our Love Story</span>
+                    <h2>Kisah Cinta</h2>
+                    <p class="sub">Untaian perjalanan yang mempertemukan dua jiwa dalam keteduhan.</p>
+                    <div class="olive-garland" aria-hidden="true"></div>
+                </div>
+
+                <div class="timeline rv">
+                    <div class="timeline-item">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <span class="story-date">Bab 01</span>
+                        <h4>Awal Pertemuan</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <span class="story-date">Bab 02</span>
+                        <h4>Merajut Kasih</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" aria-hidden="true"></div>
+                        <span class="story-date">Bab 03</span>
+                        <h4>Menuju Pelaminan</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seamless Silk Arch Into Deep Olive Couture Gallery Salon -->
+        <div class="silk-wave into-dark" aria-hidden="true">
+            <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+                <path d="M0,44 C420,4 1020,4 1440,44 Z" fill="#1e2816" />
+                <path d="M0,42 C420,4 1020,4 1440,42" fill="none" stroke="#dfd0ac" stroke-width="1.4" opacity="0.7" />
+            </svg>
+        </div>
+
+        <!-- ================= 8. GALERI — DEEP OLIVE COUTURE GALLERY SALON ================= -->
+        <section class="gallery-salon" id="galeri">
+            <div class="silk-corner tr" aria-hidden="true"></div>
+            <div class="silk-corner bl" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Our Moments</span>
+                    <h2>Galeri Kenangan</h2>
+                    <p class="sub">Potret keteduhan dan kebahagiaan yang kami abadikan bersama.</p>
+                    <div class="olive-garland" aria-hidden="true"></div>
+                </div>
+
+                <div id="gallery" class="gallery-grid rv">
+                    <div class="g-item" onclick="openLb(0)"><img src="../../asset/img/pre1.jpeg" alt="Galeri 1" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(1)"><img src="../../asset/img/pre3.jpeg" alt="Galeri 2" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(2)"><img src="../../asset/img/pre6.jpeg" alt="Galeri 3" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(3)"><img src="../../asset/img/pre8.jpeg" alt="Galeri 4" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(4)"><img src="../../asset/img/pre2.jpeg" alt="Galeri 5" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(5)"><img src="../../asset/img/pre4.jpeg" alt="Galeri 6" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seamless Silk Arch Out Of Gallery Salon -->
+        <div class="silk-wave out-dark" aria-hidden="true">
+            <svg viewBox="0 0 1440 44" preserveAspectRatio="none">
+                <path d="M0,0 C420,40 1020,40 1440,0 Z" fill="#1e2816" />
+                <path d="M0,2 C420,40 1020,40 1440,2" fill="none" stroke="#dfd0ac" stroke-width="1.4" opacity="0.7" />
+            </svg>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lb-backdrop" id="lb-backdrop" onclick="closeLbOutside(event)">
+            <div class="lb-inner"><img id="lb-img" src="" alt="Foto Galeri"></div>
+            <span class="lb-counter" id="lb-counter">01 / 06</span>
+            <button type="button" class="lb-btn lb-close" onclick="closeLb()" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
+            <button type="button" class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Berikutnya"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- ================= 9. TANDA KASIH — V-FLAP OLIVE SATIN ENVELOPES ================= -->
+        <section class="section" id="gift">
+            <div class="lace-corner tr" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Wedding Gift</span>
+                    <h2>Tanda Kasih</h2>
+                    <p class="sub">Doa restu Anda merupakan karunia terindah bagi kami. Jika berkenan mengirimkan tanda kasih, dapat melalui:</p>
+                    <div class="olive-garland" aria-hidden="true"></div>
+                </div>
+
+                <div class="gift-grid rv">
+                    <div class="gift-card">
+                        <div class="gift-top">
+                            <span class="gift-bank-pill"><img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA"></span>
+                            <span class="gift-brooch-clasp" aria-hidden="true"></span>
+                        </div>
+                        <div class="gift-number">Nomor rekening belum diisi</div>
+                        <p class="gift-owner">a.n. Unnamed (Mempelai Wanita)</p>
+                        <button type="button" class="btn-ivory-ghost" onclick="copyText('Nomor rekening belum diisi', this)">
+                            <i class="far fa-copy"></i>
+                            <span>Salin Rekening</span>
+                        </button>
+                    </div>
+
+                    <div class="gift-card">
+                        <div class="gift-top">
+                            <span class="gift-bank-pill"><img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA"></span>
+                            <span class="gift-brooch-clasp" aria-hidden="true"></span>
+                        </div>
+                        <div class="gift-number">Nomor rekening belum diisi</div>
+                        <p class="gift-owner">a.n. Unnamed (Mempelai Pria)</p>
+                        <button type="button" class="btn-ivory-ghost" onclick="copyText('Nomor rekening belum diisi', this)">
+                            <i class="far fa-copy"></i>
+                            <span>Salin Rekening</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 10. FAQ ================= -->
+        <section class="section" id="faq" style="padding-top:2rem;">
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Good To Know</span>
+                    <h2>Informasi <span>Tambahan</span></h2>
+                    <p class="sub">Panduan singkat demi kelancaran dan kenyamanan bersama.</p>
+                    <div class="olive-garland" aria-hidden="true"></div>
+                </div>
+
+                <div class="faq-list rv">
+                    <details name="faq">
+                        <summary id="faq-1">Apakah tersedia area parkir?</summary>
+                        <p>Ya, tersedia area parkir luas untuk kendaraan roda dua maupun roda empat di lokasi acara.</p>
+                    </details>
+                    <details name="faq">
+                        <summary id="faq-2">Apakah ada rekomendasi busana?</summary>
+                        <p>Kami menyarankan busana bernuansa olive sage, ivory, champagne pearl, atau warna alam lembut.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 11. UCAPAN & DOA — LETTERPRESS STATIONERY ================= -->
+        <section class="section" id="ucapan">
+            <div class="lace-corner bl" aria-hidden="true"></div>
+            <div class="lace-corner br" aria-hidden="true"></div>
+
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Wishes &amp; RSVP</span>
+                    <h2>Ucapan &amp; Doa</h2>
+                    <p class="sub">Titipkan doa terbaik dan konfirmasi kehadiran Anda.</p>
+                    <div class="olive-garland" aria-hidden="true"></div>
+                </div>
+
+                <div class="ucapan-grid">
+                    <div class="uc-panel rv">
+                        <h3>Kirim Ucapan</h3>
+                        <p>Sampaikan doa tulus sekaligus konfirmasi kehadiranmu.</p>
+                        <label class="field-label" for="uc-name">Nama</label>
+                        <input type="text" class="uc-input" id="uc-name" placeholder="Nama lengkap Anda..." maxlength="60">
+                        <span class="field-label">Kehadiran</span>
+                        <div class="attend-opts">
+                            <input type="radio" name="attend" id="att-hadir" value="hadir"><label for="att-hadir"><i class="fas fa-check"></i>Hadir</label>
+                            <input type="radio" name="attend" id="att-mungkin" value="mungkin"><label for="att-mungkin"><i class="fas fa-question"></i>Mungkin</label>
+                            <input type="radio" name="attend" id="att-tidak" value="tidak"><label for="att-tidak"><i class="fas fa-xmark"></i>Tidak</label>
+                        </div>
+                        <label class="field-label" for="uc-msg">Ucapan</label>
+                        <textarea class="uc-input" id="uc-msg" placeholder="Tulis doa dan ucapan terbaikmu..." maxlength="350"></textarea>
+                        <button type="button" class="btn-olive" id="btn-kirim" onclick="kirimUcapan()" style="width:100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Kirim Ucapan</span>
+                        </button>
+                    </div>
+
+                    <div class="uc-panel rv">
+                        <h3>Ucapan Tamu</h3>
+                        <p>Doa-doa indah dari keluarga dan sahabat terkasih.</p>
+                        <div class="stats">
+                            <div class="stat"><b id="st-hadir">0</b><span>Hadir</span></div>
+                            <div class="stat"><b id="st-mungkin">0</b><span>Mungkin</span></div>
+                            <div class="stat"><b id="st-tidak">0</b><span>Tidak</span></div>
+                        </div>
+                        <div class="ucapan-list" id="ucapan-list">
+                            <div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Jadilah yang pertama!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= 12. FOOTER — GRAND ALABASTER, SILK & CALLA FINALE ================= -->
+    <footer>
+        <div class="silk-corner tl" aria-hidden="true"></div>
+        <div class="silk-corner tr" aria-hidden="true"></div>
+        <div class="footer-pearl-top" aria-hidden="true"></div>
+
+        <div class="footer-card rv">
+            <div class="footer-portrait-stage">
+                <div class="footer-lace-halo" aria-hidden="true"></div>
+                <div class="footer-photo">
+                    <img src="../../asset/img/pre5.jpeg" alt="Unnamed &amp; Unnamed">
+                </div>
+                <div class="footer-calla" aria-hidden="true"></div>
+            </div>
+
+            <div class="footer-thanks">Terima Kasih</div>
+            <p class="footer-note">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+            </p>
+            <div class="footer-happy-label">Kami Yang Berbahagia</div>
+            <div class="footer-names">Unnamed &amp; Unnamed</div>
+            <div class="footer-date">14 · 06 · 2026</div>
+            <div class="olive-garland" aria-hidden="true"></div>
+
+            <div id="invitaa-watermark" class="invitaa-wm-light">
+                <span class="inv-wm-label">Crafted with &#9829; by</span>
+                <a class="inv-wm-link" href="https://invitaa.id" target="_blank" rel="noopener noreferrer" aria-label="Invitaa.id — Undangan Pernikahan Digital">
+                    <img class="inv-wm-logo" src="../../brand/invitaa-logo-gold.png" alt="Invitaa.id" loading="lazy" />
+                </a>
+                <span class="inv-wm-sub">Undangan Pernikahan Digital</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Olive Satin Glass Dock -->
+    <nav class="dock" id="dock" aria-label="Navigasi Undangan">
+        <a href="#home" data-target="home" class="active" aria-label="Beranda"><i class="fas fa-house"></i></a>
+        <a href="#mempelai" data-target="mempelai" aria-label="Mempelai"><i class="fas fa-heart"></i></a>
+        <a href="#acara" data-target="acara" aria-label="Acara"><i class="far fa-calendar"></i></a>
+        <a href="#galeri" data-target="galeri" aria-label="Galeri"><i class="far fa-images"></i></a>
+        <a href="#ucapan" data-target="ucapan" aria-label="Ucapan"><i class="far fa-comment-dots"></i></a>
+        <span class="sep"></span>
+        <button type="button" id="audioControl" onclick="toggleAudio()" aria-label="Putar / jeda musik"><i class="fas fa-compact-disc"></i></button>
+    </nav>
+
+    <script>
+        var CONFIG = {
+            couple: 'Unnamed & Unnamed',
+            eventStart: '2026-06-14T08:00:00+07:00',
+            eventEnd: '2026-06-14T14:00:00+07:00',
+            location: 'Lokasi acara belum diisi',
+            apiUrl: '',
+            audioStart: 0,
+            gallery: [
+                '../../asset/img/pre1.jpeg',
+                '../../asset/img/pre3.jpeg',
+                '../../asset/img/pre6.jpeg',
+                '../../asset/img/pre8.jpeg',
+                '../../asset/img/pre2.jpeg',
+                '../../asset/img/pre4.jpeg'
+            ]
+        };
+        const $ = id => document.getElementById(id);
+
+        /* Subtle Luminous Micro-Pearls & Champagne Shimmer Canvas */
+        (function initSutraAtmosphere() {
+            const canvas = $('sutra-canvas');
+            if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const pearlImg = new Image();
+            pearlImg.src = 'assets/pearl-petal.png';
+
+            let w = 0, h = 0, dpr = 1;
+            const isMobile = window.innerWidth < 600;
+            const PEARLS = isMobile ? 7 : 12;
+            const MOTES = isMobile ? 16 : 26;
+            const items = [];
+
+            function resize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                w = window.innerWidth;
+                h = window.innerHeight;
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+
+            for (let i = 0; i < PEARLS; i++) {
+                items.push({
+                    kind: 'pearl',
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    size: 7 + Math.random() * 7,
+                    vy: -(0.12 + Math.random() * 0.2),
+                    vx: (Math.random() - 0.5) * 0.14,
+                    phase: Math.random() * Math.PI * 2,
+                    sway: 0.18 + Math.random() * 0.24,
+                    alpha: 0.24 + Math.random() * 0.28
+                });
+            }
+            for (let i = 0; i < MOTES; i++) {
+                items.push({
+                    kind: 'mote',
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: 1.0 + Math.random() * 1.8,
+                    vy: -(0.06 + Math.random() * 0.12),
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.01 + Math.random() * 0.014
+                });
+            }
+
+            function draw() {
+                if (!document.hidden) {
+                    ctx.clearRect(0, 0, w, h);
+                    for (let i = 0; i < items.length; i++) {
+                        const p = items[i];
+                        if (p.kind === 'pearl') {
+                            p.phase += 0.012;
+                            p.y += p.vy;
+                            p.x += p.vx + Math.sin(p.phase) * p.sway;
+                            if (p.y < -18) { p.y = h + 16; p.x = Math.random() * w; }
+                            if (p.x > w + 18) p.x = -16;
+                            if (p.x < -18) p.x = w + 16;
+                            if (pearlImg.complete && pearlImg.naturalWidth > 0) {
+                                ctx.save();
+                                ctx.globalAlpha = p.alpha;
+                                ctx.drawImage(pearlImg, p.x - p.size * 0.5, p.y - p.size * 0.5, p.size, p.size);
+                                ctx.restore();
+                            }
+                        } else {
+                            p.phase += p.speed;
+                            p.y += p.vy;
+                            p.x += Math.sin(p.phase) * 0.12;
+                            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                            const a = 0.12 + 0.34 * (0.5 + 0.5 * Math.sin(p.phase * 1.3));
+                            ctx.fillStyle = `rgba(184, 161, 113, ${a.toFixed(2)})`;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            requestAnimationFrame(draw);
+        })();
+
+        const toName = new URLSearchParams(location.search).get('to');
+        if (toName && $('guest-name')) $('guest-name').textContent = toName;
+
+        (function () {
+            const fmt = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+            const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+                + '&text=' + encodeURIComponent('Pernikahan ' + CONFIG.couple)
+                + '&dates=' + fmt(CONFIG.eventStart) + '/' + fmt(CONFIG.eventEnd)
+                + '&details=' + encodeURIComponent('Akad Nikah & Resepsi Pernikahan')
+                + '&location=' + encodeURIComponent(CONFIG.location);
+            ['btn-calendar', 'btn-calendar-hero', 'btn-calendar-cd'].forEach(id => {
+                const el = $(id);
+                if (el) el.href = url;
+            });
+        })();
+
+        const rvIo = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); rvIo.unobserve(e.target); }
+        }), { threshold: 0.08 });
+        document.querySelectorAll('.rv').forEach(el => rvIo.observe(el));
+
+        let isPlaying = false, opened = false;
+        function openInvitation() {
+            if (opened) return;
+            opened = true;
+            const audio = $('myAudio');
+            if (audio) {
+                audio.currentTime = CONFIG.audioStart || 0;
+                audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+            }
+            $('cover').classList.add('gone');
+            document.body.classList.remove('locked');
+            window.scrollTo(0, 0);
+            $('dock').classList.add('show');
+            document.querySelectorAll('#home .rv, #ayat .rv').forEach(el => el.classList.add('in'));
+        }
+
+        function setPlaying(s) {
+            isPlaying = s;
+            const c = $('audioControl');
+            if (!c) return;
+            c.classList.toggle('playing', s);
+            c.innerHTML = s ? '<i class="fas fa-compact-disc"></i>' : '<i class="fas fa-volume-xmark"></i>';
+        }
+
+        function toggleAudio() {
+            const a = $('myAudio');
+            if (!a) return;
+            if (isPlaying) { a.pause(); setPlaying(false); }
+            else { a.play().then(() => setPlaying(true)).catch(() => { }); }
+        }
+
+        addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - innerHeight;
+            $('progress').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+        }, { passive: true });
+
+        const dockLinks = document.querySelectorAll('.dock a');
+        const spyIo = new IntersectionObserver(es => es.forEach(en => {
+            if (en.isIntersecting) dockLinks.forEach(a => a.classList.toggle('active', a.dataset.target === en.target.id));
+        }), { rootMargin: '-45% 0px -50% 0px' });
+        dockLinks.forEach(a => { const s = $(a.dataset.target); if (s) spyIo.observe(s); });
+
+        /* Lightbox */
+        let lbCurrent = 0;
+        const lbEl = $('lb-backdrop');
+        function getGalleryUrls() {
+            const imgs = Array.from(document.querySelectorAll('#gallery .g-item img'));
+            return imgs.length ? imgs.map(i => i.src) : CONFIG.gallery;
+        }
+        function openLb(i) { lbCurrent = i; lbEl.classList.add('active'); document.body.style.overflow = 'hidden'; updateLb(true); }
+        function closeLb() { lbEl.classList.remove('active'); document.body.style.overflow = ''; }
+        function closeLbOutside(e) { if (e.target === lbEl || e.target.classList.contains('lb-inner')) closeLb(); }
+        function lbNav(d) { const u = getGalleryUrls(); lbCurrent = (lbCurrent + d + u.length) % u.length; updateLb(false); }
+        function updateLb(instant) {
+            const u = getGalleryUrls();
+            const img = $('lb-img');
+            if (!instant) { img.style.opacity = '0'; img.style.transform = 'scale(0.97)'; }
+            setTimeout(() => { img.src = u[lbCurrent] || ''; img.style.opacity = '1'; img.style.transform = 'scale(1)'; }, instant ? 0 : 180);
+            $('lb-counter').textContent = String(lbCurrent + 1).padStart(2, '0') + ' / ' + String(u.length).padStart(2, '0');
+        }
+        document.addEventListener('keydown', e => {
+            if (!lbEl.classList.contains('active')) return;
+            if (e.key === 'ArrowRight') lbNav(1);
+            if (e.key === 'ArrowLeft') lbNav(-1);
+            if (e.key === 'Escape') closeLb();
+        });
+
+        /* Toast & Copy */
+        function showToast(msg) {
+            const t = $('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+        }
+        function copyText(text, btn) {
+            const numEl = btn && btn.closest('.gift-card') && btn.closest('.gift-card').querySelector('.gift-number');
+            const val = (numEl && numEl.textContent.trim()) || text;
+            const done = () => {
+                showToast('Nomor rekening berhasil disalin');
+                if (btn) {
+                    const orig = btn.innerHTML;
+                    btn.classList.add('copied');
+                    btn.innerHTML = '<i class="fas fa-check"></i><span>Tersalin</span>';
+                    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 2000);
+                }
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(val).then(done);
+            else {
+                const ta = document.createElement('textarea');
+                ta.value = val; ta.style.cssText = 'position:fixed;opacity:0';
+                document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); ta.remove(); done();
+            }
+        }
+
+        /* Ucapan & RSVP */
+        const AVATAR_COLORS = ['#2c3921', '#4a5b38', '#7b8a68', '#b8a171', '#1e2816', '#58624c'];
+        const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        function renderUcapan(data) {
+            const list = $('ucapan-list');
+            const count = { hadir: 0, mungkin: 0, tidak: 0 };
+            if (!Array.isArray(data) || !data.length) {
+                list.innerHTML = '<div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Jadilah yang pertama!</div>';
+            } else {
+                list.innerHTML = '';
+                data.forEach(u => {
+                    const key = u.kehadiran === 'hadir' ? 'hadir' : u.kehadiran === 'mungkin' ? 'mungkin' : 'tidak';
+                    count[key]++;
+                    const label = key === 'hadir' ? 'Hadir' : key === 'mungkin' ? 'Mungkin' : 'Tidak Hadir';
+                    const init = (String(u.nama || '?').trim()[0] || '?').toUpperCase();
+                    const color = AVATAR_COLORS[init.charCodeAt(0) % AVATAR_COLORS.length];
+                    const el = document.createElement('div');
+                    el.className = 'wish';
+                    el.innerHTML = '<div class="wish-avatar" style="background:' + color + '">' + escHtml(init) + '</div>'
+                        + '<div><div class="wish-head"><span class="wish-name">' + escHtml(u.nama) + '</span>'
+                        + '<span class="wish-attend ' + key + '">' + label + '</span></div>'
+                        + '<p>' + escHtml(u.pesan) + '</p></div>';
+                    list.appendChild(el);
+                });
+            }
+            $('st-hadir').textContent = count.hadir;
+            $('st-mungkin').textContent = count.mungkin;
+            $('st-tidak').textContent = count.tidak;
+        }
+        async function fetchUcapan() {
+            try {
+                if (!CONFIG.apiUrl) { renderUcapan(JSON.parse(localStorage.getItem('ucapan_sutra_zaitun') || '[]')); return; }
+                renderUcapan(await (await fetch(CONFIG.apiUrl)).json());
+            } catch (_) { renderUcapan([]); }
+        }
+        async function kirimUcapan() {
+            const name = $('uc-name').value.trim();
+            const att = document.querySelector('input[name="attend"]:checked');
+            const msg = $('uc-msg').value.trim();
+            if (!name) return showToast('Mohon isi nama kamu dulu ya');
+            if (!att) return showToast('Mohon pilih konfirmasi kehadiran');
+            if (!msg) return showToast('Mohon tulis ucapannya dulu ya');
+            const btn = $('btn-kirim');
+            btn.disabled = true;
+            try {
+                const local = JSON.parse(localStorage.getItem('ucapan_sutra_zaitun') || '[]');
+                local.unshift({ nama: name, kehadiran: att.value, pesan: msg });
+                localStorage.setItem('ucapan_sutra_zaitun', JSON.stringify(local));
+                renderUcapan(local);
+                $('uc-name').value = ''; $('uc-msg').value = ''; att.checked = false;
+                showToast('Terima kasih atas doa & ucapannya');
+            } finally { btn.disabled = false; }
+        }
+        if (toName && $('uc-name')) $('uc-name').value = toName;
+        fetchUcapan();
+
+        /* Countdown */
+        const target = new Date(CONFIG.eventStart).getTime();
+        function tick() {
+            const diff = isNaN(target) ? 0 : Math.max(0, target - Date.now());
+            const pad = n => String(n).padStart(2, '0');
+            $('cd-days').textContent = pad(Math.floor(diff / 86400000));
+            $('cd-hours').textContent = pad(Math.floor(diff % 86400000 / 3600000));
+            $('cd-min').textContent = pad(Math.floor(diff % 3600000 / 60000));
+            $('cd-sec').textContent = pad(Math.floor(diff % 60000 / 1000));
+        }
+        tick();
+        setInterval(tick, 1000);
+    </script>
+
+    <script data-invitaa-guest-prefill="1">
+        (function () {
+            try {
+                var rawTo = (new URLSearchParams(window.location.search).get('to') || '').trim();
+                var lower = rawTo.toLowerCase();
+                if (rawTo && lower !== 'bapak / ibu / saudara/i' && lower !== 'tamu undangan' && lower !== 'nama tamu') {
+                    var el = document.getElementById('uc-name');
+                    if (el && !el.value) el.value = rawTo;
+                }
+            } catch (e) { }
+        })();
+    </script>
+</body>
+
+</html>

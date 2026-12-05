@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Undangan Pernikahan Unnamed & Unnamed — Warta Bahagia (The Wedding Gazette).">
+    <meta name="theme-color" content="#181614">
+    <meta property="og:title" content="Warta Bahagia — Unnamed & Unnamed">
+    <meta property="og:description" content="Undangan Pernikahan Digital Edisi Koran — Warta Bahagia">
+    <meta property="og:image" content="assets/warta-bahagia-thumb.jpg">
+    <link rel="icon" type="image/jpeg" href="assets/warta-bahagia-thumb.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=UnifrakturMaguntia&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Warta Bahagia — The Wedding of Unnamed &amp; Unnamed</title>
+
+    <style>
+        /* =====================================================================
+           THEME: WARTA BAHAGIA — Vintage Broadsheet Wedding Newspaper Edition
+           Cotton Newsprint Paper · Gothic Blackletter Masthead · Carbon Black Ink
+           Copperplate Engravings · Vintage Crimson Postage Stamp · Press Proofing
+        ===================================================================== */
+        :root {
+            --paper: #f2ece1;
+            --paper-bright: #f8f4ec;
+            --paper-aged: #e7dfd0;
+            --ink: #181614;
+            --ink-mid: #3a342e;
+            --ink-soft: #6b6359;
+            --crimson: #8b2626;
+            --crimson-dark: #6b1a1a;
+            --rule: rgba(24, 22, 20, 0.24);
+            --rule-strong: #181614;
+            --rule-light: rgba(242, 236, 225, 0.28);
+            --shadow-print: 0 22px 44px -26px rgba(24, 22, 20, 0.34);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
+
+        body {
+            font-family: 'Newsreader', Georgia, serif;
+            background-color: var(--paper);
+            background-image: url('assets/newsprint-paper-tile.png');
+            color: var(--ink);
+            line-height: 1.72;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        body.locked { overflow: hidden; height: 100vh; }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; }
+        :focus-visible { outline: 2px solid var(--crimson); outline-offset: 3px; }
+
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px; width: 0;
+            z-index: 10040;
+            background: linear-gradient(90deg, var(--ink), var(--crimson), var(--ink));
+            transition: width 0.08s linear;
+        }
+
+        /* =====================================================================
+           MOTION
+        ===================================================================== */
+        @keyframes btnPulseInk {
+            0% { box-shadow: 0 10px 22px -10px rgba(24, 22, 20, 0.55), 0 0 0 0 rgba(139, 38, 38, 0.42); }
+            70% { box-shadow: 0 10px 22px -10px rgba(24, 22, 20, 0.55), 0 0 0 11px rgba(139, 38, 38, 0); }
+            100% { box-shadow: 0 10px 22px -10px rgba(24, 22, 20, 0.55), 0 0 0 0 rgba(139, 38, 38, 0); }
+        }
+
+        @keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+        .rv { opacity: 0; transform: translateY(20px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
+        .rv.in { opacity: 1; transform: none; }
+
+        .container { width: min(1040px, 100%); margin: 0 auto; padding: 0 1.35rem; position: relative; z-index: 3; }
+        .narrow { width: min(740px, 100%); margin: 0 auto; }
+        .section { position: relative; padding: 4.8rem 0; }
+
+        /* Classic Broadsheet Section Flag & Double Rules */
+        .page-flag {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+            padding: 0.42rem 0;
+            border-top: 3px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-mid);
+            margin-bottom: 2.2rem;
+        }
+        .page-flag .flag-red { color: var(--crimson); font-weight: 600; }
+
+        .section-head { text-align: center; margin-bottom: 2.8rem; }
+
+        .kicker {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--crimson);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-head h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(2.15rem, 6.2vw, 3.45rem);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--ink);
+            line-height: 1.06;
+            margin-bottom: 0.45rem;
+        }
+
+        .section-head .sub {
+            font-family: 'Newsreader', Georgia, serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: var(--ink-soft);
+            max-width: 48ch;
+            margin: 0 auto;
+        }
+
+        .fleuron-divider {
+            width: min(440px, 88vw);
+            aspect-ratio: 960 / 110;
+            margin: 0.9rem auto 0;
+            background: url('assets/classified-ornament.png') center / contain no-repeat;
+        }
+
+        /* =====================================================================
+           LETTERPRESS BUTTONS
+        ===================================================================== */
+        .btn-ink {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+            padding: 0.86rem 1.9rem;
+            border: 1.5px solid var(--ink);
+            background: var(--ink);
+            color: var(--paper-bright);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+            transition: transform 0.28s var(--ease), background 0.25s, border-color 0.25s;
+        }
+        .btn-ink:hover { transform: translateY(-2px); background: var(--crimson); border-color: var(--crimson); }
+
+        .btn-outline {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+            padding: 0.8rem 1.55rem;
+            border: 1.5px solid var(--ink);
+            background: var(--paper-bright);
+            color: var(--ink);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+            transition: background 0.25s, color 0.25s, transform 0.25s;
+        }
+        .btn-outline:hover { background: var(--ink); color: var(--paper-bright); transform: translateY(-2px); }
+
+        .btn-paper {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+            padding: 0.84rem 1.85rem;
+            border: 1.5px solid var(--paper-bright);
+            background: var(--paper-bright);
+            color: var(--ink);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.71rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+            transition: transform 0.28s var(--ease), background 0.25s;
+        }
+        .btn-paper:hover { transform: translateY(-2px); background: var(--paper-aged); }
+
+        .btn-ghost-paper {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+            padding: 0.82rem 1.7rem;
+            border: 1.5px solid rgba(248, 244, 236, 0.72);
+            background: transparent;
+            color: var(--paper-bright);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+            transition: background 0.25s, color 0.25s, transform 0.25s;
+        }
+        .btn-ghost-paper:hover, .btn-ghost-paper.copied { background: var(--paper-bright); color: var(--ink); transform: translateY(-2px); }
+
+        /* =====================================================================
+           1. COVER — AUTHENTIC FOLDED BROADSHEET FRONT PAGE (0 <img>!)
+        ===================================================================== */
+        #cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(0.8rem, 2.4vw, 1.8rem);
+            background-color: var(--paper-aged);
+            background-image: url('assets/newsprint-paper-tile.png');
+            overflow: hidden;
+            transition: opacity 0.85s var(--ease), transform 0.95s var(--ease), visibility 0.85s;
+        }
+
+        #cover.gone { opacity: 0; transform: translateY(-6%); visibility: hidden; pointer-events: none; }
+
+        .cover-broadsheet {
+            position: relative;
+            width: min(760px, 100%);
+            max-height: 94svh;
+            overflow-y: auto;
+            padding: clamp(1.25rem, 3.2vw, 2.2rem);
+            background-color: var(--paper-bright);
+            background-image: url('assets/newsprint-paper-tile.png');
+            border: 2.5px solid var(--ink);
+            box-shadow: 0 28px 64px -22px rgba(24, 22, 20, 0.45), inset 0 0 0 5px var(--paper-bright), inset 0 0 0 6px var(--ink);
+            text-align: center;
+        }
+
+        .cover-ears {
+            display: grid;
+            grid-template-columns: 120px 1fr 120px;
+            align-items: center;
+            gap: 0.75rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 3.5px double var(--ink);
+            margin-bottom: 0.5rem;
+        }
+
+        .ear-box {
+            border: 1.5px solid var(--ink);
+            padding: 0.35rem 0.4rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.58rem;
+            line-height: 1.35;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink);
+        }
+        .ear-box b { display: block; color: var(--crimson); }
+
+        .masthead-gothic {
+            font-family: 'UnifrakturMaguntia', Georgia, serif;
+            font-size: clamp(2rem, 6.2vw, 3.45rem);
+            font-weight: 400;
+            color: var(--ink);
+            line-height: 1.02;
+        }
+
+        .cover-dateline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            padding: 0.32rem 0.2rem;
+            border-bottom: 1.5px solid var(--ink);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-mid);
+            margin-bottom: 0.85rem;
+        }
+
+        .cover-dateline .cover-date-line {
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .breaking-strip {
+            background: var(--ink);
+            color: var(--paper-bright);
+            padding: 0.44rem 0.9rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            margin-bottom: 1.25rem;
+        }
+        .breaking-strip span { color: #e28d8d; margin: 0 0.35rem; }
+
+        .cover-engraving {
+            width: min(540px, 92%);
+            aspect-ratio: 1400 / 360;
+            margin: 0 auto 0.65rem;
+            background: url('assets/gazette-engraving-banner.png') center / contain no-repeat;
+        }
+
+        .cover-names {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 800;
+            font-size: clamp(2.2rem, 7.6vw, 3.7rem);
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--ink);
+            line-height: 1.04;
+            margin-bottom: 0.45rem;
+        }
+
+        .cover-subdeck {
+            font-family: 'Newsreader', Georgia, serif;
+            font-style: italic;
+            font-size: 1.02rem;
+            color: var(--ink-mid);
+            max-width: 44ch;
+            margin: 0 auto 1.25rem;
+        }
+
+        .cover-stamp-wrap {
+            position: relative;
+            max-width: 420px;
+            margin: 0 auto 1.35rem;
+            padding: 0.85rem 1.25rem;
+            border: 1.5px dashed var(--ink);
+            background: rgba(231, 223, 208, 0.55);
+        }
+
+        .cover-stamp-wrap small {
+            display: block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--crimson);
+            margin-bottom: 0.22rem;
+        }
+
+        #guest-name {
+            display: block;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: var(--ink);
+            word-break: break-word;
+        }
+
+        .cover-postage {
+            position: absolute;
+            right: -36px;
+            top: -32px;
+            width: 96px;
+            aspect-ratio: 380 / 420;
+            background: url('assets/postage-love-stamp.png') center / contain no-repeat;
+            pointer-events: none;
+        }
+
+        #btn-open { animation: btnPulseInk 2.9s infinite; }
+
+        .cover-hint {
+            margin-top: 0.72rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        /* =====================================================================
+           2. HERO — BROADSHEET PAGE 01 LEAD STORY (STRICTLY 1 <img>!)
+        ===================================================================== */
+        .hero {
+            padding: clamp(1.8rem, 4vw, 2.8rem) 0 3.6rem;
+            border-bottom: 3px double var(--ink);
+        }
+
+        .hero-masthead-wrap {
+            text-align: center;
+            padding-bottom: 0.9rem;
+            border-bottom: 4px double var(--ink);
+            margin-bottom: 0.55rem;
+        }
+
+        .hero-masthead-top {
+            display: grid;
+            grid-template-columns: 150px 1fr 150px;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-dateline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding: 0.35rem 0;
+            border-bottom: 1.5px solid var(--ink);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.67rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-mid);
+            margin-bottom: 2.1rem;
+        }
+
+        .hero-headline-block {
+            text-align: center;
+            padding-bottom: 1.7rem;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 2.2rem;
+        }
+
+        .hero-kicker-pill {
+            display: inline-block;
+            padding: 0.22rem 0.85rem;
+            background: var(--crimson);
+            color: var(--paper-bright);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.64rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+        }
+
+        .hero-names {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 800;
+            font-size: clamp(2.6rem, 7.6vw, 4.7rem);
+            text-transform: uppercase;
+            letter-spacing: 0.01em;
+            color: var(--ink);
+            line-height: 1.02;
+            margin-bottom: 0.65rem;
+        }
+
+        .hero-deck {
+            font-family: 'Newsreader', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.06rem, 2.6vw, 1.28rem);
+            color: var(--ink-mid);
+            max-width: 58ch;
+            margin: 0 auto;
+        }
+
+        /* Front-Page 2-Column Lead Story Spread */
+        .lead-grid {
+            display: grid;
+            grid-template-columns: 1.24fr 0.76fr;
+            gap: 2.2rem;
+            align-items: start;
+        }
+
+        .hero-photo-col {
+            padding-right: 2.2rem;
+            border-right: 1px solid var(--rule);
+        }
+
+        .hero-photo {
+            width: 100%;
+            aspect-ratio: 4 / 3.2;
+            padding: 8px;
+            background: var(--paper-bright);
+            border: 1.5px solid var(--ink);
+            box-shadow: var(--shadow-print);
+            overflow: hidden;
+        }
+
+        .hero-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 22%;
+            filter: grayscale(100%) contrast(1.07) sepia(8%);
+            transition: filter 0.75s var(--ease), transform 0.9s var(--ease);
+        }
+
+        .hero-photo:hover img {
+            filter: grayscale(0%) contrast(1.02) sepia(0%);
+            transform: scale(1.03);
+        }
+
+        .photo-caption {
+            display: flex;
+            justify-content: space-between;
+            gap: 0.8rem;
+            margin-top: 0.65rem;
+            padding-top: 0.45rem;
+            border-top: 1px solid var(--rule);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.64rem;
+            color: var(--ink-soft);
+        }
+
+        .lead-story-col { text-align: left; }
+
+        .hero-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.28rem 0.78rem;
+            border: 1px solid var(--ink);
+            background: var(--paper-bright);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin-bottom: 1.15rem;
+        }
+        .hero-date span:first-child { color: var(--crimson); font-weight: 600; }
+
+        .lead-dropcap {
+            font-size: 1.03rem;
+            color: var(--ink-mid);
+            text-align: justify;
+            line-height: 1.8;
+            margin-bottom: 1.45rem;
+        }
+
+        .lead-dropcap::first-letter {
+            float: left;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 800;
+            font-size: 3.7rem;
+            line-height: 0.82;
+            padding: 0.16rem 0.55rem 0 0;
+            color: var(--ink);
+        }
+
+        .lead-byline {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--rule);
+            margin-bottom: 1.35rem;
+        }
+
+        /* =====================================================================
+           3. AYAT — BROADSHEET EDITORIAL PULL-QUOTE COLUMN
+        ===================================================================== */
+        .ayat-stage {
+            padding: 4.4rem 0;
+            text-align: center;
+            background: rgba(248, 244, 236, 0.72);
+            border-bottom: 1.5px solid var(--ink);
+        }
+
+        .ayat-card { max-width: 700px; margin: 0 auto; }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.38rem, 4.1vw, 1.9rem);
+            line-height: 2.2;
+            direction: rtl;
+            color: var(--ink);
+            margin: 1rem 0 0.8rem;
+        }
+
+        .ayat-quote {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.06rem, 2.7vw, 1.28rem);
+            color: var(--ink-mid);
+            max-width: 54ch;
+            margin: 1rem auto 0.9rem;
+            line-height: 1.82;
+        }
+
+        .ayat-src {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--crimson);
+        }
+
+        /* =====================================================================
+           4. SANG MEMPELAI — DUAL NEWSPAPER BIOGRAPHY COLUMNS
+        ===================================================================== */
+        .salam-wrap { text-align: center; max-width: 640px; margin: 0 auto 2.8rem; }
+        .salam { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(1.9rem, 5.2vw, 2.65rem); font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
+        .salam-wrap p { font-size: 1.02rem; color: var(--ink-mid); }
+
+        .news-couple-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0;
+            border-top: 2px solid var(--ink);
+            border-bottom: 2px solid var(--ink);
+            background: var(--paper-bright);
+        }
+
+        .person {
+            padding: 2.3rem clamp(1.4rem, 3.2vw, 2.4rem) 2.5rem;
+            text-align: center;
+        }
+
+        .person-col-tag {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.64rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--crimson);
+            padding-bottom: 0.35rem;
+            border-bottom: 1px solid var(--ink);
+            margin-bottom: 1.3rem;
+        }
+
+        .person-photo {
+            width: min(260px, 84%);
+            aspect-ratio: 4 / 4.8;
+            margin: 0 auto 1.4rem;
+            padding: 7px;
+            background: var(--paper);
+            border: 1.5px solid var(--ink);
+            overflow: hidden;
+        }
+
+        .person-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            filter: grayscale(100%) contrast(1.06) sepia(8%);
+            transition: filter 0.7s var(--ease), transform 0.85s var(--ease);
+        }
+
+        .person:hover .person-photo img {
+            filter: grayscale(0%) contrast(1.02) sepia(0%);
+            transform: scale(1.04);
+        }
+
+        .person-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(1.48rem, 3.6vw, 1.92rem);
+            color: var(--ink);
+            line-height: 1.18;
+            margin-bottom: 0.55rem;
+        }
+
+        .person p {
+            font-size: 0.94rem;
+            color: var(--ink-mid);
+            max-width: 30ch;
+            margin: 0 auto;
+            line-height: 1.72;
+        }
+
+        .news-col-rule {
+            position: relative;
+            width: 1px;
+            background: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .news-amp {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--ink);
+            color: var(--paper-bright);
+            border: 3px solid var(--paper-bright);
+            box-shadow: 0 0 0 1.5px var(--ink);
+            display: grid;
+            place-items: center;
+            font-family: 'UnifrakturMaguntia', Georgia, serif;
+            font-size: 1.7rem;
+        }
+
+        /* =====================================================================
+           5. SAVE THE DATE — INVERTED CARBON-BLACK SPECIAL EDITION TICKER!
+        ===================================================================== */
+        .ticker-band {
+            position: relative;
+            padding: 5.2rem 0 5.4rem;
+            text-align: center;
+            color: var(--paper-bright);
+            background: var(--ink);
+            border-top: 4px double var(--paper-bright);
+            border-bottom: 4px double var(--paper-bright);
+        }
+
+        .ticker-badge {
+            display: inline-block;
+            padding: 0.25rem 0.95rem;
+            background: var(--crimson);
+            color: var(--paper-bright);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            margin-bottom: 0.7rem;
+        }
+
+        .ticker-band .section-head h2 { color: var(--paper-bright); }
+        .ticker-band .section-head .sub { color: rgba(248, 244, 236, 0.76); }
+
+        .ticker-date-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            padding: 0.5rem 1.45rem;
+            border: 1px solid rgba(248, 244, 236, 0.45);
+            background: rgba(248, 244, 236, 0.06);
+            margin-bottom: 2.2rem;
+        }
+
+        .ticker-date-box i { color: #e28d8d; font-size: 0.86rem; }
+        .ticker-date-box .cover-date-line {
+            margin: 0;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.84rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--paper-bright);
+        }
+
+        /* 4 Split-Flap Vintage Newsroom Clock Tiles */
+        #countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.15rem;
+            max-width: 660px;
+            margin: 0 auto 2.3rem;
+        }
+
+        .cd-flap {
+            position: relative;
+            padding: 1.65rem 0.55rem 1.35rem;
+            background: #23201d;
+            border: 1.5px solid rgba(248, 244, 236, 0.34);
+            box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.65);
+        }
+
+        .cd-flap::before {
+            content: '';
+            position: absolute;
+            left: 0; right: 0;
+            top: 46%;
+            height: 1px;
+            background: rgba(0, 0, 0, 0.55);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .cd-num {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.15rem, 6vw, 3.35rem);
+            font-weight: 700;
+            color: var(--paper-bright);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cd-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.64rem;
+            font-weight: 500;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #d6ccc0;
+            margin-top: 0.55rem;
+        }
+
+        .ticker-actions { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; }
+
+        /* =====================================================================
+           6. RANGKAIAN ACARA — BORDERED NEWSPAPER OFFICIAL NOTICES
+        ===================================================================== */
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.8rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .event-card {
+            background: var(--paper-bright);
+            border: 2px solid var(--ink);
+            box-shadow: var(--shadow-print), inset 0 0 0 4px var(--paper-bright), inset 0 0 0 5px var(--ink);
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.4s var(--ease);
+        }
+
+        .event-card:hover { transform: translateY(-4px); }
+
+        .event-header-bar {
+            background: var(--ink);
+            color: var(--paper-bright);
+            padding: 1.05rem 1.2rem;
+            margin: 5px 5px 0;
+        }
+
+        .event-card h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--paper-bright);
+        }
+
+        .event-body { padding: 1.85rem 1.65rem 2rem; }
+
+        .event-day {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--crimson);
+            margin-bottom: 0.4rem;
+        }
+
+        .event-time {
+            display: inline-block;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.24rem;
+            font-weight: 600;
+            color: var(--ink);
+            padding: 0.25rem 1.1rem;
+            border-top: 1px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            margin-bottom: 1.15rem;
+        }
+
+        .event-venue { font-weight: 700; font-size: 1.08rem; color: var(--ink); margin-bottom: 0.28rem; }
+        .event-addr { font-size: 0.92rem; color: var(--ink-mid); max-width: 30ch; margin: 0 auto 1.35rem; line-height: 1.62; }
+
+        .event-global-actions { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; margin-top: 2.3rem; }
+
+        /* =====================================================================
+           7. KISAH CINTA — 3-COLUMN BROADSHEET CHRONICLE
+        ===================================================================== */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 2px solid var(--ink);
+            border-bottom: 2px solid var(--ink);
+            background: var(--paper-bright);
+        }
+
+        .timeline-item {
+            padding: 2rem 1.65rem;
+            text-align: left;
+            position: relative;
+        }
+
+        .timeline-item + .timeline-item {
+            border-left: 1px solid var(--rule);
+        }
+
+        .story-date {
+            display: inline-block;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--crimson);
+            margin-bottom: 0.45rem;
+        }
+
+        .timeline-item h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.48rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.2;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 0.7rem;
+        }
+
+        .timeline-item p { font-size: 0.95rem; color: var(--ink-mid); text-align: justify; }
+
+        /* =====================================================================
+           8. GALERI — BROADSHEET PRESS PHOTO ESSAY (ZERO BLANK CELLS!)
+        ===================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-rows: 224px;
+            gap: 1rem;
+        }
+
+        .g-item {
+            padding: 7px;
+            background: var(--paper-bright);
+            border: 1.5px solid var(--ink);
+            box-shadow: var(--shadow-print);
+            cursor: zoom-in;
+            overflow: hidden;
+            transition: transform 0.45s var(--ease);
+        }
+
+        .g-item:nth-child(1) { grid-row: span 2; }
+        .g-item:nth-child(4),
+        .g-item:nth-child(5) { grid-column: span 2; }
+
+        .g-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            filter: grayscale(100%) contrast(1.07) sepia(8%);
+            transition: filter 0.65s var(--ease), transform 0.85s var(--ease);
+        }
+
+        .g-item:hover { transform: translateY(-4px); }
+        .g-item:hover img { filter: grayscale(0%) contrast(1.02) sepia(0%); transform: scale(1.05); }
+
+        .lb-backdrop { position: fixed; inset: 0; z-index: 99999; background: rgba(18, 16, 14, 0.96); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+        .lb-backdrop.active { opacity: 1; pointer-events: all; }
+        .lb-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 4rem 1rem; }
+        #lb-img { max-width: min(92vw, 900px); max-height: 80vh; object-fit: contain; border: 3px solid var(--paper-bright); transition: opacity 0.22s, transform 0.35s var(--ease); }
+        .lb-btn { position: fixed; width: 44px; height: 44px; border: 1.5px solid var(--paper-bright); background: rgba(24, 22, 20, 0.85); color: var(--paper-bright); display: grid; place-items: center; transition: background 0.25s, color 0.25s; }
+        .lb-btn:hover { background: var(--paper-bright); color: var(--ink); }
+        .lb-close { top: 1.2rem; right: 1.2rem; }
+        .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+        .lb-counter { position: fixed; top: 1.7rem; left: 1.4rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.92rem; color: var(--paper-bright); letter-spacing: 0.16em; }
+
+        /* =====================================================================
+           9. TANDA KASIH — VINTAGE POSTAL DRAFT / WESEL VOUCHER CARDS
+        ===================================================================== */
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 1.7rem;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .gift-card {
+            position: relative;
+            overflow: hidden;
+            padding: 2.2rem 1.85rem;
+            text-align: left;
+            color: var(--paper-bright);
+            background: var(--ink);
+            border: 2px solid var(--ink);
+            box-shadow: var(--shadow-print), inset 0 0 0 6px var(--ink), inset 0 0 0 7.5px rgba(248, 244, 236, 0.34);
+            transition: transform 0.4s var(--ease);
+        }
+
+        .gift-card:hover { transform: translateY(-4px); }
+
+        .gift-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
+        .gift-bank-pill { display: inline-flex; align-items: center; padding: 6px 12px; background: var(--paper-bright); }
+        .gift-bank-logo { height: 22px; width: auto; object-fit: contain; }
+        .gift-voucher-code { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #d6ccc0; }
+        .gift-number { font-family: 'IBM Plex Mono', monospace; font-size: clamp(1.12rem, 3.8vw, 1.38rem); font-weight: 600; color: var(--paper-bright); letter-spacing: 0.06em; word-break: break-word; margin-bottom: 0.35rem; }
+        .gift-owner { font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 0.96rem; color: rgba(248, 244, 236, 0.78); margin-bottom: 1.45rem; }
+
+        /* =====================================================================
+           10. FAQ — TANYA JAWAB REDAKSI & 11. UCAPAN — SURAT PEMBACA
+        ===================================================================== */
+        .faq-list { max-width: 780px; margin: 0 auto; border-top: 2px solid var(--ink); }
+        .faq-list details { border-bottom: 1px solid var(--ink); padding: 1.2rem 0.4rem; }
+        .faq-list summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: 'Playfair Display', Georgia, serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+        .faq-list summary::-webkit-details-marker { display: none; }
+        .faq-list summary::after { content: '+'; width: 28px; height: 28px; flex-shrink: 0; border: 1.5px solid var(--ink); color: var(--ink); display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 1rem; transition: background 0.25s, color 0.25s, transform 0.25s; }
+        .faq-list details[open] summary::after { transform: rotate(45deg); background: var(--ink); color: var(--paper-bright); }
+        .faq-list details p { margin-top: 0.75rem; font-size: 0.96rem; color: var(--ink-mid); max-width: 64ch; }
+
+        .ucapan-grid { display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 1.8rem; max-width: 960px; margin: 0 auto; }
+        .uc-panel {
+            position: relative;
+            background: var(--paper-bright);
+            border: 2px solid var(--ink);
+            padding: 2rem 1.75rem;
+            box-shadow: var(--shadow-print);
+        }
+
+        .uc-stamp {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 78px;
+            aspect-ratio: 380 / 420;
+            background: url('assets/postage-love-stamp.png') center / contain no-repeat;
+            pointer-events: none;
+            opacity: 0.92;
+        }
+
+        .uc-panel h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 700; color: var(--ink); margin-bottom: 0.2rem; padding-right: 4.5rem; }
+        .uc-panel > p { font-size: 0.92rem; font-style: italic; color: var(--ink-soft); margin-bottom: 1.3rem; padding-right: 4.5rem; }
+        .field-label { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.35rem; }
+        .uc-input { width: 100%; background: var(--paper); border: 1.5px solid var(--ink); padding: 0.74rem 0.9rem; margin-bottom: 1rem; font: 0.96rem 'Newsreader', Georgia, serif; color: var(--ink); outline: none; transition: border-color 0.25s; }
+        .uc-input:focus { border-color: var(--crimson); }
+        textarea.uc-input { resize: vertical; min-height: 110px; }
+        .attend-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin-bottom: 1rem; }
+        .attend-opts input { position: absolute; opacity: 0; pointer-events: none; }
+        .attend-opts label { cursor: pointer; text-align: center; padding: 0.62rem 0.25rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; text-transform: uppercase; transition: all 0.25s; }
+        .attend-opts label i { display: block; margin-bottom: 0.22rem; color: var(--crimson); }
+        .attend-opts input:checked + label { background: var(--ink); color: var(--paper-bright); }
+        .attend-opts input:checked + label i { color: #e28d8d; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1.5px solid var(--ink); margin-bottom: 1.25rem; }
+        .stat { background: var(--paper); padding: 0.68rem 0.35rem; text-align: center; }
+        .stat + .stat { border-left: 1.5px solid var(--ink); }
+        .stat b { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.65rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
+        .stat span { font-family: 'IBM Plex Mono', monospace; font-size: 0.66rem; text-transform: uppercase; color: var(--ink-soft); }
+        .ucapan-list { display: flex; flex-direction: column; gap: 0.75rem; max-height: 410px; overflow-y: auto; padding-right: 4px; }
+        .ucapan-list::-webkit-scrollbar { width: 4px; }
+        .ucapan-list::-webkit-scrollbar-thumb { background: var(--ink); }
+        .wish { display: grid; grid-template-columns: 38px 1fr; gap: 0.8rem; padding: 0.9rem; background: var(--paper); border-left: 3px solid var(--ink); border-bottom: 1px solid var(--rule); }
+        .wish-avatar { width: 38px; height: 38px; display: grid; place-items: center; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1rem; color: var(--paper-bright); }
+        .wish-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .wish-name { font-weight: 700; font-size: 0.94rem; color: var(--ink); }
+        .wish-attend { font-family: 'IBM Plex Mono', monospace; font-size: 0.62rem; text-transform: uppercase; padding: 1px 8px; border: 1px solid var(--ink); }
+        .wish-attend.hadir { background: var(--ink); color: var(--paper-bright); }
+        .wish-attend.mungkin { background: var(--paper-aged); color: var(--ink); }
+        .wish-attend.tidak { background: rgba(139, 38, 38, 0.14); border-color: var(--crimson); color: var(--crimson); }
+        .wish p { margin-top: 0.25rem; font-size: 0.92rem; color: var(--ink-mid); line-height: 1.55; word-break: break-word; }
+        .ucapan-empty { text-align: center; color: var(--ink-soft); font-style: italic; font-size: 0.92rem; padding: 2.2rem 0.5rem; }
+
+        /* =====================================================================
+           12. FOOTER — CARBON-BLACK BROADSHEET PRINT COLOPHON
+        ===================================================================== */
+        footer {
+            position: relative;
+            padding: 5.8rem 1.4rem 7.8rem;
+            text-align: center;
+            color: var(--paper-bright);
+            background: var(--ink);
+            border-top: 4px double var(--paper-bright);
+            overflow: hidden;
+        }
+
+        .footer-card { position: relative; z-index: 4; max-width: 560px; margin: 0 auto; }
+
+        .footer-photo {
+            width: 174px;
+            aspect-ratio: 4 / 4.4;
+            margin: 0 auto 1.45rem;
+            padding: 7px;
+            background: var(--paper-bright);
+            border: 1.5px solid var(--paper-bright);
+            overflow: hidden;
+        }
+
+        .footer-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            filter: grayscale(100%) contrast(1.08) sepia(8%);
+        }
+
+        .footer-colophon-brand {
+            font-family: 'UnifrakturMaguntia', Georgia, serif;
+            font-size: 1.85rem;
+            color: #d6ccc0;
+            margin-bottom: 0.3rem;
+        }
+
+        .footer-thanks {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 800;
+            font-size: clamp(2.25rem, 7.2vw, 3.35rem);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--paper-bright);
+            line-height: 1.05;
+            margin-bottom: 0.65rem;
+        }
+
+        .footer-note {
+            font-family: 'Newsreader', Georgia, serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: rgba(248, 244, 236, 0.78);
+            max-width: 44ch;
+            margin: 0 auto 1.45rem;
+            line-height: 1.75;
+        }
+
+        .footer-names {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(1.75rem, 5.6vw, 2.35rem);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--paper-bright);
+            line-height: 1.15;
+        }
+
+        .footer-date {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.74rem;
+            letter-spacing: 0.28em;
+            color: #d6ccc0;
+            margin: 0.4rem 0 0;
+        }
+
+        /* =====================================================================
+           FLOATING CARBON-INK NEWSROOM DOCK
+        ===================================================================== */
+        .dock {
+            position: fixed;
+            left: 50%;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            transform: translate(-50%, 150%);
+            z-index: 10050;
+            display: flex; align-items: center; gap: 5px;
+            padding: 6px 8px; border-radius: 999px;
+            background: rgba(24, 22, 20, 0.94);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(248, 244, 236, 0.42);
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+            transition: transform 0.75s var(--ease);
+        }
+        .dock.show { transform: translate(-50%, 0); }
+        .dock a, .dock button { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: var(--paper-bright); display: grid; place-items: center; font-size: 0.88rem; transition: background 0.25s, color 0.25s; }
+        .dock a.active, .dock a:hover { background: var(--paper-bright); color: var(--ink); }
+        .dock .sep { width: 1px; height: 20px; margin: 0 3px; background: rgba(248, 244, 236, 0.3); }
+        #audioControl.playing i { animation: orbitSpin 4.5s linear infinite; }
+
+        .toast {
+            position: fixed; left: 50%; top: 22px; transform: translate(-50%, -28px);
+            z-index: 100001; background: var(--ink); color: var(--paper-bright);
+            border: 1.5px solid var(--paper-bright);
+            padding: 0.62rem 1.35rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.76rem;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+            opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.35s var(--ease);
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* =====================================================================
+           RESPONSIVE
+        ===================================================================== */
+        @media (max-width: 860px) {
+            .section { padding: 3.8rem 0; }
+            .cover-ears, .hero-masthead-top { grid-template-columns: 1fr; gap: 0.45rem; }
+            .ear-box { display: none; }
+            .lead-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+            .hero-photo-col { padding-right: 0; border-right: none; }
+            .news-couple-grid { grid-template-columns: 1fr; }
+            .news-col-rule { width: 100%; height: 1px; }
+            .event-list { grid-template-columns: 1fr; max-width: 460px; }
+            .timeline { grid-template-columns: 1fr; }
+            .timeline-item + .timeline-item { border-left: none; border-top: 1px solid var(--rule); }
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 188px; }
+            .g-item:nth-child(1) { grid-row: span 2; }
+            .g-item:nth-child(4), .g-item:nth-child(5) { grid-column: span 1; }
+            .g-item:nth-child(6) { grid-column: span 2; }
+            .ucapan-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .cover-stamp-wrap { padding: 1.08rem 1rem 0.92rem; }
+            .cover-stamp-wrap small { font-size: 0.56rem; letter-spacing: 0.14em; }
+            .cover-postage { right: -10px; top: -30px; width: 58px; }
+            .cover-dateline { justify-content: space-between; font-size: 0.58rem; letter-spacing: 0.08em; flex-wrap: nowrap; }
+            .cover-dateline span:last-child { display: none; }
+            .hero-dateline { justify-content: space-between; font-size: 0.58rem; letter-spacing: 0.1em; flex-wrap: nowrap; }
+            .hero-dateline span:nth-child(2) { display: none; }
+            .page-flag { font-size: 0.58rem; letter-spacing: 0.11em; }
+            .page-flag span:last-child { display: none; }
+            #countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 300px; gap: 0.85rem; }
+            .uc-panel { padding: 1.65rem 1.2rem; }
+            .uc-stamp { width: 64px; top: 10px; right: 10px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* ================= INVITAA.ID BRAND WATERMARK ================= */
+        #invitaa-watermark {
+            position: relative !important; z-index: 6 !important;
+            margin: 2.2rem auto 0 !important; padding: 1.3rem 0 0 !important;
+            display: flex !important; flex-direction: column !important; align-items: center !important;
+            justify-content: center !important; gap: 0.55rem !important; text-align: center !important;
+            max-width: 300px !important; font-family: 'IBM Plex Mono', monospace !important;
+        }
+        #invitaa-watermark::before {
+            content: "" !important; display: block !important; width: 44px !important; height: 1px !important;
+            margin-bottom: 0.35rem !important; background: linear-gradient(90deg, transparent, rgba(248, 244, 236, 0.45), transparent) !important;
+        }
+        #invitaa-watermark .inv-wm-label {
+            margin: 0 !important; padding: 0 !important; font-size: 9px !important; font-weight: 500 !important;
+            letter-spacing: 0.2em !important; text-transform: uppercase !important; color: rgba(248, 244, 236, 0.62) !important;
+        }
+        #invitaa-watermark .inv-wm-link {
+            display: inline-flex !important; align-items: center !important; justify-content: center !important;
+            padding: 7px 16px !important; border-radius: 999px !important; text-decoration: none !important;
+            background: rgba(248, 244, 236, 0.08) !important; border: 1px solid rgba(248, 244, 236, 0.28) !important;
+            opacity: 0.94 !important; transition: transform 0.25s ease, opacity 0.25s ease !important;
+        }
+        #invitaa-watermark .inv-wm-link:hover { opacity: 1 !important; transform: translateY(-1px) !important; }
+        #invitaa-watermark .inv-wm-logo { display: block !important; height: 22px !important; width: auto !important; object-fit: contain !important; }
+        #invitaa-watermark .inv-wm-sub { margin: 0 !important; padding: 0 !important; font-size: 9.5px !important; letter-spacing: 0.08em !important; color: rgba(248, 244, 236, 0.48) !important; }
+    </style>
+</head>
+
+<body class="locked">
+
+    <audio src="../../asset/audio/bs.mp3" id="myAudio" loop preload="metadata"></audio>
+    <div class="progress-bar" id="progress"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ================= 1. COVER — VINTAGE BROADSHEET FRONT PAGE (0 <img>!) ================= -->
+    <div id="cover">
+        <div class="cover-broadsheet">
+            <div class="cover-ears">
+                <div class="ear-box"><b>EDISI SPESIAL</b>VOL. I · NO. 01</div>
+                <div class="masthead-gothic">Warta Bahagia</div>
+                <div class="ear-box"><b>HARGA</b>DOA &amp; RESTU</div>
+            </div>
+
+            <div class="cover-dateline">
+                <span>THE WEDDING GAZETTE</span>
+                <span class="cover-date-line">Sabtu, 14 Juni 2026</span>
+                <span>TERBITAN KHUSUS</span>
+            </div>
+
+            <div class="breaking-strip"><span>★</span>KABAR BAHAGIA TERKINI · DUA HATI RESMI BERSATU<span>★</span></div>
+
+            <div class="cover-engraving" aria-hidden="true"></div>
+            <div class="cover-names">Unnamed &amp; Unnamed</div>
+            <p class="cover-subdeck">Liputan eksklusif perayaan janji suci pernikahan — mengundang segenap keluarga dan sahabat terkasih untuk menjadi saksi kebahagiaan.</p>
+
+            <div class="cover-stamp-wrap">
+                <div class="cover-postage" aria-hidden="true"></div>
+                <small>Kepada Pelanggan Terhormat</small>
+                <span id="guest-name">Bapak / Ibu / Saudara/i</span>
+            </div>
+
+            <button type="button" class="btn-ink" id="btn-open" onclick="openInvitation()">
+                <i class="far fa-newspaper"></i>
+                <span>Baca Edisi Lengkap</span>
+            </button>
+            <p class="cover-hint">Ketuk untuk membuka lembaran koran undangan</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- ================= 2. HERO — PAGE 01 LEAD STORY (STRICTLY 1 <img>!) ================= -->
+        <header class="hero" id="home">
+            <div class="container">
+                <div class="hero-masthead-wrap rv">
+                    <div class="hero-masthead-top">
+                        <div class="ear-box"><b>EDISI SPESIAL</b>HALAMAN 01</div>
+                        <div class="masthead-gothic">Warta Bahagia</div>
+                        <div class="ear-box"><b>CUACA</b>CERAH PENUH CINTA</div>
+                    </div>
+                </div>
+
+                <div class="hero-dateline rv">
+                    <span>VOL. I · NO. 01</span>
+                    <span>THE WEDDING GAZETTE</span>
+                    <span>EDISI PERNIKAHAN 2026</span>
+                </div>
+
+                <div class="hero-headline-block rv">
+                    <span class="hero-kicker-pill">Liputan Utama · Breaking Love News</span>
+                    <h1 class="hero-names">Unnamed &amp; Unnamed</h1>
+                    <p class="hero-deck">Dua kisah yang bertemu dalam satu lembaran baru — mengikat janji sehidup semati di hadapan keluarga dan sahabat tercinta.</p>
+                </div>
+
+                <div class="lead-grid rv">
+                    <div class="hero-photo-col">
+                        <div class="hero-photo">
+                            <img src="../../asset/img/pre3.jpeg" alt="Unnamed &amp; Unnamed">
+                        </div>
+                        <div class="photo-caption">
+                            <span>FIG. 01 — Potret eksklusif kedua mempelai</span>
+                            <span>ARSIP REDAKSI</span>
+                        </div>
+                    </div>
+
+                    <div class="lead-story-col">
+                        <div class="hero-date">
+                            <span>Sabtu</span><span>·</span><b>14.06.2026</b>
+                        </div>
+                        <p class="lead-dropcap">
+                            Dengan penuh syukur dan kebahagiaan, kami mengumumkan hari istimewa yang telah lama dinantikan. Kehadiran serta doa restu Bapak, Ibu, dan sahabat sekalian akan menjadi headline terindah dalam babak baru perjalanan hidup kami berdua.
+                        </p>
+                        <p class="lead-byline">Oleh Redaksi Cinta · Disunting Dengan Sepenuh Hati</p>
+                        <a class="btn-ink" id="btn-calendar-hero" href="#acara" target="_blank" rel="noopener">
+                            <i class="far fa-calendar-plus"></i>
+                            <span>Simpan Tanggal</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= 3. AYAT — EDITORIAL PULL-QUOTE ================= -->
+        <section class="ayat-stage" id="ayat">
+            <div class="container narrow rv">
+                <div class="fleuron-divider" aria-hidden="true"></div>
+                <div class="ayat-card">
+                    <p class="arabic">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+                    <p class="ayat-quote">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+                    <p class="ayat-src">Q.S. Ar-Rum : 21</p>
+                </div>
+                <div class="fleuron-divider" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- ================= 4. SANG MEMPELAI — DUAL BIOGRAPHY COLUMNS ================= -->
+        <section class="section" id="mempelai">
+            <div class="container">
+                <div class="page-flag rv">
+                    <span>HALAMAN 02 · PROFIL EKSKLUSIF</span>
+                    <span class="flag-red">SANG MEMPELAI</span>
+                    <span>WARTA BAHAGIA</span>
+                </div>
+
+                <div class="salam-wrap rv">
+                    <div class="salam">Assalamu'alaikum Wr. Wb.</div>
+                    <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri perayaan pernikahan putra-putri kami:</p>
+                </div>
+
+                <div class="news-couple-grid rv">
+                    <article class="person">
+                        <span class="person-col-tag">Kolom 01 · Mempelai Wanita</span>
+                        <div class="person-photo">
+                            <img src="../../asset/img/crop1.jpeg" alt="Unnamed (Mempelai Wanita)">
+                        </div>
+                        <h3 class="person-name">Unnamed (Mempelai Wanita)</h3>
+                        <p>Info orang tua mempelai wanita belum diisi</p>
+                    </article>
+
+                    <div class="news-col-rule" aria-hidden="true">
+                        <div class="news-amp">&amp;</div>
+                    </div>
+
+                    <article class="person">
+                        <span class="person-col-tag">Kolom 02 · Mempelai Pria</span>
+                        <div class="person-photo">
+                            <img src="../../asset/img/crop2.jpeg" alt="Unnamed (Mempelai Pria)">
+                        </div>
+                        <h3 class="person-name">Unnamed (Mempelai Pria)</h3>
+                        <p>Info orang tua mempelai pria belum diisi</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. SAVE THE DATE — SPECIAL EDITION CARBON TICKER ================= -->
+        <section class="ticker-band" id="countdown-section">
+            <div class="container rv">
+                <div class="section-head" style="margin-bottom:1.75rem;">
+                    <span class="ticker-badge">Edisi Khusus · Hitung Mundur</span>
+                    <h2>Save The Date</h2>
+                    <p class="sub">Menghitung mundur menuju penerbitan babak paling bersejarah dalam hidup kami.</p>
+                </div>
+
+                <div class="ticker-date-box">
+                    <i class="far fa-calendar"></i>
+                    <span class="cover-date-line">Sabtu, 14 Juni 2026</span>
+                </div>
+
+                <div id="countdown">
+                    <div class="cd-flap">
+                        <div class="cd-num" id="cd-days">00</div>
+                        <div class="cd-label">Hari</div>
+                    </div>
+                    <div class="cd-flap">
+                        <div class="cd-num" id="cd-hours">00</div>
+                        <div class="cd-label">Jam</div>
+                    </div>
+                    <div class="cd-flap">
+                        <div class="cd-num" id="cd-min">00</div>
+                        <div class="cd-label">Menit</div>
+                    </div>
+                    <div class="cd-flap">
+                        <div class="cd-num" id="cd-sec">00</div>
+                        <div class="cd-label">Detik</div>
+                    </div>
+                </div>
+
+                <div class="ticker-actions">
+                    <a class="btn-paper" id="btn-calendar-cd" href="#acara" target="_blank" rel="noopener">
+                        <i class="far fa-calendar-check"></i>
+                        <span>Simpan ke Kalender</span>
+                    </a>
+                    <a class="btn-ghost-paper" href="#acara">
+                        <i class="far fa-clock"></i>
+                        <span>Lihat Agenda</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. RANGKAIAN ACARA — OFFICIAL CLASSIFIEDS & AGENDA ================= -->
+        <section class="section" id="acara">
+            <div class="container">
+                <div class="page-flag rv">
+                    <span>HALAMAN 03 · PENGUMUMAN RESMI</span>
+                    <span class="flag-red">AGENDA ACARA</span>
+                    <span>WARTA BAHAGIA</span>
+                </div>
+
+                <div class="section-head rv">
+                    <span class="kicker">Rangkaian Acara Resmi</span>
+                    <h2>Agenda Pernikahan</h2>
+                    <p class="sub">Sabtu, 14 Juni 2026</p>
+                    <div class="fleuron-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="event-list rv">
+                    <div class="event-card">
+                        <div class="event-header-bar">
+                            <h4>Akad Nikah</h4>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-day">Sabtu, 14 Juni 2026</div>
+                            <span class="event-time">08:00 WIB — 10:00 WIB</span>
+                            <div class="event-venue">Lokasi Akad</div>
+                            <p class="event-addr">Lokasi acara belum diisi</p>
+                            <a href="#acara" target="_blank" rel="noopener" class="btn-outline">
+                                <i class="fas fa-location-dot"></i>
+                                <span>Lihat Peta</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-header-bar">
+                            <h4>Resepsi</h4>
+                        </div>
+                        <div class="event-body">
+                            <div class="event-day">Sabtu, 14 Juni 2026</div>
+                            <span class="event-time">11:00 WIB — Selesai</span>
+                            <div class="event-venue">Lokasi Resepsi</div>
+                            <p class="event-addr">Lokasi acara belum diisi</p>
+                            <a href="#acara" target="_blank" rel="noopener" class="btn-outline">
+                                <i class="fas fa-location-dot"></i>
+                                <span>Lihat Peta</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-global-actions rv">
+                    <a id="btn-maps" href="#acara" target="_blank" rel="noopener" class="btn-ink">
+                        <i class="fas fa-map-location-dot"></i>
+                        <span>Petunjuk Lokasi</span>
+                    </a>
+                    <a id="btn-calendar" href="#acara" target="_blank" rel="noopener" class="btn-outline">
+                        <i class="far fa-calendar-plus"></i>
+                        <span>Simpan Kalender</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. KISAH CINTA — 3-COLUMN FEATURE CHRONOLOGY ================= -->
+        <section class="section" id="story" style="padding-top:1.5rem;">
+            <div class="container">
+                <div class="page-flag rv">
+                    <span>RUBRIK KHUSUS · FEATURE</span>
+                    <span class="flag-red">KRONOLOGI CINTA</span>
+                    <span>WARTA BAHAGIA</span>
+                </div>
+
+                <div class="section-head rv">
+                    <span class="kicker">Laporan Perjalanan</span>
+                    <h2>Kisah Kami</h2>
+                    <p class="sub">Catatan perjalanan dari perkenalan pertama hingga hari janji suci.</p>
+                </div>
+
+                <div class="timeline rv">
+                    <div class="timeline-item">
+                        <span class="story-date">Bab 01</span>
+                        <h4>Awal Pertemuan</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="story-date">Bab 02</span>
+                        <h4>Merajut Kasih</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="story-date">Bab 03</span>
+                        <h4>Menuju Pelaminan</h4>
+                        <p>Cerita perjalanan cinta belum diisi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8. GALERI — PRESS PROOF PHOTO ESSAY ================= -->
+        <section class="section" id="galeri" style="padding-top:1.5rem;">
+            <div class="container">
+                <div class="page-flag rv">
+                    <span>HALAMAN 04 · ESAI FOTO</span>
+                    <span class="flag-red">ARSIP REDAKSI</span>
+                    <span>WARTA BAHAGIA</span>
+                </div>
+
+                <div class="section-head rv">
+                    <span class="kicker">Dokumentasi Pilihan</span>
+                    <h2>Arsip Foto</h2>
+                    <p class="sub">Sentuh potret cetak monokrom untuk menikmati warna aslinya secara penuh.</p>
+                    <div class="fleuron-divider" aria-hidden="true"></div>
+                </div>
+
+                <div id="gallery" class="gallery-grid rv">
+                    <div class="g-item" onclick="openLb(0)"><img src="../../asset/img/pre1.jpeg" alt="Galeri 1" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(1)"><img src="../../asset/img/pre3.jpeg" alt="Galeri 2" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(2)"><img src="../../asset/img/pre6.jpeg" alt="Galeri 3" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(3)"><img src="../../asset/img/pre8.jpeg" alt="Galeri 4" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(4)"><img src="../../asset/img/pre2.jpeg" alt="Galeri 5" loading="lazy"></div>
+                    <div class="g-item" onclick="openLb(5)"><img src="../../asset/img/pre4.jpeg" alt="Galeri 6" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lightbox -->
+        <div class="lb-backdrop" id="lb-backdrop" onclick="closeLbOutside(event)">
+            <div class="lb-inner"><img id="lb-img" src="" alt="Foto Galeri"></div>
+            <span class="lb-counter" id="lb-counter">01 / 06</span>
+            <button type="button" class="lb-btn lb-close" onclick="closeLb()" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
+            <button type="button" class="lb-btn lb-prev" onclick="lbNav(-1)" aria-label="Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+            <button type="button" class="lb-btn lb-next" onclick="lbNav(1)" aria-label="Berikutnya"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- ================= 9. TANDA KASIH — VINTAGE POSTAL DRAFT VOUCHERS ================= -->
+        <section class="section" id="gift" style="padding-top:1.5rem;">
+            <div class="container">
+                <div class="page-flag rv">
+                    <span>HALAMAN 05 · WESEL &amp; BINGKISAN</span>
+                    <span class="flag-red">TANDA KASIH</span>
+                    <span>WARTA BAHAGIA</span>
+                </div>
+
+                <div class="section-head rv">
+                    <span class="kicker">Wedding Gift</span>
+                    <h2>Tanda Kasih</h2>
+                    <p class="sub">Doa restu Anda merupakan karunia terindah bagi kami. Jika berkenan mengirimkan tanda kasih, dapat melalui:</p>
+                </div>
+
+                <div class="gift-grid rv">
+                    <div class="gift-card">
+                        <div class="gift-top">
+                            <span class="gift-bank-pill"><img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA"></span>
+                            <span class="gift-voucher-code">WESEL · NO. 01</span>
+                        </div>
+                        <div class="gift-number">Nomor rekening belum diisi</div>
+                        <p class="gift-owner">a.n. Unnamed (Mempelai Wanita)</p>
+                        <button type="button" class="btn-ghost-paper" onclick="copyText('Nomor rekening belum diisi', this)">
+                            <i class="far fa-copy"></i>
+                            <span>Salin Rekening</span>
+                        </button>
+                    </div>
+
+                    <div class="gift-card">
+                        <div class="gift-top">
+                            <span class="gift-bank-pill"><img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA"></span>
+                            <span class="gift-voucher-code">WESEL · NO. 02</span>
+                        </div>
+                        <div class="gift-number">Nomor rekening belum diisi</div>
+                        <p class="gift-owner">a.n. Unnamed (Mempelai Pria)</p>
+                        <button type="button" class="btn-ghost-paper" onclick="copyText('Nomor rekening belum diisi', this)">
+                            <i class="far fa-copy"></i>
+                            <span>Salin Rekening</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 10. FAQ — TANYA JAWAB REDAKSI ================= -->
+        <section class="section" id="faq" style="padding-top:1.5rem;">
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Kolom Informasi</span>
+                    <h2>Tanya Jawab Redaksi</h2>
+                    <p class="sub">Panduan singkat demi kelancaran dan kenyamanan bersama.</p>
+                </div>
+
+                <div class="faq-list rv">
+                    <details name="faq">
+                        <summary id="faq-1">Apakah tersedia area parkir?</summary>
+                        <p>Ya, tersedia area parkir luas untuk kendaraan roda dua maupun roda empat di lokasi acara.</p>
+                    </details>
+                    <details name="faq">
+                        <summary id="faq-2">Apakah ada rekomendasi busana?</summary>
+                        <p>Kami menyarankan busana formal klasik bernuansa monokrom, krem koran, cokelat hangat, atau hitam elegan.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 11. UCAPAN & DOA — SURAT PEMBACA ================= -->
+        <section class="section" id="ucapan" style="padding-top:1.5rem;">
+            <div class="container">
+                <div class="page-flag rv">
+                    <span>HALAMAN 06 · KONFIRMASI &amp; DOA</span>
+                    <span class="flag-red">SURAT PEMBACA</span>
+                    <span>WARTA BAHAGIA</span>
+                </div>
+
+                <div class="section-head rv">
+                    <span class="kicker">Wishes &amp; RSVP</span>
+                    <h2>Surat Pembaca</h2>
+                    <p class="sub">Titipkan doa terbaik dan konfirmasi kehadiran Anda di kolom redaksi kami.</p>
+                </div>
+
+                <div class="ucapan-grid">
+                    <div class="uc-panel rv">
+                        <div class="uc-stamp" aria-hidden="true"></div>
+                        <h3>Kirim Surat</h3>
+                        <p>Sampaikan doa tulus sekaligus konfirmasi kehadiranmu.</p>
+                        <label class="field-label" for="uc-name">Nama Pengirim</label>
+                        <input type="text" class="uc-input" id="uc-name" placeholder="Nama lengkap Anda..." maxlength="60">
+                        <span class="field-label">Konfirmasi Kehadiran</span>
+                        <div class="attend-opts">
+                            <input type="radio" name="attend" id="att-hadir" value="hadir"><label for="att-hadir"><i class="fas fa-check"></i>Hadir</label>
+                            <input type="radio" name="attend" id="att-mungkin" value="mungkin"><label for="att-mungkin"><i class="fas fa-question"></i>Mungkin</label>
+                            <input type="radio" name="attend" id="att-tidak" value="tidak"><label for="att-tidak"><i class="fas fa-xmark"></i>Tidak</label>
+                        </div>
+                        <label class="field-label" for="uc-msg">Isi Surat &amp; Doa</label>
+                        <textarea class="uc-input" id="uc-msg" placeholder="Tulis doa dan ucapan terbaikmu..." maxlength="350"></textarea>
+                        <button type="button" class="btn-ink" id="btn-kirim" onclick="kirimUcapan()" style="width:100%;">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Kirim Ke Redaksi</span>
+                        </button>
+                    </div>
+
+                    <div class="uc-panel rv">
+                        <h3>Ucapan Tamu</h3>
+                        <p>Doa-doa indah dari keluarga dan sahabat terkasih.</p>
+                        <div class="stats">
+                            <div class="stat"><b id="st-hadir">0</b><span>Hadir</span></div>
+                            <div class="stat"><b id="st-mungkin">0</b><span>Mungkin</span></div>
+                            <div class="stat"><b id="st-tidak">0</b><span>Tidak</span></div>
+                        </div>
+                        <div class="ucapan-list" id="ucapan-list">
+                            <div class="ucapan-empty" id="uc-empty">Belum ada surat pembaca. Jadilah yang pertama!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= 12. FOOTER — CARBON-BLACK BROADSHEET COLOPHON ================= -->
+    <footer>
+        <div class="footer-card rv">
+            <div class="footer-photo">
+                <img src="../../asset/img/pre5.jpeg" alt="Unnamed &amp; Unnamed">
+            </div>
+
+            <div class="footer-colophon-brand">Warta Bahagia</div>
+            <div class="footer-thanks">Terima Kasih</div>
+            <p class="footer-note">
+                Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami menghaturkan terima kasih yang sebesar-besarnya. Sampai berjumpa di hari bahagia kami.
+            </p>
+            <div class="footer-names">Unnamed &amp; Unnamed</div>
+            <div class="footer-date">14 · 06 · 2026</div>
+
+            <div id="invitaa-watermark" class="invitaa-wm-dark">
+                <span class="inv-wm-label">Crafted with &#9829; by</span>
+                <a class="inv-wm-link" href="https://invitaa.id" target="_blank" rel="noopener noreferrer" aria-label="Invitaa.id — Undangan Pernikahan Digital">
+                    <img class="inv-wm-logo" src="../../brand/invitaa-logo-gold.png" alt="Invitaa.id" loading="lazy" />
+                </a>
+                <span class="inv-wm-sub">Undangan Pernikahan Digital</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Carbon-Ink Newsroom Dock -->
+    <nav class="dock" id="dock" aria-label="Navigasi Undangan">
+        <a href="#home" data-target="home" class="active" aria-label="Beranda"><i class="fas fa-house"></i></a>
+        <a href="#mempelai" data-target="mempelai" aria-label="Mempelai"><i class="fas fa-heart"></i></a>
+        <a href="#acara" data-target="acara" aria-label="Acara"><i class="far fa-calendar"></i></a>
+        <a href="#galeri" data-target="galeri" aria-label="Galeri"><i class="far fa-images"></i></a>
+        <a href="#ucapan" data-target="ucapan" aria-label="Ucapan"><i class="far fa-comment-dots"></i></a>
+        <span class="sep"></span>
+        <button type="button" id="audioControl" onclick="toggleAudio()" aria-label="Putar / jeda musik"><i class="fas fa-compact-disc"></i></button>
+    </nav>
+
+    <script>
+        var CONFIG = {
+            couple: 'Unnamed & Unnamed',
+            eventStart: '2026-06-14T08:00:00+07:00',
+            eventEnd: '2026-06-14T14:00:00+07:00',
+            location: 'Lokasi acara belum diisi',
+            apiUrl: '',
+            audioStart: 0,
+            gallery: [
+                '../../asset/img/pre1.jpeg',
+                '../../asset/img/pre3.jpeg',
+                '../../asset/img/pre6.jpeg',
+                '../../asset/img/pre8.jpeg',
+                '../../asset/img/pre2.jpeg',
+                '../../asset/img/pre4.jpeg'
+            ]
+        };
+        const $ = id => document.getElementById(id);
+
+        const toName = new URLSearchParams(location.search).get('to');
+        if (toName && $('guest-name')) $('guest-name').textContent = toName;
+
+        (function () {
+            const fmt = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+            const url = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+                + '&text=' + encodeURIComponent('Pernikahan ' + CONFIG.couple)
+                + '&dates=' + fmt(CONFIG.eventStart) + '/' + fmt(CONFIG.eventEnd)
+                + '&details=' + encodeURIComponent('Akad Nikah & Resepsi Pernikahan')
+                + '&location=' + encodeURIComponent(CONFIG.location);
+            ['btn-calendar', 'btn-calendar-hero', 'btn-calendar-cd'].forEach(id => {
+                const el = $(id);
+                if (el) el.href = url;
+            });
+        })();
+
+        const rvIo = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('in'); rvIo.unobserve(e.target); }
+        }), { threshold: 0.08 });
+        document.querySelectorAll('.rv').forEach(el => rvIo.observe(el));
+
+        let isPlaying = false, opened = false;
+        function openInvitation() {
+            if (opened) return;
+            opened = true;
+            const audio = $('myAudio');
+            if (audio) {
+                audio.currentTime = CONFIG.audioStart || 0;
+                audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+            }
+            $('cover').classList.add('gone');
+            document.body.classList.remove('locked');
+            window.scrollTo(0, 0);
+            $('dock').classList.add('show');
+            document.querySelectorAll('#home .rv, #ayat .rv').forEach(el => el.classList.add('in'));
+        }
+
+        function setPlaying(s) {
+            isPlaying = s;
+            const c = $('audioControl');
+            if (!c) return;
+            c.classList.toggle('playing', s);
+            c.innerHTML = s ? '<i class="fas fa-compact-disc"></i>' : '<i class="fas fa-volume-xmark"></i>';
+        }
+
+        function toggleAudio() {
+            const a = $('myAudio');
+            if (!a) return;
+            if (isPlaying) { a.pause(); setPlaying(false); }
+            else { a.play().then(() => setPlaying(true)).catch(() => { }); }
+        }
+
+        addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - innerHeight;
+            $('progress').style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+        }, { passive: true });
+
+        const dockLinks = document.querySelectorAll('.dock a');
+        const spyIo = new IntersectionObserver(es => es.forEach(en => {
+            if (en.isIntersecting) dockLinks.forEach(a => a.classList.toggle('active', a.dataset.target === en.target.id));
+        }), { rootMargin: '-45% 0px -50% 0px' });
+        dockLinks.forEach(a => { const s = $(a.dataset.target); if (s) spyIo.observe(s); });
+
+        /* Lightbox */
+        let lbCurrent = 0;
+        const lbEl = $('lb-backdrop');
+        function getGalleryUrls() {
+            const imgs = Array.from(document.querySelectorAll('#gallery .g-item img'));
+            return imgs.length ? imgs.map(i => i.src) : CONFIG.gallery;
+        }
+        function openLb(i) { lbCurrent = i; lbEl.classList.add('active'); document.body.style.overflow = 'hidden'; updateLb(true); }
+        function closeLb() { lbEl.classList.remove('active'); document.body.style.overflow = ''; }
+        function closeLbOutside(e) { if (e.target === lbEl || e.target.classList.contains('lb-inner')) closeLb(); }
+        function lbNav(d) { const u = getGalleryUrls(); lbCurrent = (lbCurrent + d + u.length) % u.length; updateLb(false); }
+        function updateLb(instant) {
+            const u = getGalleryUrls();
+            const img = $('lb-img');
+            if (!instant) { img.style.opacity = '0'; img.style.transform = 'scale(0.97)'; }
+            setTimeout(() => { img.src = u[lbCurrent] || ''; img.style.opacity = '1'; img.style.transform = 'scale(1)'; }, instant ? 0 : 180);
+            $('lb-counter').textContent = String(lbCurrent + 1).padStart(2, '0') + ' / ' + String(u.length).padStart(2, '0');
+        }
+        document.addEventListener('keydown', e => {
+            if (!lbEl.classList.contains('active')) return;
+            if (e.key === 'ArrowRight') lbNav(1);
+            if (e.key === 'ArrowLeft') lbNav(-1);
+            if (e.key === 'Escape') closeLb();
+        });
+
+        /* Toast & Copy */
+        function showToast(msg) {
+            const t = $('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+        }
+        function copyText(text, btn) {
+            const numEl = btn && btn.closest('.gift-card') && btn.closest('.gift-card').querySelector('.gift-number');
+            const val = (numEl && numEl.textContent.trim()) || text;
+            const done = () => {
+                showToast('Nomor rekening berhasil disalin');
+                if (btn) {
+                    const orig = btn.innerHTML;
+                    btn.classList.add('copied');
+                    btn.innerHTML = '<i class="fas fa-check"></i><span>Tersalin</span>';
+                    setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = orig; }, 2000);
+                }
+            };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(val).then(done);
+            else {
+                const ta = document.createElement('textarea');
+                ta.value = val; ta.style.cssText = 'position:fixed;opacity:0';
+                document.body.appendChild(ta); ta.select();
+                document.execCommand('copy'); ta.remove(); done();
+            }
+        }
+
+        /* Ucapan & RSVP */
+        const AVATAR_COLORS = ['#181614', '#8b2626', '#3a342e', '#6b1a1a', '#554d44', '#2c2824'];
+        const escHtml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        function renderUcapan(data) {
+            const list = $('ucapan-list');
+            const count = { hadir: 0, mungkin: 0, tidak: 0 };
+            if (!Array.isArray(data) || !data.length) {
+                list.innerHTML = '<div class="ucapan-empty" id="uc-empty">Belum ada surat pembaca. Jadilah yang pertama!</div>';
+            } else {
+                list.innerHTML = '';
+                data.forEach(u => {
+                    const key = u.kehadiran === 'hadir' ? 'hadir' : u.kehadiran === 'mungkin' ? 'mungkin' : 'tidak';
+                    count[key]++;
+                    const label = key === 'hadir' ? 'Hadir' : key === 'mungkin' ? 'Mungkin' : 'Tidak Hadir';
+                    const init = (String(u.nama || '?').trim()[0] || '?').toUpperCase();
+                    const color = AVATAR_COLORS[init.charCodeAt(0) % AVATAR_COLORS.length];
+                    const el = document.createElement('div');
+                    el.className = 'wish';
+                    el.innerHTML = '<div class="wish-avatar" style="background:' + color + '">' + escHtml(init) + '</div>'
+                        + '<div><div class="wish-head"><span class="wish-name">' + escHtml(u.nama) + '</span>'
+                        + '<span class="wish-attend ' + key + '">' + label + '</span></div>'
+                        + '<p>' + escHtml(u.pesan) + '</p></div>';
+                    list.appendChild(el);
+                });
+            }
+            $('st-hadir').textContent = count.hadir;
+            $('st-mungkin').textContent = count.mungkin;
+            $('st-tidak').textContent = count.tidak;
+        }
+        async function fetchUcapan() {
+            try {
+                if (!CONFIG.apiUrl) { renderUcapan(JSON.parse(localStorage.getItem('ucapan_warta_bahagia') || '[]')); return; }
+                renderUcapan(await (await fetch(CONFIG.apiUrl)).json());
+            } catch (_) { renderUcapan([]); }
+        }
+        async function kirimUcapan() {
+            const name = $('uc-name').value.trim();
+            const att = document.querySelector('input[name="attend"]:checked');
+            const msg = $('uc-msg').value.trim();
+            if (!name) return showToast('Mohon isi nama kamu dulu ya');
+            if (!att) return showToast('Mohon pilih konfirmasi kehadiran');
+            if (!msg) return showToast('Mohon tulis ucapannya dulu ya');
+            const btn = $('btn-kirim');
+            btn.disabled = true;
+            try {
+                const local = JSON.parse(localStorage.getItem('ucapan_warta_bahagia') || '[]');
+                local.unshift({ nama: name, kehadiran: att.value, pesan: msg });
+                localStorage.setItem('ucapan_warta_bahagia', JSON.stringify(local));
+                renderUcapan(local);
+                $('uc-name').value = ''; $('uc-msg').value = ''; att.checked = false;
+                showToast('Surat pembaca berhasil dikirim');
+            } finally { btn.disabled = false; }
+        }
+        if (toName && $('uc-name')) $('uc-name').value = toName;
+        fetchUcapan();
+
+        /* Countdown */
+        const target = new Date(CONFIG.eventStart).getTime();
+        function tick() {
+            const diff = isNaN(target) ? 0 : Math.max(0, target - Date.now());
+            const pad = n => String(n).padStart(2, '0');
+            $('cd-days').textContent = pad(Math.floor(diff / 86400000));
+            $('cd-hours').textContent = pad(Math.floor(diff % 86400000 / 3600000));
+            $('cd-min').textContent = pad(Math.floor(diff % 3600000 / 60000));
+            $('cd-sec').textContent = pad(Math.floor(diff % 60000 / 1000));
+        }
+        tick();
+        setInterval(tick, 1000);
+    </script>
+
+    <script data-invitaa-guest-prefill="1">
+        (function () {
+            try {
+                var rawTo = (new URLSearchParams(window.location.search).get('to') || '').trim();
+                var lower = rawTo.toLowerCase();
+                if (rawTo && lower !== 'bapak / ibu / saudara/i' && lower !== 'tamu undangan' && lower !== 'nama tamu') {
+                    var el = document.getElementById('uc-name');
+                    if (el && !el.value) el.value = rawTo;
+                }
+            } catch (e) { }
+        })();
+    </script>
+</body>
+
+</html>
