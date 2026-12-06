@@ -1,11 +1,11 @@
 import React, { useState } from "react"
-import { Link, useSearchParams } from "react-router-dom"
+import { Link, useLocation, useSearchParams } from "react-router-dom"
 import {
+  AlertCircle,
   ArrowLeft,
   CheckCircle2,
   Eye,
   EyeOff,
-  KeyRound,
   Loader2,
   Mail,
 } from "lucide-react"
@@ -15,12 +15,11 @@ import { Input, Label } from "@/components/ui/input"
 import { forgotPasswordApi, resetPasswordApi } from "@/lib/api"
 
 export default function ForgotPasswordPage() {
+  const location = useLocation()
   const [searchParams] = useSearchParams()
-  const initialToken = searchParams.get("token") || ""
-
-  const [mode, setMode] = useState<"forgot" | "reset">(
-    initialToken ? "reset" : "forgot"
-  )
+  const urlToken = (searchParams.get("token") || "").trim()
+  const isResetRoute =
+    location.pathname.includes("reset-password") || Boolean(urlToken)
 
   // Forgot state
   const [email, setEmail] = useState("")
@@ -28,8 +27,7 @@ export default function ForgotPasswordPage() {
   const [forgotSuccess, setForgotSuccess] = useState("")
   const [forgotError, setForgotError] = useState("")
 
-  // Reset state
-  const [token, setToken] = useState(initialToken)
+  // Reset state (token stays hidden in state from URL ?token=...)
   const [newPassword, setNewPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [showNewPassword, setShowNewPassword] = useState(false)
@@ -47,7 +45,7 @@ export default function ForgotPasswordPage() {
       const res = await forgotPasswordApi(email.trim())
       setForgotSuccess(
         res?.message ||
-          `Instruksi reset password telah dikirim ke ${email.trim()}. Silakan cek kotak masuk atau folder spam email Anda.`
+          `Tautan reset password telah dikirim ke ${email.trim()}. Silakan cek kotak masuk atau folder spam email Anda.`
       )
     } catch (err: any) {
       setForgotError(
@@ -62,8 +60,10 @@ export default function ForgotPasswordPage() {
     e.preventDefault()
     setResetError("")
 
-    if (!token.trim()) {
-      setResetError("Token reset password wajib diisi.")
+    if (!urlToken) {
+      setResetError(
+        "Tautan reset password tidak valid. Silakan minta tautan baru."
+      )
       return
     }
     if (newPassword.length < 6) {
@@ -77,12 +77,12 @@ export default function ForgotPasswordPage() {
 
     setResetLoading(true)
     try {
-      await resetPasswordApi(token.trim(), newPassword)
+      await resetPasswordApi(urlToken, newPassword)
       setResetSuccess(true)
     } catch (err: any) {
       setResetError(
         err?.message ||
-          "Gagal mereset password. Pastikan token masih valid dan belum kedaluwarsa."
+          "Gagal mereset password. Tautan mungkin sudah kedaluwarsa, silakan ajukan ulang."
       )
     } finally {
       setResetLoading(false)
@@ -106,16 +106,16 @@ export default function ForgotPasswordPage() {
               <BrandLogo variant="light" className="h-10 w-auto" />
             </Link>
             <h1 className="text-xl font-bold">
-              {mode === "forgot" ? "Lupa Password" : "Buat Password Baru"}
+              {isResetRoute ? "Buat Password Baru" : "Lupa Password"}
             </h1>
             <p className="text-xs text-[#6B5B4E]">
-              {mode === "forgot"
-                ? "Masukkan email akun Anda untuk menerima tautan atau token reset password."
-                : "Masukkan token reset dari email dan atur password baru Anda."}
+              {isResetRoute
+                ? "Masukkan password baru untuk akun Invitaa Anda."
+                : "Masukkan email akun Anda untuk menerima tautan reset password."}
             </p>
           </div>
 
-          {mode === "forgot" ? (
+          {!isResetRoute ? (
             <form onSubmit={handleForgotSubmit} className="space-y-4">
               {forgotSuccess && (
                 <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-start gap-2.5">
@@ -166,22 +166,9 @@ export default function ForgotPasswordPage() {
                     Mengirim...
                   </>
                 ) : (
-                  "Kirim Instruksi Reset"
+                  "Kirim Tautan Reset"
                 )}
               </Button>
-
-              <div className="pt-2 border-t border-[#F0E8DE] text-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode("reset")
-                    setForgotError("")
-                  }}
-                  className="text-xs font-semibold text-[#A8763E] hover:underline cursor-pointer"
-                >
-                  Sudah punya token reset? Atur password baru
-                </button>
-              </div>
             </form>
           ) : resetSuccess ? (
             <div className="space-y-4 text-center py-2">
@@ -201,29 +188,26 @@ export default function ForgotPasswordPage() {
                 <Link to="/login">Masuk ke Dashboard</Link>
               </Button>
             </div>
+          ) : !urlToken ? (
+            <div className="space-y-4 text-center py-2">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-600 grid place-items-center mx-auto">
+                <AlertCircle className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <h2 className="text-base font-bold text-[#2C2018]">
+                  Tautan Reset Tidak Valid
+                </h2>
+                <p className="text-xs text-[#6B5B4E]">
+                  Tautan reset password tidak ditemukan atau sudah kedaluwarsa.
+                  Silakan ajukan permintaan reset password baru.
+                </p>
+              </div>
+              <Button variant="gold" className="w-full h-11 rounded-xl" asChild>
+                <Link to="/forgot-password">Minta Tautan Reset Baru</Link>
+              </Button>
+            </div>
           ) : (
             <form onSubmit={handleResetSubmit} className="space-y-4">
-              <div>
-                <Label htmlFor="reset-token" className="text-xs text-[#6B5B4E]">
-                  Token Reset Password
-                </Label>
-                <div className="relative mt-1">
-                  <KeyRound className="w-4 h-4 text-[#8C7868] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <Input
-                    id="reset-token"
-                    type="text"
-                    required
-                    placeholder="Tempel token dari email"
-                    value={token}
-                    onChange={(e) => {
-                      setToken(e.target.value)
-                      if (resetError) setResetError("")
-                    }}
-                    className="h-11 rounded-xl pl-10 font-mono text-xs"
-                  />
-                </div>
-              </div>
-
               <div>
                 <Label
                   htmlFor="reset-new-password"
@@ -305,19 +289,6 @@ export default function ForgotPasswordPage() {
                   "Simpan Password Baru"
                 )}
               </Button>
-
-              <div className="pt-2 border-t border-[#F0E8DE] text-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode("forgot")
-                    setResetError("")
-                  }}
-                  className="text-xs font-semibold text-[#6B5B4E] hover:text-[#2C2018] hover:underline cursor-pointer"
-                >
-                  Belum menerima email? Kirim ulang permintaan reset
-                </button>
-              </div>
             </form>
           )}
         </div>
