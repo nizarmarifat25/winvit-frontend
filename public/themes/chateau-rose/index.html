@@ -1,0 +1,2090 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Undangan Pernikahan Rangga & Andini — Château Rosé (Parisian Bridgerton & Rococo Pastel Pink).">
+    <meta name="theme-color" content="#341320">
+    <meta property="og:title" content="Château Rosé — Rangga & Andini">
+    <meta property="og:description" content="Undangan Pernikahan Digital Nuansa Parisian Bridgerton & Mawar Pastel — Château Rosé">
+    <meta property="og:image" content="assets/chateau-rose-thumb.jpg">
+    <link rel="icon" type="image/jpeg" href="assets/chateau-rose-thumb.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Château Rosé — The Wedding of Rangga &amp; Andini</title>
+
+    <style>
+        /* =====================================================================
+           THEME: CHÂTEAU ROSÉ — Parisian Bridgerton & Rococo Pastel Pink
+           Versailles Boiserie Doors · 3D Gold Rococo Oval Cameo · English Roses
+           Pearl Rose Wax Seal · Velvet Rosewood & Champagne Gold Ballroom
+        ===================================================================== */
+        :root {
+            --blush: #fbf0f3;
+            --porcelain: #fff8fa;
+            --blush-deep: #f3dce3;
+            --ink: #3c1824;
+            --ink-soft: #754e5c;
+            --rose: #cc6684;
+            --rose-soft: rgba(204, 102, 132, 0.25);
+            --rosewood: #341320;
+            --rosewood-deep: #1e0911;
+            --gold: #c49b5a;
+            --gold-bright: #e3c488;
+            --gold-line: rgba(196, 155, 90, 0.36);
+            --shadow-salon: 0 26px 56px -28px rgba(60, 24, 36, 0.28);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: clip; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--blush);
+            background-image: url('assets/rococo-damask-tile.png');
+            color: var(--ink);
+            line-height: 1.75;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        body.locked { overflow: hidden; height: 100vh; }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; }
+        :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2.5px; width: 0;
+            z-index: 10040;
+            background: linear-gradient(90deg, var(--rose), var(--gold), var(--rosewood));
+            transition: width 0.08s linear;
+        }
+
+        /* =====================================================================
+           MOTION & FLOATING ROSE PETALS
+        ===================================================================== */
+        @keyframes btnPulseRose {
+            0% { box-shadow: 0 12px 26px -10px rgba(52, 19, 32, 0.55), 0 0 0 0 rgba(204, 102, 132, 0.45); }
+            70% { box-shadow: 0 12px 26px -10px rgba(52, 19, 32, 0.55), 0 0 0 12px rgba(204, 102, 132, 0); }
+            100% { box-shadow: 0 12px 26px -10px rgba(52, 19, 32, 0.55), 0 0 0 0 rgba(204, 102, 132, 0); }
+        }
+
+        @keyframes petalDrift {
+            0% { transform: translate3d(0, -10%, 0) rotate(0deg); opacity: 0; }
+            14% { opacity: 0.72; }
+            84% { opacity: 0.66; }
+            100% { transform: translate3d(62px, 110vh, 0) rotate(210deg); opacity: 0; }
+        }
+
+        @keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+        .rv { opacity: 0; transform: translateY(20px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+        .rv.in { opacity: 1; transform: none; }
+
+        .container { width: min(1040px, 100%); margin: 0 auto; padding: 0 1.4rem; position: relative; z-index: 4; }
+        .section { position: relative; padding: 5.2rem 0; overflow: clip; }
+        .has-garland { padding-top: clamp(7.4rem, 13.5vw, 11.4rem) !important; }
+
+        /* Section Header — Parisian Regency Editorial */
+        .section-head { text-align: center; margin-bottom: 3rem; position: relative; z-index: 4; }
+
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.45rem;
+        }
+        .kicker::before, .kicker::after {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-head h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(2.25rem, 5.8vw, 3.45rem);
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            line-height: 1.08;
+            margin-bottom: 0.45rem;
+        }
+
+        .section-head .sub {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--ink-soft);
+            max-width: 48ch;
+            margin: 0 auto;
+        }
+
+        .rose-divider {
+            width: min(350px, 80vw);
+            aspect-ratio: 1040 / 220;
+            margin: 0.85rem auto 0;
+            background: url('assets/rose-ribbon-divider.png') center / contain no-repeat;
+        }
+
+        /* =====================================================================
+           ABUNDANT PARISIAN ROSE & ROCOCO FLORAL ORNAMENT SYSTEM
+        ===================================================================== */
+        .sec-garland-top {
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1280px, 102vw);
+            height: clamp(120px, 14vw, 185px);
+            background: url('assets/rose-garland-canopy.png') top center / 100% auto no-repeat;
+            -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.88;
+        }
+
+        .sec-spray-tl, .sec-spray-tr {
+            position: absolute;
+            top: -12px;
+            width: clamp(160px, 22vw, 300px);
+            aspect-ratio: 605 / 679;
+            background: url('assets/rose-corner-spray.png') left top / contain no-repeat;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.84;
+        }
+        .sec-spray-tl { left: -12px; }
+        .sec-spray-tr { right: -12px; transform: scaleX(-1); }
+
+        .sec-bouquet-bl, .sec-bouquet-br, .sec-bouquet-tl, .sec-bouquet-tr {
+            position: absolute;
+            width: clamp(128px, 17vw, 226px);
+            aspect-ratio: 740 / 734;
+            background: url('assets/rose-bouquet-cluster.png') center / contain no-repeat;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.88;
+        }
+        .sec-bouquet-bl { bottom: -18px; left: -18px; transform: scaleX(-1); }
+        .sec-bouquet-br { bottom: -18px; right: -18px; }
+        .sec-bouquet-tl { top: -18px; left: -18px; transform: rotate(90deg); }
+        .sec-bouquet-tr { top: -18px; right: -18px; transform: scaleX(-1) rotate(90deg); }
+
+        /* Illuminated Blush Roses on Deep Velvet Rosewood Ballroom & Footer */
+        .ballroom-band .sec-garland-top,
+        footer .sec-spray-tl,
+        footer .sec-spray-tr {
+            opacity: 0.86;
+            filter: drop-shadow(0 0 16px rgba(244, 190, 208, 0.25));
+        }
+        .ballroom-band .sec-bouquet-bl,
+        .ballroom-band .sec-bouquet-br,
+        footer .sec-bouquet-bl,
+        footer .sec-bouquet-br {
+            opacity: 0.9;
+            filter: drop-shadow(0 0 18px rgba(244, 190, 208, 0.26));
+        }
+
+        /* =====================================================================
+           BUTTONS — VELVET ROSEWOOD, CHAMPAGNE GOLD & BLUSH SILK
+        ===================================================================== */
+        .btn-rosewood {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.62rem;
+            padding: 0.9rem 2rem;
+            border: 1px solid var(--gold);
+            border-radius: 999px;
+            background: linear-gradient(135deg, #4b1c2e, #2d0e1a);
+            color: var(--porcelain);
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+            transition: transform 0.3s var(--ease), background 0.25s, box-shadow 0.25s;
+        }
+        .btn-rosewood:hover { transform: translateY(-2px); background: linear-gradient(135deg, var(--rose), #a84866); box-shadow: 0 14px 26px -12px rgba(204, 102, 132, 0.55); }
+
+        .btn-blush-outline {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+            padding: 0.84rem 1.7rem;
+            border: 1px solid var(--gold);
+            border-radius: 999px;
+            background: rgba(255, 248, 250, 0.9);
+            color: var(--ink);
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase;
+            transition: background 0.25s, color 0.25s, transform 0.25s;
+        }
+        .btn-blush-outline:hover { background: var(--rosewood); color: var(--porcelain); transform: translateY(-2px); }
+
+        .btn-gold {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+            padding: 0.88rem 1.95rem;
+            border: 1px solid var(--gold-bright);
+            border-radius: 999px;
+            background: linear-gradient(135deg, #dfbe82, #c19652);
+            color: var(--rosewood-deep);
+            font-size: 0.71rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+            transition: transform 0.28s var(--ease), filter 0.25s;
+        }
+        .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+        .btn-ghost-blush {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+            padding: 0.86rem 1.75rem;
+            border: 1px solid rgba(227, 196, 136, 0.72);
+            border-radius: 999px;
+            background: rgba(255, 248, 250, 0.07);
+            color: var(--porcelain);
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase;
+            transition: background 0.25s, color 0.25s, transform 0.25s;
+        }
+        .btn-ghost-blush:hover, .btn-ghost-blush.copied { background: var(--gold-bright); color: var(--rosewood-deep); transform: translateY(-2px); }
+
+        /* =====================================================================
+           1. COVER — SLIDING VERSAILLES BOISERIE DOORS + WAX SEAL (0 <img>!)
+        ===================================================================== */
+        #cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(0.9rem, 2.5vw, 1.8rem);
+            overflow: hidden;
+            transition: opacity 0.9s var(--ease), visibility 0.9s;
+        }
+
+        .chateau-door {
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 50.2%;
+            background-color: var(--blush-deep);
+            background-image:
+                linear-gradient(180deg, rgba(255, 248, 250, 0.52), rgba(243, 220, 227, 0.3)),
+                url('assets/rococo-damask-tile.png');
+            box-shadow: inset 0 0 80px rgba(132, 66, 90, 0.14);
+            transition: transform 1.05s var(--ease);
+            z-index: 1;
+        }
+        /* Gilded Versailles Boiserie Wall-Panel Molding on Each Door */
+        .chateau-door::before {
+            content: '';
+            position: absolute;
+            inset: clamp(18px, 3vw, 40px);
+            border: 1.5px solid rgba(196, 155, 90, 0.55);
+            box-shadow: inset 0 0 0 6px transparent, inset 0 0 0 7px rgba(196, 155, 90, 0.28);
+            pointer-events: none;
+        }
+        .chateau-door.left { left: 0; border-right: 2px solid rgba(196, 155, 90, 0.65); }
+        .chateau-door.right { right: 0; border-left: 2px solid rgba(196, 155, 90, 0.65); }
+
+        #cover.gone .chateau-door.left { transform: translateX(-102%); }
+        #cover.gone .chateau-door.right { transform: translateX(102%); }
+        #cover.gone .cover-shell { opacity: 0; transform: scale(0.95); }
+        #cover.gone { opacity: 0; visibility: hidden; pointer-events: none; transition-delay: 0.25s; }
+
+        .cover-garland {
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1220px, 104vw);
+            height: clamp(130px, 16vw, 220px);
+            background: url('assets/rose-garland-canopy.png') top center / 100% auto no-repeat;
+            -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.92;
+        }
+
+        .cover-spray-tl {
+            position: absolute;
+            top: -10px; left: -12px;
+            width: clamp(175px, 24vw, 330px);
+            aspect-ratio: 605 / 679;
+            background: url('assets/rose-corner-spray.png') left top / contain no-repeat;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.94;
+        }
+
+        .cover-bouquet-bl {
+            position: absolute;
+            left: -18px; bottom: -18px;
+            width: clamp(150px, 21vw, 270px);
+            aspect-ratio: 740 / 734;
+            background: url('assets/rose-bouquet-cluster.png') center / contain no-repeat;
+            transform: scaleX(-1);
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.92;
+        }
+
+        .cover-bouquet-br {
+            position: absolute;
+            right: -18px; bottom: -18px;
+            width: clamp(155px, 22vw, 280px);
+            aspect-ratio: 740 / 734;
+            background: url('assets/rose-bouquet-cluster.png') center / contain no-repeat;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.92;
+        }
+
+        .cover-shell {
+            position: relative;
+            z-index: 4;
+            width: min(560px, 100%);
+            transition: opacity 0.55s var(--ease), transform 0.65s var(--ease);
+        }
+
+        .placard-rose-tr {
+            position: absolute;
+            top: -28px; right: -26px;
+            width: clamp(92px, 13vw, 134px);
+            aspect-ratio: 740 / 734;
+            background: url('assets/rose-bouquet-cluster.png') center / contain no-repeat;
+            transform: rotate(-12deg);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .placard-rose-bl {
+            position: absolute;
+            bottom: -26px; left: -26px;
+            width: clamp(86px, 12vw, 126px);
+            aspect-ratio: 740 / 734;
+            background: url('assets/rose-bouquet-cluster.png') center / contain no-repeat;
+            transform: scaleX(-1) rotate(-10deg);
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .cover-card {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            max-height: 92svh;
+            overflow-y: auto;
+            padding: clamp(2rem, 4.4vw, 2.9rem) clamp(1.45rem, 4vw, 2.75rem);
+            background-color: rgba(255, 248, 250, 0.95);
+            background-image: url('assets/rococo-damask-tile.png');
+            border: 1.5px solid var(--gold);
+            border-radius: 26px;
+            box-shadow: 0 34px 72px -24px rgba(52, 19, 32, 0.42), inset 0 0 0 7px rgba(255, 248, 250, 0.9), inset 0 0 0 8.5px var(--gold-line);
+            text-align: center;
+        }
+
+        .cover-script {
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(1.75rem, 4.6vw, 2.25rem);
+            color: var(--rose);
+            line-height: 1.1;
+            margin-bottom: 0.25rem;
+        }
+
+        .cover-names {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(2.35rem, 7.6vw, 3.7rem);
+            letter-spacing: 0.03em;
+            color: var(--ink);
+            line-height: 1.06;
+            margin-bottom: 0.55rem;
+        }
+
+        .cover-date-rule {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.34rem 1.25rem;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            margin-bottom: 1.2rem;
+        }
+        .cover-date-rule .cover-date-line {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.08rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin: 0;
+        }
+
+        .cover-guest-box {
+            position: relative;
+            max-width: 385px;
+            margin: 0 auto 1.45rem;
+            padding: 0.95rem 4.1rem 1rem 1.35rem;
+            border: 1px solid var(--gold-line);
+            border-radius: 16px;
+            background: rgba(251, 240, 243, 0.82);
+            text-align: left;
+        }
+
+        .cover-guest-box small {
+            display: block;
+            font-size: 0.62rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.2rem;
+        }
+
+        #guest-name {
+            display: block;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.38rem;
+            font-weight: 700;
+            color: var(--ink);
+            word-break: break-word;
+            line-height: 1.3;
+        }
+
+        .cover-seal {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 52px;
+            height: 52px;
+            background: url('assets/pearl-wax-seal.png') center / contain no-repeat;
+            pointer-events: none;
+        }
+
+        #btn-open { animation: btnPulseRose 3s infinite; }
+
+        .cover-hint {
+            margin-top: 0.78rem;
+            font-size: 0.64rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+        }
+
+        /* =====================================================================
+           2. HERO — VERSAILLES CHÂTEAU & 3D GOLD ROCOCO CAMEO (STRICTLY 1 <img>!)
+        ===================================================================== */
+        .hero {
+            position: relative;
+            min-height: clamp(620px, 84svh, 780px);
+            display: flex;
+            align-items: center;
+            padding: clamp(5.8rem, 10vw, 7.6rem) 0 clamp(6.4rem, 10vw, 8.6rem);
+            overflow: hidden;
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .hero-chateau-bg {
+            position: absolute;
+            left: 50%;
+            bottom: -14px;
+            transform: translateX(-50%);
+            width: min(1480px, 118vw);
+            aspect-ratio: 1600 / 620;
+            max-height: 460px;
+            background: url('assets/chateau-garden-arch.png') center bottom / contain no-repeat;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.78;
+        }
+
+        /* Floating Rose Petals */
+        .petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; }
+        .petal {
+            position: absolute;
+            top: -8%;
+            width: 18px; height: 18px;
+            background: url('assets/rose-petal.png') center / contain no-repeat;
+            opacity: 0;
+            animation: petalDrift linear infinite;
+        }
+        .petal:nth-child(1) { left: 8%; width: 15px; height: 15px; animation-duration: 13s; animation-delay: 0s; }
+        .petal:nth-child(2) { left: 20%; width: 20px; height: 20px; animation-duration: 16s; animation-delay: 2.1s; }
+        .petal:nth-child(3) { left: 33%; width: 14px; height: 14px; animation-duration: 14s; animation-delay: 4.5s; }
+        .petal:nth-child(4) { left: 47%; width: 19px; height: 19px; animation-duration: 17s; animation-delay: 1.2s; }
+        .petal:nth-child(5) { left: 60%; width: 16px; height: 16px; animation-duration: 15s; animation-delay: 3.3s; }
+        .petal:nth-child(6) { left: 73%; width: 21px; height: 21px; animation-duration: 18s; animation-delay: 0.8s; }
+        .petal:nth-child(7) { left: 84%; width: 15px; height: 15px; animation-duration: 13.5s; animation-delay: 4.0s; }
+        .petal:nth-child(8) { left: 92%; width: 18px; height: 18px; animation-duration: 15.5s; animation-delay: 2.7s; }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 0.94fr 1.06fr;
+            gap: clamp(2rem, 5vw, 3.8rem);
+            align-items: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* 3D Carved Champagne-Gold Rococo Oval Cameo Medallion */
+        .cameo-stage {
+            position: relative;
+            width: min(370px, 84vw);
+            aspect-ratio: 900 / 1120;
+            margin: 0 auto;
+        }
+
+        .cameo-stage .hero-photo,
+        .cameo-stage .person-photo,
+        .cameo-stage .footer-photo {
+            position: absolute;
+            left: 14.5%;
+            top: 15.1%;
+            width: 71%;
+            height: 73.8%;
+            border-radius: 50%;
+            overflow: hidden;
+            background: var(--blush-deep);
+            z-index: 2;
+        }
+
+        .cameo-stage .hero-photo img,
+        .cameo-stage .person-photo img,
+        .cameo-stage .footer-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            transition: transform 0.95s var(--ease);
+        }
+        .cameo-stage:hover img { transform: scale(1.04); }
+
+        .cameo-overlay {
+            position: absolute;
+            inset: 0;
+            background: url('assets/rococo-cameo-frame.png') center / contain no-repeat;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .hero-parlour {
+            position: relative;
+            text-align: left;
+            padding: 2rem 2.1rem;
+            background: rgba(255, 248, 250, 0.88);
+            backdrop-filter: blur(6px);
+            border: 1.5px solid var(--gold);
+            border-radius: 22px;
+            box-shadow: var(--shadow-salon), inset 0 0 0 6px rgba(255, 248, 250, 0.85), inset 0 0 0 7px var(--gold-line);
+        }
+
+        .hero-card-rose {
+            position: absolute;
+            right: -24px;
+            bottom: -24px;
+            width: clamp(92px, 12vw, 134px);
+            aspect-ratio: 740 / 734;
+            background: url('assets/rose-bouquet-cluster.png') center / contain no-repeat;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .hero-seal-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+        }
+        .hero-seal-mini {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            background: url('assets/pearl-wax-seal.png') center / contain no-repeat;
+        }
+        .hero-script-tag {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 1.9rem;
+            color: var(--rose);
+            line-height: 1;
+        }
+
+        .hero-names {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(2.55rem, 6.4vw, 4.05rem);
+            letter-spacing: 0.02em;
+            color: var(--ink);
+            line-height: 1.05;
+            margin-bottom: 0.9rem;
+        }
+
+        .hero-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.36rem 1.2rem;
+            border: 1px solid var(--gold);
+            border-radius: 999px;
+            background: var(--porcelain);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.08rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 1.15rem;
+        }
+
+        .hero-verse {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.18rem;
+            color: var(--ink-soft);
+            line-height: 1.78;
+            margin-bottom: 1.55rem;
+        }
+
+        /* =====================================================================
+           3. AYAT — VERSAILLES SALON BOISERIE PANEL PULL-QUOTE
+        ===================================================================== */
+        .ayat-stage {
+            position: relative;
+            overflow: clip;
+            padding: 5rem 0;
+            background: linear-gradient(180deg, rgba(255, 248, 250, 0.78), rgba(243, 220, 227, 0.55));
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .ayat-card {
+            position: relative;
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 2.9rem clamp(1.45rem, 4.5vw, 3.2rem);
+            background-color: var(--porcelain);
+            background-image: url('assets/rococo-damask-tile.png');
+            border: 1.5px solid var(--gold);
+            border-radius: 26px;
+            box-shadow: var(--shadow-salon), inset 0 0 0 7px var(--porcelain), inset 0 0 0 8.5px var(--gold-line);
+            text-align: center;
+        }
+
+        .ayat-rose-bl {
+            position: absolute;
+            left: -20px; bottom: -20px;
+            width: clamp(78px, 11vw, 120px);
+            aspect-ratio: 740 / 734;
+            background: url('assets/rose-bouquet-cluster.png') center / contain no-repeat;
+            transform: scaleX(-1);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .ayat-seal-br {
+            position: absolute;
+            right: 18px; bottom: 18px;
+            width: 48px; height: 48px;
+            background: url('assets/pearl-wax-seal.png') center / contain no-repeat;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.38rem, 4.1vw, 1.92rem);
+            line-height: 2.22;
+            direction: rtl;
+            color: var(--ink);
+            margin: 1rem 0 0.85rem;
+        }
+
+        .ayat-quote {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.14rem, 2.7vw, 1.34rem);
+            color: var(--ink-soft);
+            max-width: 54ch;
+            margin: 0.9rem auto 1rem;
+            line-height: 1.82;
+        }
+
+        .ayat-src {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--rose);
+        }
+
+        /* =====================================================================
+           4. SANG MEMPELAI — TWIN ROCOCO CAMEO PORTRAIT SALONS
+        ===================================================================== */
+        .salam-wrap { text-align: center; max-width: 640px; margin: 0 auto 3rem; position: relative; z-index: 4; }
+        .salam { font-family: 'Pinyon Script', cursive; font-size: clamp(2.35rem, 6.2vw, 3.25rem); font-weight: 400; color: var(--rose); line-height: 1.12; margin-bottom: 0.4rem; }
+        .salam-wrap p { font-size: 0.98rem; color: var(--ink-soft); }
+
+        .couple-stage {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .person {
+            position: relative;
+            padding: 2.2rem clamp(1.3rem, 3vw, 2rem) 2.5rem;
+            background-color: var(--porcelain);
+            background-image: url('assets/rococo-damask-tile.png');
+            border: 1.5px solid var(--gold);
+            border-radius: 24px;
+            box-shadow: var(--shadow-salon), inset 0 0 0 6px var(--porcelain), inset 0 0 0 7px var(--gold-line);
+            text-align: center;
+        }
+
+        .person-role {
+            display: inline-block;
+            font-size: 0.64rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--rose);
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--gold);
+            margin-bottom: 0.85rem;
+        }
+
+        .person .cameo-stage {
+            width: min(275px, 84%);
+            margin: 0 auto 0.9rem;
+        }
+
+        .person-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(1.58rem, 3.6vw, 2rem);
+            color: var(--ink);
+            line-height: 1.2;
+            margin-bottom: 0.45rem;
+        }
+
+        .person p {
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+            max-width: 30ch;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        .couple-amp {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #4b1c2e, #2b0d19);
+            color: var(--gold-bright);
+            border: 2px solid var(--gold-bright);
+            box-shadow: 0 0 0 5px var(--blush), 0 0 0 6.5px var(--gold-line);
+            display: grid;
+            place-items: center;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 2.05rem;
+            line-height: 1;
+            margin: 0 auto;
+        }
+
+        /* =====================================================================
+           5. SAVE THE DATE — SOIRÉE ROYALE VELVET ROSEWOOD BALLROOM
+        ===================================================================== */
+        .ballroom-band {
+            position: relative;
+            padding: 5.5rem 0 5.8rem;
+            text-align: center;
+            color: var(--porcelain);
+            background:
+                radial-gradient(circle at 20% 25%, rgba(232, 165, 184, 0.16), transparent 48%),
+                radial-gradient(circle at 80% 75%, rgba(227, 196, 136, 0.14), transparent 50%),
+                linear-gradient(160deg, #3c1626 0%, #210a13 100%);
+            border-top: 3px solid var(--gold);
+            border-bottom: 3px solid var(--gold);
+            overflow: hidden;
+        }
+
+        .ballroom-band::before {
+            content: '';
+            position: absolute;
+            inset: 14px;
+            border: 1px solid rgba(227, 196, 136, 0.28);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+
+        .ballroom-band .kicker { color: #f2bccb; }
+        .ballroom-band .section-head h2 { color: var(--porcelain); }
+        .ballroom-band .section-head .sub { color: rgba(255, 248, 250, 0.82); }
+
+        .ballroom-date-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.58rem 1.65rem;
+            border: 1px solid rgba(227, 196, 136, 0.65);
+            border-radius: 999px;
+            background: rgba(255, 248, 250, 0.07);
+            margin-bottom: 2.3rem;
+        }
+        .ballroom-date-pill i { color: #f2bccb; font-size: 0.88rem; }
+        .ballroom-date-pill .cover-date-line {
+            margin: 0;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--porcelain);
+        }
+
+        /* 4 Arched Versailles Ballroom Mirror Countdown Plaques */
+        #countdown {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1.15rem;
+            max-width: 670px;
+            margin: 0 auto 2.45rem;
+        }
+
+        .cd-mirror {
+            position: relative;
+            padding: 1.95rem 0.6rem 1.45rem;
+            border-radius: 72px 72px 14px 14px;
+            background: linear-gradient(180deg, rgba(255, 248, 250, 0.08), rgba(255, 248, 250, 0.03));
+            border: 1.5px solid rgba(227, 196, 136, 0.55);
+            box-shadow: 0 18px 34px -18px rgba(0, 0, 0, 0.65), inset 0 0 0 5px rgba(33, 10, 19, 0.85), inset 0 0 0 6px rgba(227, 196, 136, 0.22);
+        }
+
+        .cd-num {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.3rem, 6vw, 3.45rem);
+            font-weight: 600;
+            color: var(--porcelain);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cd-label {
+            font-size: 0.64rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-top: 0.45rem;
+        }
+
+        .ballroom-actions { display: flex; justify-content: center; gap: 0.95rem; flex-wrap: wrap; }
+
+        /* =====================================================================
+           6. RANGKAIAN ACARA — CARTES D'INVITATION REGENCY CARDS
+        ===================================================================== */
+        .event-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.85rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .event-card {
+            position: relative;
+            background-color: var(--porcelain);
+            background-image: url('assets/rococo-damask-tile.png');
+            border: 1.5px solid var(--gold);
+            border-radius: 26px;
+            box-shadow: var(--shadow-salon), inset 0 0 0 6px var(--porcelain), inset 0 0 0 7px var(--gold-line);
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.4s var(--ease);
+        }
+
+        .event-card:hover { transform: translateY(-4px); }
+
+        .event-ribbon-bar {
+            background: linear-gradient(135deg, #4b1c2e, #2b0d19);
+            color: var(--porcelain);
+            padding: 1.2rem 1.2rem;
+            margin: 7px 7px 0;
+            border-radius: 19px 19px 0 0;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .event-card h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--porcelain);
+        }
+
+        .event-body { padding: 1.9rem 1.7rem 2.15rem; position: relative; z-index: 3; }
+
+        .event-day {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.5rem;
+        }
+
+        .event-time {
+            display: inline-block;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.32rem;
+            font-weight: 600;
+            color: var(--ink);
+            padding: 0.26rem 1.25rem;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+            margin-bottom: 1.15rem;
+        }
+
+        .event-venue { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 1.28rem; color: var(--ink); margin-bottom: 0.28rem; }
+        .event-addr { font-size: 0.9rem; color: var(--ink-soft); max-width: 30ch; margin: 0 auto 1.4rem; line-height: 1.65; }
+
+        .event-rose-corner {
+            position: absolute;
+            right: -18px;
+            bottom: -18px;
+            width: 102px;
+            aspect-ratio: 740 / 734;
+            background: url('assets/rose-bouquet-cluster.png') center / contain no-repeat;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.72;
+        }
+
+        .event-global-actions { display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap; margin-top: 2.4rem; }
+
+        /* =====================================================================
+           7. KISAH CINTA — CHRONIQUE D'AMOUR REGENCY CHAPTERS
+        ===================================================================== */
+        .salon-tint {
+            background: linear-gradient(180deg, rgba(243, 220, 227, 0.52), rgba(251, 240, 243, 0.85));
+            border-top: 1px solid var(--gold-line);
+            border-bottom: 1px solid var(--gold-line);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.55rem;
+            padding-left: 3.3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 16px;
+            bottom: 16px;
+            width: 1.5px;
+            background: linear-gradient(180deg, var(--gold), var(--rose), var(--gold));
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 1.7rem 1.9rem;
+            background-color: var(--porcelain);
+            background-image: url('assets/rococo-damask-tile.png');
+            border: 1px solid var(--gold-line);
+            border-radius: 20px;
+            box-shadow: var(--shadow-salon);
+            text-align: left;
+        }
+
+        .timeline-item::before {
+            content: attr(data-bab);
+            position: absolute;
+            left: -3.3rem;
+            top: 1.55rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #4b1c2e, #2b0d19);
+            color: var(--gold-bright);
+            border: 2px solid var(--gold-bright);
+            box-shadow: 0 0 0 3px var(--blush);
+            display: grid;
+            place-items: center;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+        }
+
+        .story-date {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.35rem;
+        }
+
+        .timeline-item h4 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.42rem;
+        }
+
+        .timeline-item p { font-size: 0.93rem; color: var(--ink-soft); line-height: 1.72; }
+
+        /* =====================================================================
+           8. GALERI — GALERIE DES ROSES GILDED BENTO (ZERO BLANK CELLS!)
+        ===================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-rows: 226px;
+            gap: 1.05rem;
+        }
+
+        .g-item {
+            padding: 8px;
+            background: var(--porcelain);
+            border: 1.5px solid var(--gold-line);
+            border-radius: 18px;
+            box-shadow: var(--shadow-salon);
+            cursor: zoom-in;
+            overflow: hidden;
+            transition: transform 0.45s var(--ease), border-color 0.35s;
+        }
+
+        .g-item:nth-child(1) { grid-row: span 2; }
+        .g-item:nth-child(4),
+        .g-item:nth-child(5) { grid-column: span 2; }
+
+        .g-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 12px;
+            transition: transform 0.85s var(--ease);
+        }
+
+        .g-item:hover { transform: translateY(-4px); border-color: var(--gold); }
+        .g-item:hover img { transform: scale(1.05); }
+
+        .lb-backdrop { position: fixed; inset: 0; z-index: 99999; background: rgba(30, 9, 17, 0.96); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+        .lb-backdrop.active { opacity: 1; pointer-events: all; }
+        .lb-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 4rem 1rem; }
+        #lb-img { max-width: min(92vw, 900px); max-height: 80vh; object-fit: contain; border: 3px solid var(--gold-bright); border-radius: 12px; transition: opacity 0.22s, transform 0.35s var(--ease); }
+        .lb-btn { position: fixed; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--gold-bright); background: rgba(52, 19, 32, 0.86); color: var(--porcelain); display: grid; place-items: center; transition: background 0.25s, color 0.25s; }
+        .lb-btn:hover { background: var(--gold-bright); color: var(--rosewood-deep); }
+        .lb-close { top: 1.2rem; right: 1.2rem; }
+        .lb-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+        .lb-counter { position: fixed; top: 1.7rem; left: 1.4rem; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--gold-bright); letter-spacing: 0.16em; }
+
+        /* =====================================================================
+           9. TANDA KASIH — VELVET ROSEWOOD & CHAMPAGNE GOLD ENVELOPE CARDS
+        ===================================================================== */
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 1.85rem;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .gift-card {
+            position: relative;
+            overflow: hidden;
+            padding: 2.25rem 1.9rem;
+            text-align: left;
+            color: var(--porcelain);
+            background: linear-gradient(145deg, #42192a, #240b15);
+            border: 1.5px solid var(--gold);
+            border-radius: 22px;
+            box-shadow: var(--shadow-salon), inset 0 0 0 6px #2d0e1a, inset 0 0 0 7px rgba(227, 196, 136, 0.32);
+            transition: transform 0.4s var(--ease);
+        }
+
+        .gift-card:hover { transform: translateY(-4px); }
+
+        .gift-top { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.4rem; }
+        .gift-bank-pill { display: inline-flex; align-items: center; padding: 6px 14px; border-radius: 999px; background: var(--porcelain); color: var(--ink); }
+        .gift-bank-logo { height: 22px; width: auto; object-fit: contain; }
+        .gift-seal-mini {
+            width: 44px;
+            height: 44px;
+            background: url('assets/pearl-wax-seal.png') center / contain no-repeat;
+        }
+        .gift-number { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.38rem, 4vw, 1.68rem); font-weight: 700; color: var(--porcelain); letter-spacing: 0.08em; word-break: break-word; margin-bottom: 0.25rem; }
+        .gift-owner { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.1rem; color: rgba(255, 248, 250, 0.8); margin-bottom: 1.45rem; }
+
+        /* =====================================================================
+           10. FAQ & 11. UCAPAN — LIVRE D'OR GUESTBOOK
+        ===================================================================== */
+        .faq-list { max-width: 780px; margin: 0 auto; border-top: 1.5px solid var(--gold); }
+        .faq-list details { border-bottom: 1px solid var(--gold-line); padding: 1.25rem 0.35rem; }
+        .faq-list summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.32rem; font-weight: 700; color: var(--ink); }
+        .faq-list summary::-webkit-details-marker { display: none; }
+        .faq-list summary::after { content: '+'; width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--gold); color: var(--rose); display: grid; place-items: center; font-size: 1.05rem; transition: background 0.25s, color 0.25s, transform 0.25s; }
+        .faq-list details[open] summary::after { transform: rotate(45deg); background: var(--rosewood); color: var(--gold-bright); border-color: var(--rosewood); }
+        .faq-list details p { margin-top: 0.72rem; font-size: 0.94rem; color: var(--ink-soft); max-width: 64ch; }
+
+        .ucapan-grid { display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 1.85rem; max-width: 960px; margin: 0 auto; }
+        .uc-panel {
+            position: relative;
+            background-color: var(--porcelain);
+            background-image: url('assets/rococo-damask-tile.png');
+            border: 1.5px solid var(--gold);
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            box-shadow: var(--shadow-salon);
+        }
+
+        .uc-seal {
+            position: absolute;
+            top: 16px; right: 16px;
+            width: 48px; height: 48px;
+            background: url('assets/pearl-wax-seal.png') center / contain no-repeat;
+            pointer-events: none;
+        }
+
+        .uc-panel h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; font-weight: 700; color: var(--ink); margin-bottom: 0.2rem; padding-right: 3.8rem; }
+        .uc-panel > p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.06rem; font-style: italic; color: var(--ink-soft); margin-bottom: 1.35rem; padding-right: 3.8rem; }
+        .field-label { display: block; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.35rem; }
+        .uc-input { width: 100%; background: var(--blush); border: 1px solid var(--gold-line); border-radius: 12px; padding: 0.76rem 0.95rem; margin-bottom: 1rem; font: 0.94rem 'Plus Jakarta Sans', sans-serif; color: var(--ink); outline: none; transition: border-color 0.25s; }
+        .uc-input:focus { border-color: var(--rose); }
+        textarea.uc-input { resize: vertical; min-height: 112px; }
+        .attend-opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; margin-bottom: 1rem; }
+        .attend-opts input { position: absolute; opacity: 0; pointer-events: none; }
+        .attend-opts label { cursor: pointer; text-align: center; padding: 0.65rem 0.25rem; border: 1px solid var(--gold-line); border-radius: 12px; background: var(--blush); color: var(--ink); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: all 0.25s; }
+        .attend-opts label i { display: block; margin-bottom: 0.22rem; color: var(--rose); }
+        .attend-opts input:checked + label { background: var(--rosewood); color: var(--porcelain); border-color: var(--rosewood); }
+        .attend-opts input:checked + label i { color: var(--gold-bright); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--gold-line); border-radius: 14px; overflow: hidden; margin-bottom: 1.25rem; }
+        .stat { background: var(--blush); padding: 0.72rem 0.35rem; text-align: center; }
+        .stat + .stat { border-left: 1px solid var(--gold-line); }
+        .stat b { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.85rem; font-weight: 700; color: var(--ink); line-height: 1.05; }
+        .stat span { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+        .ucapan-list { display: flex; flex-direction: column; gap: 0.75rem; max-height: 410px; overflow-y: auto; padding-right: 4px; }
+        .ucapan-list::-webkit-scrollbar { width: 4px; }
+        .ucapan-list::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 99px; }
+        .wish { display: grid; grid-template-columns: 38px 1fr; gap: 0.8rem; padding: 0.92rem; background: var(--blush); border-left: 3px solid var(--rose); border-radius: 0 12px 12px 0; }
+        .wish-avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.05rem; color: var(--porcelain); }
+        .wish-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+        .wish-name { font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+        .wish-attend { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--gold-line); }
+        .wish-attend.hadir { background: var(--rosewood); color: var(--gold-bright); border-color: var(--rosewood); }
+        .wish-attend.mungkin { background: var(--blush-deep); color: var(--ink); }
+        .wish-attend.tidak { background: rgba(204, 102, 132, 0.14); border-color: var(--rose); color: var(--rose); }
+        .wish p { margin-top: 0.25rem; font-size: 0.9rem; color: var(--ink-soft); line-height: 1.58; word-break: break-word; }
+        .ucapan-empty { text-align: center; color: var(--ink-soft); font-style: italic; font-size: 0.92rem; padding: 2.2rem 0.5rem; }
+
+        /* =====================================================================
+           12. FOOTER — NUIT À PARIS VELVET ROSEWOOD FINALE
+        ===================================================================== */
+        footer {
+            position: relative;
+            padding: 5.8rem 1.4rem 7.8rem;
+            text-align: center;
+            color: var(--porcelain);
+            background:
+                radial-gradient(circle at 50% 18%, rgba(232, 165, 184, 0.18), transparent 52%),
+                linear-gradient(180deg, #341320 0%, #1c0810 100%);
+            border-top: 3px solid var(--gold);
+            overflow: hidden;
+        }
+
+        .footer-card { position: relative; z-index: 4; max-width: 560px; margin: 0 auto; }
+
+        footer .cameo-stage {
+            width: 224px;
+            margin: 0 auto 1rem;
+        }
+
+        .footer-thanks {
+            font-family: 'Pinyon Script', cursive;
+            font-weight: 400;
+            font-size: clamp(2.85rem, 8.2vw, 4.1rem);
+            color: var(--gold-bright);
+            line-height: 1.08;
+            margin-bottom: 0.55rem;
+        }
+
+        .footer-note {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.12rem;
+            color: rgba(255, 248, 250, 0.82);
+            max-width: 44ch;
+            margin: 0 auto 1.45rem;
+            line-height: 1.75;
+        }
+
+        .footer-names {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            font-size: clamp(1.85rem, 5.4vw, 2.55rem);
+            letter-spacing: 0.06em;
+            color: var(--porcelain);
+            line-height: 1.15;
+        }
+
+        .footer-date {
+            font-size: 0.72rem;
+            letter-spacing: 0.28em;
+            color: var(--gold-bright);
+            margin: 0.45rem 0 0;
+        }
+
+        /* =====================================================================
+           FLOATING VELVET ROSEWOOD DOCK
+        ===================================================================== */
+        .dock {
+            position: fixed;
+            left: 50%;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            transform: translate(-50%, 150%);
+            z-index: 10050;
+            display: flex; align-items: center; gap: 5px;
+            padding: 6px 8px; border-radius: 999px;
+            background: rgba(52, 19, 32, 0.94);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(227, 196, 136, 0.52);
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+            transition: transform 0.75s var(--ease);
+        }
+        .dock.show { transform: translate(-50%, 0); }
+        .dock a, .dock button { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: var(--porcelain); display: grid; place-items: center; font-size: 0.88rem; transition: background 0.25s, color 0.25s; }
+        .dock a.active, .dock a:hover { background: var(--gold-bright); color: var(--rosewood-deep); }
+        .dock .sep { width: 1px; height: 20px; margin: 0 3px; background: rgba(227, 196, 136, 0.34); }
+        #audioControl.playing i { animation: orbitSpin 4.5s linear infinite; }
+
+        .toast {
+            position: fixed; left: 50%; top: 22px; transform: translate(-50%, -28px);
+            z-index: 100001; background: var(--rosewood); color: var(--porcelain);
+            border: 1px solid var(--gold-bright); border-radius: 999px;
+            padding: 0.65rem 1.45rem; font-size: 0.78rem; letter-spacing: 0.06em;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+            opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.35s var(--ease);
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        /* =====================================================================
+           RESPONSIVE
+        ===================================================================== */
+        @media (max-width: 860px) {
+            .section { padding: 4.1rem 0; }
+            .hero { padding: 5.4rem 0 5.6rem; min-height: auto; }
+            .hero-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+            .hero-parlour { text-align: center; }
+            .hero-seal-row { justify-content: center; }
+            .couple-stage { grid-template-columns: 1fr; gap: 1.35rem; max-width: 440px; margin: 0 auto; }
+            .event-list { grid-template-columns: 1fr; max-width: 460px; }
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 186px; }
+            .g-item:nth-child(1) { grid-row: span 2; }
+            .g-item:nth-child(4), .g-item:nth-child(5) { grid-column: span 1; }
+            .g-item:nth-child(6) { grid-column: span 2; }
+            .ucapan-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .cover-card { padding: 1.85rem 1.25rem 2.15rem; }
+            .cover-garland { height: 140px; width: 112vw; }
+            .cover-spray-tl { width: 145px; }
+            .cover-bouquet-bl, .cover-bouquet-br { width: 122px; opacity: 0.85; }
+            .placard-rose-tr { width: 74px; top: -22px; right: -16px; }
+            .placard-rose-bl { width: 64px; bottom: -26px; left: -18px; }
+            .sec-garland-top { height: 130px; width: 110vw; }
+            .has-garland { padding-top: 6.8rem !important; }
+            .sec-spray-tl, .sec-spray-tr { width: 132px; opacity: 0.72; }
+            .sec-bouquet-bl, .sec-bouquet-br, .sec-bouquet-tl, .sec-bouquet-tr { width: 106px; opacity: 0.78; }
+            .cameo-stage { width: min(295px, 80vw); }
+            .hero-parlour { padding: 1.55rem 1.25rem; }
+            .hero-card-rose { width: 82px; right: -12px; bottom: -14px; }
+            #countdown { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 300px; gap: 0.85rem; }
+            .timeline { padding-left: 2.7rem; }
+            .timeline::before { left: 16px; }
+            .timeline-item { padding: 1.35rem 1.2rem; }
+            .timeline-item::before { left: -2.7rem; width: 32px; height: 32px; font-size: 0.85rem; }
+            .uc-panel { padding: 1.65rem 1.2rem; }
+            .uc-seal { width: 40px; height: 40px; top: 14px; right: 14px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* ================= INVITAA.ID BRAND WATERMARK ================= */
+        #invitaa-watermark {
+            position: relative !important; z-index: 6 !important;
+            margin: 2.2rem auto 0 !important; padding: 1.3rem 0 0 !important;
+            display: flex !important; flex-direction: column !important; align-items: center !important;
+            justify-content: center !important; gap: 0.55rem !important; text-align: center !important;
+            max-width: 300px !important; font-family: 'Plus Jakarta Sans', sans-serif !important;
+        }
+        #invitaa-watermark::before {
+            content: "" !important; display: block !important; width: 44px !important; height: 1px !important;
+            margin-bottom: 0.35rem !important; background: linear-gradient(90deg, transparent, rgba(227, 196, 136, 0.58), transparent) !important;
+        }
+        #invitaa-watermark .inv-wm-label {
+            margin: 0 !important; padding: 0 !important; font-size: 9px !important; font-weight: 500 !important;
+            letter-spacing: 0.2em !important; text-transform: uppercase !important; color: rgba(255, 248, 250, 0.65) !important;
+        }
+        #invitaa-watermark .inv-wm-link {
+            display: inline-flex !important; align-items: center !important; justify-content: center !important;
+            padding: 7px 16px !important; border-radius: 999px !important; text-decoration: none !important;
+            background: rgba(255, 248, 250, 0.08) !important; border: 1px solid rgba(227, 196, 136, 0.38) !important;
+            opacity: 0.95 !important; transition: transform 0.25s ease, opacity 0.25s ease !important;
+        }
+        #invitaa-watermark .inv-wm-link:hover { opacity: 1 !important; transform: translateY(-1px) !important; }
+        #invitaa-watermark .inv-wm-logo { display: block !important; height: 22px !important; width: auto !important; object-fit: contain !important; }
+        #invitaa-watermark .inv-wm-sub { margin: 0 !important; padding: 0 !important; font-size: 9.5px !important; letter-spacing: 0.08em !important; color: rgba(255, 248, 250, 0.5) !important; }
+    </style>
+</head>
+
+<body class="locked">
+
+    <audio src="../../asset/audio/bs.mp3" id="myAudio" loop preload="metadata"></audio>
+    <div class="progress-bar" id="progress"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- ================= 1. COVER — SLIDING VERSAILLES BOISERIE DOORS (0 <img>!) ================= -->
+    <div id="cover">
+        <div class="chateau-door left" aria-hidden="true"></div>
+        <div class="chateau-door right" aria-hidden="true"></div>
+        <div class="cover-garland" aria-hidden="true"></div>
+        <div class="cover-spray-tl" aria-hidden="true"></div>
+        <div class="cover-bouquet-bl" aria-hidden="true"></div>
+        <div class="cover-bouquet-br" aria-hidden="true"></div>
+
+        <div class="cover-shell">
+            <div class="placard-rose-tr" aria-hidden="true"></div>
+            <div class="placard-rose-bl" aria-hidden="true"></div>
+            <div class="cover-card">
+                <div class="rose-divider" aria-hidden="true" style="margin-top:0;margin-bottom:0.55rem;"></div>
+                <p class="cover-script">The Royal Wedding</p>
+                <div class="cover-names">Rangga &amp; Andini</div>
+
+                <div class="cover-date-rule">
+                    <span class="cover-date-line">Sabtu, 19 Juni 2027</span>
+                </div>
+
+                <div class="cover-guest-box">
+                    <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+                    <span id="guest-name">Tamu Undangan</span>
+                    <div class="cover-seal" aria-hidden="true"></div>
+                </div>
+
+                <button type="button" class="btn-rosewood" id="btn-open" onclick="openInvitation()">
+                    <i class="far fa-envelope-open"></i>
+                    <span>Buka Undangan</span>
+                </button>
+                <p class="cover-hint">Ketuk untuk membuka gerbang château</p>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- ================= 2. HERO — VERSAILLES GARDEN & ROCOCO CAMEO (STRICTLY 1 <img>!) ================= -->
+        <header class="hero" id="home">
+            <div class="sec-garland-top" aria-hidden="true"></div>
+            <div class="hero-chateau-bg" aria-hidden="true"></div>
+            <div class="petals" aria-hidden="true">
+                <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+                <span class="petal"></span><span class="petal"></span><span class="petal"></span>
+                <span class="petal"></span><span class="petal"></span>
+            </div>
+
+            <div class="container">
+                <div class="hero-grid rv">
+                    <div class="cameo-stage">
+                        <div class="hero-photo">
+                            <img src="../../asset/img/pre3.jpeg" alt="Rangga &amp; Andini">
+                        </div>
+                        <div class="cameo-overlay" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="hero-parlour">
+                        <div class="hero-card-rose" aria-hidden="true"></div>
+                        <div class="hero-seal-row">
+                            <div class="hero-seal-mini" aria-hidden="true"></div>
+                            <span class="hero-script-tag">Château Rosé</span>
+                        </div>
+                        <h1 class="hero-names">Rangga &amp; Andini</h1>
+                        <div class="hero-date">
+                            <span>Sabtu</span><span>·</span><span>19 Juni 2027</span>
+                        </div>
+                        <p class="hero-verse">
+                            Di tengah taman mawar yang mekar penuh, dua hati merangkai janji abadi dalam kehangatan cinta, doa restu, dan keanggunan selamanya.
+                        </p>
+                        <a class="btn-rosewood" id="btn-calendar-hero" href="#acara" target="_blank" rel="noopener">
+                            <i class="far fa-calendar-plus"></i>
+                            <span>Simpan Tanggal</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= 3. AYAT — SALON DE VERSAILLES PULL-QUOTE ================= -->
+        <section class="ayat-stage" id="ayat">
+            <div class="sec-spray-tl" aria-hidden="true"></div>
+            <div class="sec-spray-tr" aria-hidden="true"></div>
+            <div class="container">
+                <div class="ayat-card rv">
+                    <div class="rose-divider" aria-hidden="true" style="margin-top:0;margin-bottom:0.6rem;"></div>
+                    <p class="arabic">
+                        وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓاْ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً
+                    </p>
+                    <p class="ayat-quote">
+                        “Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+                    </p>
+                    <p class="ayat-src">Q.S. Ar-Rum : 21</p>
+                    <div class="ayat-rose-bl" aria-hidden="true"></div>
+                    <div class="ayat-seal-br" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 4. SANG MEMPELAI — TWIN ROCOCO CAMEO PORTRAITS ================= -->
+        <section class="section" id="mempelai">
+            <div class="sec-spray-tr" aria-hidden="true"></div>
+            <div class="sec-bouquet-bl" aria-hidden="true"></div>
+            <div class="container">
+                <div class="salam-wrap rv">
+                    <span class="kicker">Sang Mempelai</span>
+                    <h2 class="salam">Assalamu’alaikum Wr. Wb.</h2>
+                    <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami:</p>
+                    <div class="rose-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="couple-stage rv">
+                    <article class="person">
+                        <span class="person-role">Mempelai Wanita</span>
+                        <div class="cameo-stage">
+                            <div class="person-photo">
+                                <img src="../../asset/img/crop1.jpeg" alt="Mempelai Wanita">
+                            </div>
+                            <div class="cameo-overlay" aria-hidden="true"></div>
+                        </div>
+                        <h3 class="person-name">Andini Prameswari Putri</h3>
+                        <p>Putri pertama dari Bapak Hendra Kusuma &amp; Ibu Ratna Sari</p>
+                    </article>
+
+                    <div class="couple-amp" aria-hidden="true">&amp;</div>
+
+                    <article class="person">
+                        <span class="person-role">Mempelai Pria</span>
+                        <div class="cameo-stage">
+                            <div class="person-photo">
+                                <img src="../../asset/img/crop2.jpeg" alt="Mempelai Pria">
+                            </div>
+                            <div class="cameo-overlay" aria-hidden="true"></div>
+                        </div>
+                        <h3 class="person-name">Rangga Pratama Wijaya</h3>
+                        <p>Putra pertama dari Bapak Suryo Wijaya &amp; Ibu Kartika Dewi</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 5. SAVE THE DATE — SOIRÉE ROYALE VELVET ROSEWOOD BALLROOM ================= -->
+        <section class="ballroom-band has-garland" id="countdown-section">
+            <div class="sec-garland-top" aria-hidden="true"></div>
+            <div class="sec-bouquet-bl" aria-hidden="true"></div>
+            <div class="sec-bouquet-br" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-head rv" style="margin-bottom:1.85rem;">
+                    <span class="kicker">Menghitung Hari</span>
+                    <h2>Save The Date</h2>
+                    <p class="sub">Menanti perayaan malam penuh kehangatan, lantunan doa, dan keindahan bersama orang-orang terkasih.</p>
+                    <div class="rose-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="ballroom-date-pill rv">
+                    <i class="far fa-calendar"></i>
+                    <span class="cover-date-line">Sabtu, 19 Juni 2027</span>
+                </div>
+
+                <div id="countdown" class="rv">
+                    <div class="cd-mirror">
+                        <div class="cd-num" id="cd-days">00</div>
+                        <div class="cd-label">Hari</div>
+                    </div>
+                    <div class="cd-mirror">
+                        <div class="cd-num" id="cd-hours">00</div>
+                        <div class="cd-label">Jam</div>
+                    </div>
+                    <div class="cd-mirror">
+                        <div class="cd-num" id="cd-min">00</div>
+                        <div class="cd-label">Menit</div>
+                    </div>
+                    <div class="cd-mirror">
+                        <div class="cd-num" id="cd-sec">00</div>
+                        <div class="cd-label">Detik</div>
+                    </div>
+                </div>
+
+                <div class="ballroom-actions rv">
+                    <a class="btn-gold" id="btn-calendar-cd" href="#acara" target="_blank" rel="noopener">
+                        <i class="far fa-calendar-check"></i>
+                        <span>Simpan ke Kalender</span>
+                    </a>
+                    <a class="btn-ghost-blush" href="#acara">
+                        <i class="far fa-clock"></i>
+                        <span>Lihat Rangkaian Acara</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 6. RANGKAIAN ACARA — CARTES D'INVITATION ================= -->
+        <section class="section" id="acara">
+            <div class="sec-spray-tl" aria-hidden="true"></div>
+            <div class="sec-spray-tr" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Waktu &amp; Tempat</span>
+                    <h2>Rangkaian Acara</h2>
+                    <p class="sub">Kehadiran serta doa restu Bapak/Ibu/Saudara/i merupakan kehormatan dan kebahagiaan bagi kami.</p>
+                    <div class="rose-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="event-list rv">
+                    <article class="event-card">
+                        <div class="event-ribbon-bar">
+                            <h4>Akad Nikah</h4>
+                        </div>
+                        <div class="event-body">
+                            <p class="event-day">Sabtu, 19 Juni 2027</p>
+                            <p class="event-time">08:00 WIB — 10:00 WIB</p>
+                            <p class="event-venue">Paviliun Jardin de Rose</p>
+                            <p class="event-addr">Jl. Kebahagiaan No. 14, Bandung</p>
+                            <a class="btn-blush-outline" href="https://maps.google.com" target="_blank" rel="noopener">
+                                <i class="fas fa-location-dot"></i>
+                                <span>Lihat Peta</span>
+                            </a>
+                        </div>
+                        <div class="event-rose-corner" aria-hidden="true"></div>
+                    </article>
+
+                    <article class="event-card">
+                        <div class="event-ribbon-bar">
+                            <h4>Resepsi</h4>
+                        </div>
+                        <div class="event-body">
+                            <p class="event-day">Sabtu, 19 Juni 2027</p>
+                            <p class="event-time">11:00 WIB — Selesai</p>
+                            <p class="event-venue">Grand Ballroom Château Rosé</p>
+                            <p class="event-addr">Jl. Kebahagiaan No. 14, Bandung</p>
+                            <a class="btn-blush-outline" href="https://maps.google.com" target="_blank" rel="noopener">
+                                <i class="fas fa-location-dot"></i>
+                                <span>Lihat Peta</span>
+                            </a>
+                        </div>
+                        <div class="event-rose-corner" aria-hidden="true"></div>
+                    </article>
+                </div>
+
+                <div class="event-global-actions rv">
+                    <a class="btn-rosewood" id="btn-maps" href="https://maps.google.com" target="_blank" rel="noopener">
+                        <i class="fas fa-map-location-dot"></i>
+                        <span>Petunjuk Lokasi</span>
+                    </a>
+                    <a class="btn-blush-outline" id="btn-calendar" href="#acara" target="_blank" rel="noopener">
+                        <i class="far fa-calendar-plus"></i>
+                        <span>Simpan Kalender</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 7. KISAH CINTA — CHRONIQUE D'AMOUR ================= -->
+        <section class="section salon-tint" id="story">
+            <div class="sec-spray-tr" aria-hidden="true"></div>
+            <div class="sec-bouquet-bl" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Chronique d’Amour</span>
+                    <h2>Kisah Cinta</h2>
+                    <p class="sub">Babak-babak manis yang membawa langkah kami menuju ikatan suci pernikahan.</p>
+                    <div class="rose-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="timeline rv">
+                    <article class="timeline-item" data-bab="I">
+                        <span class="story-date">Bab 01 · Pertemuan Pertama</span>
+                        <h4>Awal Cerita</h4>
+                        <p>Sebuah sapaan hangat yang tak pernah diduga menjadi awal dari kisah romantis paling bermakna dalam hidup kami.</p>
+                    </article>
+
+                    <article class="timeline-item" data-bab="II">
+                        <span class="story-date">Bab 02 · Merangkai Janji</span>
+                        <h4>Tumbuh Bersama</h4>
+                        <p>Lewat tawa, doa, dan saling menguatkan, kami meyakini bahwa cinta sejati adalah pulang pada hati yang tepat.</p>
+                    </article>
+
+                    <article class="timeline-item" data-bab="III">
+                        <span class="story-date">Bab 03 · Ikatan Suci</span>
+                        <h4>Menuju Pelaminan</h4>
+                        <p>Dengan restu keluarga tercinta, kami melangkah menuju hari bahagia untuk mengikat janji sehidup semati.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 8. GALERI — GALERIE DES ROSES ================= -->
+        <section class="section has-garland" id="galeri">
+            <div class="sec-garland-top" aria-hidden="true"></div>
+            <div class="sec-bouquet-bl" aria-hidden="true"></div>
+            <div class="sec-bouquet-br" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Galerie des Roses</span>
+                    <h2>Galeri Foto</h2>
+                    <p class="sub">Kumpulan potret hangat yang mengabadikan senyum dan romansa perjalanan kami.</p>
+                    <div class="rose-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="gallery-grid rv" id="gallery">
+                    <div class="g-item"><img src="../../asset/img/pre1.jpeg" alt="Galeri 1" loading="lazy"></div>
+                    <div class="g-item"><img src="../../asset/img/pre3.jpeg" alt="Galeri 2" loading="lazy"></div>
+                    <div class="g-item"><img src="../../asset/img/pre5.jpeg" alt="Galeri 3" loading="lazy"></div>
+                    <div class="g-item"><img src="../../asset/img/pre2.jpeg" alt="Galeri 4" loading="lazy"></div>
+                    <div class="g-item"><img src="../../asset/img/pre4.jpeg" alt="Galeri 5" loading="lazy"></div>
+                    <div class="g-item"><img src="../../asset/img/pre6.jpeg" alt="Galeri 6" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 9. TANDA KASIH — VELVET ROSEWOOD ENVELOPE CARDS ================= -->
+        <section class="section salon-tint" id="gift">
+            <div class="sec-spray-tl" aria-hidden="true"></div>
+            <div class="sec-bouquet-br" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Wedding Gift</span>
+                    <h2>Tanda Kasih</h2>
+                    <p class="sub">Doa restu Anda adalah hadiah terindah bagi kami. Namun jika berkenan memberikan tanda kasih, dapat melalui:</p>
+                    <div class="rose-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="gift-grid rv">
+                    <article class="gift-card">
+                        <div class="gift-top">
+                            <span class="gift-bank-pill">
+                                <img class="gift-bank-logo" src="../../asset/img/bca.png" alt="BCA">
+                            </span>
+                            <span class="gift-seal-mini" aria-hidden="true"></span>
+                        </div>
+                        <p class="gift-number">7280 4192 88</p>
+                        <p class="gift-owner">a.n. Andini Prameswari Putri</p>
+                        <button type="button" class="btn-ghost-blush" onclick="copyNumber(this)">
+                            <i class="far fa-copy"></i>
+                            <span>Salin Rekening</span>
+                        </button>
+                    </article>
+
+                    <article class="gift-card">
+                        <div class="gift-top">
+                            <span class="gift-bank-pill">
+                                <img class="gift-bank-logo" src="../../asset/img/bca.png" alt="BCA">
+                            </span>
+                            <span class="gift-seal-mini" aria-hidden="true"></span>
+                        </div>
+                        <p class="gift-number">7280 5610 42</p>
+                        <p class="gift-owner">a.n. Rangga Pratama Wijaya</p>
+                        <button type="button" class="btn-ghost-blush" onclick="copyNumber(this)">
+                            <i class="far fa-copy"></i>
+                            <span>Salin Rekening</span>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 10. FAQ — TANYA JAWAB ================= -->
+        <section class="section" id="faq">
+            <div class="sec-spray-tr" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Informasi Tamu</span>
+                    <h2>Tanya Jawab</h2>
+                    <p class="sub">Panduan singkat demi kelancaran dan kenyamanan kehadiran Anda.</p>
+                    <div class="rose-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="faq-list rv">
+                    <details>
+                        <summary>Apakah tersedia area parkir di lokasi acara?</summary>
+                        <p>Ya, area parkir luas serta layanan pengarah kendaraan tersedia di pelataran gedung acara.</p>
+                    </details>
+                    <details>
+                        <summary>Apakah ada rekomendasi busana (dress code)?</summary>
+                        <p>Kami menyarankan busana formal bernuansa pastel blush, ivory, champagne gold, atau dusty rose.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 11. UCAPAN & RSVP — LIVRE D'OR GUESTBOOK ================= -->
+        <section class="section salon-tint" id="ucapan">
+            <div class="sec-spray-tl" aria-hidden="true"></div>
+            <div class="sec-bouquet-br" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-head rv">
+                    <span class="kicker">Livre d’Or · RSVP</span>
+                    <h2>Ucapan &amp; Doa</h2>
+                    <p class="sub">Titipkan doa terindah serta konfirmasi kehadiran Anda pada buku tamu emas kami.</p>
+                    <div class="rose-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="ucapan-grid rv">
+                    <div class="uc-panel">
+                        <div class="uc-seal" aria-hidden="true"></div>
+                        <h3>Kirim Ucapan</h3>
+                        <p>Tuliskan doa tulus sekaligus konfirmasi kehadiranmu.</p>
+
+                        <form id="ucapan-form">
+                            <label class="field-label" for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" class="uc-input" placeholder="Nama lengkap Anda..." required>
+
+                            <span class="field-label">Konfirmasi Kehadiran</span>
+                            <div class="attend-opts">
+                                <input type="radio" name="attend" id="att-hadir" value="Hadir" checked>
+                                <label for="att-hadir"><i class="fas fa-check"></i>Hadir</label>
+
+                                <input type="radio" name="attend" id="att-mungkin" value="Mungkin">
+                                <label for="att-mungkin"><i class="fas fa-question"></i>Mungkin</label>
+
+                                <input type="radio" name="attend" id="att-tidak" value="Tidak Hadir">
+                                <label for="att-tidak"><i class="fas fa-xmark"></i>Tidak</label>
+                            </div>
+
+                            <label class="field-label" for="pesan">Ucapan &amp; Doa</label>
+                            <textarea id="pesan" class="uc-input" placeholder="Tulis doa dan ucapan terbaikmu..." required></textarea>
+
+                            <button type="submit" class="btn-rosewood" style="width:100%;">
+                                <i class="far fa-paper-plane"></i>
+                                <span>Kirim Ucapan</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="uc-panel">
+                        <h3>Buku Tamu</h3>
+                        <p>Doa-doa indah dari keluarga dan sahabat terkasih.</p>
+
+                        <div class="stats">
+                            <div class="stat"><b id="st-hadir">0</b><span>Hadir</span></div>
+                            <div class="stat"><b id="st-mungkin">0</b><span>Mungkin</span></div>
+                            <div class="stat"><b id="st-tidak">0</b><span>Tidak</span></div>
+                        </div>
+
+                        <div class="ucapan-list" id="ucapan-list">
+                            <p class="ucapan-empty">Belum ada ucapan. Jadilah yang pertama menulis doa!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= 12. FOOTER — NUIT À PARIS VELVET ROSEWOOD FINALE ================= -->
+    <footer>
+        <div class="sec-spray-tl" aria-hidden="true"></div>
+        <div class="sec-spray-tr" aria-hidden="true"></div>
+        <div class="sec-bouquet-bl" aria-hidden="true"></div>
+        <div class="sec-bouquet-br" aria-hidden="true"></div>
+        <div class="footer-card rv">
+            <div class="cameo-stage">
+                <div class="footer-photo">
+                    <img src="../../asset/img/pre6.jpeg" alt="Rangga &amp; Andini" loading="lazy">
+                </div>
+                <div class="cameo-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="rose-divider" aria-hidden="true" style="margin-top:0;margin-bottom:0.65rem;"></div>
+            <h2 class="footer-thanks">Terima Kasih</h2>
+            <p class="footer-note">
+                Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+            </p>
+            <div class="footer-names">Rangga &amp; Andini</div>
+            <p class="footer-date">19 · 06 · 2027</p>
+
+            <div id="invitaa-watermark" class="invitaa-wm-dark">
+                <p class="inv-wm-label">Crafted with &hearts; by</p>
+                <a class="inv-wm-link" href="https://invitaa.id" target="_blank" rel="noopener">
+                    <img class="inv-wm-logo" src="../../brand/invitaa-logo-gold.png" alt="Invitaa.id">
+                </a>
+                <p class="inv-wm-sub">Undangan Pernikahan Digital</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX ================= -->
+    <div class="lb-backdrop" id="lb-backdrop" aria-hidden="true">
+        <span class="lb-counter" id="lb-counter">1 / 6</span>
+        <button type="button" class="lb-btn lb-close" id="lb-close" aria-label="Tutup"><i class="fas fa-xmark"></i></button>
+        <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Sebelumnya"><i class="fas fa-chevron-left"></i></button>
+        <div class="lb-inner"><img id="lb-img" src="" alt="Preview"></div>
+        <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Berikutnya"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- ================= FLOATING VELVET ROSEWOOD DOCK ================= -->
+    <nav class="dock" id="dock" aria-label="Navigasi Undangan">
+        <a href="#home" class="active" aria-label="Beranda"><i class="fas fa-house"></i></a>
+        <a href="#mempelai" aria-label="Mempelai"><i class="fas fa-heart"></i></a>
+        <a href="#acara" aria-label="Acara"><i class="fas fa-calendar-day"></i></a>
+        <a href="#galeri" aria-label="Galeri"><i class="fas fa-images"></i></a>
+        <a href="#ucapan" aria-label="Ucapan"><i class="fas fa-comment-dots"></i></a>
+        <span class="sep" aria-hidden="true"></span>
+        <button type="button" id="audioControl" onclick="toggleAudio()" aria-label="Putar Musik">
+            <i class="fas fa-compact-disc"></i>
+        </button>
+    </nav>
+
+    <script>
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+        function showToast(msg) {
+            const t = $('#toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._tm);
+            t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+        }
+
+        function openInvitation() {
+            const cov = $('#cover');
+            if (cov) cov.classList.add('gone');
+            document.body.classList.remove('locked');
+            const dock = $('#dock');
+            if (dock) setTimeout(() => dock.classList.add('show'), 350);
+            const audio = $('#myAudio');
+            const ctrl = $('#audioControl');
+            if (audio) {
+                audio.play().then(() => { if (ctrl) ctrl.classList.add('playing'); }).catch(() => {});
+            }
+        }
+
+        function toggleAudio() {
+            const audio = $('#myAudio');
+            const ctrl = $('#audioControl');
+            if (!audio) return;
+            if (audio.paused) {
+                audio.play().then(() => ctrl && ctrl.classList.add('playing')).catch(() => {});
+            } else {
+                audio.pause();
+                if (ctrl) ctrl.classList.remove('playing');
+            }
+        }
+
+        function copyText(num, btn) {
+            const clean = String(num || '').replace(/\s+/g, '');
+            if (!clean) return;
+            navigator.clipboard?.writeText(clean).catch(() => {});
+            if (btn) {
+                btn.classList.add('copied');
+                const sp = btn.querySelector('span');
+                if (sp) sp.textContent = 'Tersalin!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    if (sp) sp.textContent = 'Salin Rekening';
+                }, 2200);
+            }
+            showToast('Nomor rekening berhasil disalin');
+        }
+
+        function copyNumber(btn) {
+            const card = btn.closest('.gift-card');
+            const numEl = card && card.querySelector('.gift-number');
+            const num = numEl ? numEl.textContent.replace(/\s+/g, '') : '';
+            copyText(num, btn);
+        }
+
+        /* ================= SCROLL REVEAL, PROGRESS & DOCK ================= */
+        const rvObs = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+        }, { threshold: 0.12 });
+        $$('.rv').forEach((el) => rvObs.observe(el));
+
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            const p = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+            const bar = $('#progress');
+            if (bar) bar.style.width = p + '%';
+
+            const ids = ['home', 'mempelai', 'acara', 'galeri', 'ucapan'];
+            let activeId = 'home';
+            for (const id of ids) {
+                const sec = document.getElementById(id);
+                if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.4) activeId = id;
+            }
+            $$('#dock a').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+        }, { passive: true });
+
+        /* ================= COUNTDOWN ================= */
+        (function initCountdown() {
+            const target = new Date('2027-06-19T08:00:00+07:00').getTime();
+            const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+            function tick() {
+                const diff = Math.max(0, target - Date.now());
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                if ($('#cd-days')) $('#cd-days').textContent = pad(d);
+                if ($('#cd-hours')) $('#cd-hours').textContent = pad(h);
+                if ($('#cd-min')) $('#cd-min').textContent = pad(m);
+                if ($('#cd-sec')) $('#cd-sec').textContent = pad(s);
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
+
+        /* ================= LIGHTBOX ================= */
+        (function initLightbox() {
+            const lb = $('#lb-backdrop');
+            const lbImg = $('#lb-img');
+            const counter = $('#lb-counter');
+            if (!lb || !lbImg) return;
+            let items = [];
+            let idx = 0;
+
+            function open(i) {
+                items = $$('#gallery .g-item img');
+                if (!items.length) return;
+                idx = (i + items.length) % items.length;
+                lbImg.src = items[idx].src;
+                if (counter) counter.textContent = `${idx + 1} / ${items.length}`;
+                lb.classList.add('active');
+                lb.setAttribute('aria-hidden', 'false');
+            }
+            function close() {
+                lb.classList.remove('active');
+                lb.setAttribute('aria-hidden', 'true');
+            }
+
+            document.addEventListener('click', (e) => {
+                const g = e.target.closest('#gallery .g-item');
+                if (!g) return;
+                const all = $$('#gallery .g-item');
+                open(all.indexOf(g));
+            });
+
+            $('#lb-close')?.addEventListener('click', close);
+            $('#lb-prev')?.addEventListener('click', () => open(idx - 1));
+            $('#lb-next')?.addEventListener('click', () => open(idx + 1));
+            lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb-inner')) close(); });
+            document.addEventListener('keydown', (e) => {
+                if (!lb.classList.contains('active')) return;
+                if (e.key === 'Escape') close();
+                if (e.key === 'ArrowLeft') open(idx - 1);
+                if (e.key === 'ArrowRight') open(idx + 1);
+            });
+        })();
+
+        /* ================= UCAPAN & RSVP ================= */
+        (function initUcapan() {
+            const KEY = 'ucapan_chateau_rose';
+            const form = $('#ucapan-form');
+            const list = $('#ucapan-list');
+            const palette = ['#341320', '#cc6684', '#c49b5a', '#754e5c'];
+
+            function esc(str) {
+                return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+            }
+
+            function load() {
+                try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; }
+            }
+
+            function render() {
+                const data = load();
+                const hadir = data.filter((x) => x.attend === 'Hadir').length;
+                const mungkin = data.filter((x) => x.attend === 'Mungkin').length;
+                const tidak = data.filter((x) => x.attend === 'Tidak Hadir').length;
+                if ($('#st-hadir')) $('#st-hadir').textContent = hadir;
+                if ($('#st-mungkin')) $('#st-mungkin').textContent = mungkin;
+                if ($('#st-tidak')) $('#st-tidak').textContent = tidak;
+
+                if (!list) return;
+                if (!data.length) {
+                    list.innerHTML = '<p class="ucapan-empty">Belum ada ucapan. Jadilah yang pertama menulis doa!</p>';
+                    return;
+                }
+                list.innerHTML = data.map((item, i) => {
+                    const cls = item.attend === 'Hadir' ? 'hadir' : item.attend === 'Mungkin' ? 'mungkin' : 'tidak';
+                    const init = (item.nama || 'T').trim().charAt(0).toUpperCase();
+                    return `
+                        <article class="wish">
+                            <div class="wish-avatar" style="background:${palette[i % palette.length]}">${esc(init)}</div>
+                            <div>
+                                <div class="wish-head">
+                                    <span class="wish-name">${esc(item.nama)}</span>
+                                    <span class="wish-attend ${cls}">${esc(item.attend)}</span>
+                                </div>
+                                <p>${esc(item.pesan)}</p>
+                            </div>
+                        </article>`;
+                }).join('');
+            }
+
+            form?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nama = $('#nama')?.value.trim();
+                const pesan = $('#pesan')?.value.trim();
+                const attend = form.querySelector('input[name="attend"]:checked')?.value || 'Hadir';
+                if (!nama || !pesan) return;
+                const data = load();
+                data.unshift({ nama, pesan, attend, ts: Date.now() });
+                try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+                form.reset();
+                render();
+                showToast('Terima kasih atas doa dan ucapannya!');
+            });
+
+            render();
+        })();
+    </script>
+
+    <!-- ================= INVITAA GUEST PREFILL ================= -->
+    <script data-invitaa-guest-prefill="1">
+        (function () {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const guest = (params.get('to') || params.get('tamu') || params.get('guest') || '').trim();
+                if (!guest) return;
+                const el = document.getElementById('guest-name');
+                if (el) el.textContent = guest;
+                const inp = document.getElementById('nama');
+                if (inp && !inp.value) inp.value = guest;
+            } catch (_) {}
+        })();
+    </script>
+</body>
+
+</html>

@@ -74,20 +74,20 @@ export function injectInvitationIntoIframe(
   const groomShort =
     invitation.couple.groom.nickname.trim() || groomFull.split(" ")[0] || ""
 
-  const displayBrideFull = brideFull || "Unnamed (Mempelai Wanita)"
-  const displayGroomFull = groomFull || "Unnamed (Mempelai Pria)"
-  const displayBrideShort = brideShort || "Unnamed"
-  const displayGroomShort = groomShort || "Unnamed"
+  const displayBrideFull = brideFull || "Andini Prameswari Putri"
+  const displayGroomFull = groomFull || "Rangga Pratama Wijaya"
+  const displayBrideShort = brideShort || "Andini"
+  const displayGroomShort = groomShort || "Rangga"
 
   const coupleShort =
     groomShort && brideShort
       ? `${groomShort} & ${brideShort}`
       : groomShort || brideShort
-        ? `${groomShort || "Unnamed"} & ${brideShort || "Unnamed"}`
-        : "Unnamed & Unnamed"
+        ? `${groomShort || "Rangga"} & ${brideShort || "Andini"}`
+        : "Rangga & Andini"
 
-  const gInit = (groomShort[0] || "U").toUpperCase()
-  const bInit = (brideShort[0] || "U").toUpperCase()
+  const gInit = (groomShort[0] || "R").toUpperCase()
+  const bInit = (brideShort[0] || "A").toUpperCase()
   const monogramText = `${gInit}&${bInit}`
 
   const brideInfoText =
@@ -95,14 +95,14 @@ export function injectInvitationIntoIframe(
     (invitation.couple.bride.fatherName.trim() ||
       invitation.couple.bride.motherName.trim()
       ? `Putri dari ${invitation.couple.bride.fatherName} & ${invitation.couple.bride.motherName}`
-      : "Info orang tua mempelai wanita belum diisi")
+      : "Putri pertama dari Bapak Hendra Kusuma & Ibu Ratna Sari")
 
   const groomInfoText =
     invitation.couple.groom.info?.trim() ||
     (invitation.couple.groom.fatherName.trim() ||
       invitation.couple.groom.motherName.trim()
       ? `Putra dari ${invitation.couple.groom.fatherName} & ${invitation.couple.groom.motherName}`
-      : "Info orang tua mempelai pria belum diisi")
+      : "Putra pertama dari Bapak Suryo Wijaya & Ibu Kartika Dewi")
 
   // =========================================================================
   // 1. COUPLE NAMES, MONOGRAMS & SPLIT TEXT ACROSS ALL 20 THEMES
@@ -772,17 +772,21 @@ export function injectInvitationIntoIframe(
     )
     .forEach((p) => addrParagraphs.add(p))
 
-  // Also catch any <p> inside #acara that has the neutral address placeholder
+  // Also catch any <p> inside #acara that has the default address placeholder
   doc.querySelectorAll("#acara p, .acara-bg p").forEach((p) => {
     const txt = (p.textContent || "").toLowerCase()
-    if (txt.includes("lokasi acara belum diisi") || txt.includes("lokasi belum diisi")) {
+    if (
+      txt.includes("lokasi acara belum diisi") ||
+      txt.includes("lokasi belum diisi") ||
+      txt.includes("jl. braga heritage no. 88")
+    ) {
       addrParagraphs.add(p)
     }
   })
 
   addrParagraphs.forEach((p) => {
     const icon = p.querySelector(":scope > i")
-    const locText = fullLocation || "Lokasi acara belum diisi"
+    const locText = fullLocation || "Jl. Braga Heritage No. 88, Bandung, Jawa Barat"
     if (icon) {
       p.innerHTML = ""
       p.appendChild(icon)
@@ -916,12 +920,12 @@ export function injectInvitationIntoIframe(
 
         const venueEl = clone.querySelector(".event-venue")
         if (venueEl) {
-          venueEl.textContent = ev.locationName || ev.name || "Lokasi belum diisi"
+          venueEl.textContent = ev.locationName || ev.name || "Grand Ballroom The Hermitage"
         }
         const addrEl = clone.querySelector(".event-addr")
         if (addrEl) {
           addrEl.textContent =
-            ev.locationAddress || ev.locationName || "Lokasi acara belum diisi"
+            ev.locationAddress || ev.locationName || "Jl. Braga Heritage No. 88, Bandung, Jawa Barat"
         }
         const evMapLink = clone.querySelector<HTMLAnchorElement>(
           'a[href*="maps.google"], a[href*="maps.app.goo.gl"], a[href="#acara"]'
@@ -1692,26 +1696,31 @@ export function injectInvitationIntoIframe(
   }
 
   // =========================================================================
-  // 9. FINAL SWEEPING PLACEHOLDER REPLACEMENT (UNNAMED / DEFAULT STRINGS)
+  // 9. FINAL SWEEPING PLACEHOLDER REPLACEMENT (DUMMY / DEFAULT STRINGS)
   // =========================================================================
   const replacements: Array<[RegExp, string]> = [
     [/Unnamed\s*&\s*Unnamed/gi, coupleShort],
+    [/Rangga\s*&\s*Andini/gi, coupleShort],
     [/Unnamed\s*\(Mempelai Wanita\)/gi, displayBrideFull],
+    [/Andini Prameswari Putri/gi, displayBrideFull],
     [/Unnamed\s*\(Mempelai Pria\)/gi, displayGroomFull],
+    [/Rangga Pratama Wijaya/gi, displayGroomFull],
     [/Info orang tua mempelai wanita belum diisi/gi, brideInfoText],
+    [/Putri pertama dari Bapak Hendra Kusuma\s*&\s*Ibu Ratna Sari/gi, brideInfoText],
     [/Info orang tua mempelai pria belum diisi/gi, groomInfoText],
-    [/Lokasi acara belum diisi/gi, fullLocation || "Lokasi acara belum diisi"],
-    [/Lokasi belum diisi/gi, primaryEvent?.locationName || "Lokasi belum diisi"],
+    [/Putra pertama dari Bapak Suryo Wijaya\s*&\s*Ibu Kartika Dewi/gi, groomInfoText],
+    [/Lokasi acara belum diisi/gi, fullLocation || "Jl. Braga Heritage No. 88, Bandung, Jawa Barat"],
+    [/Lokasi belum diisi/gi, primaryEvent?.locationName || "Grand Ballroom The Hermitage"],
     [
       /Tanggal acara belum diatur/gi,
-      dateParts ? dateParts.fullDateComma : "Tanggal acara belum diatur",
+      dateParts ? dateParts.fullDateComma : "Sabtu, 19 Juni 2027",
     ],
     [
       /Tanggal belum diatur/gi,
-      dateParts ? `${dateParts.dayNumShort} ${dateParts.monthYear}` : "Tanggal belum diatur",
+      dateParts ? `${dateParts.dayNumShort} ${dateParts.monthYear}` : "19 Juni 2027",
     ],
-    [/--\.--\.----/g, dateParts ? dateParts.dotDate : "--.--.----"],
-    [/--\s*·\s*--\s*·\s*----/g, dateParts ? dateParts.spacedDotDate : "-- · -- · ----"],
+    [/--\.--\.----/g, dateParts ? dateParts.dotDate : "19.06.2027"],
+    [/--\s*·\s*--\s*·\s*----/g, dateParts ? dateParts.spacedDotDate : "19 · 06 · 2027"],
   ]
 
   const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT)
