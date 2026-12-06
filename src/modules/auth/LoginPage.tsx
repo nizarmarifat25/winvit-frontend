@@ -114,9 +114,17 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <Label htmlFor="password" className="text-xs text-[#6B5B4E]">
-                Password
-              </Label>
+              <div className="flex items-center justify-between gap-2">
+                <Label htmlFor="password" className="text-xs text-[#6B5B4E]">
+                  Password
+                </Label>
+                <Link
+                  to="/forgot-password"
+                  className="text-xs font-semibold text-[#A8763E] hover:underline"
+                >
+                  Lupa password?
+                </Link>
+              </div>
               <div className="relative mt-1">
                 <Input
                   id="password"

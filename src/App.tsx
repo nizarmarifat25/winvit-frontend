@@ -4,6 +4,7 @@ import LandingPage from "@/modules/landing/LandingPage"
 import ThemesCatalogPage from "@/modules/landing/ThemesCatalogPage"
 import RegistrationPage from "@/modules/landing/RegistrationPage"
 import LoginPage from "@/modules/auth/LoginPage"
+import ForgotPasswordPage from "@/modules/auth/ForgotPasswordPage"
 import { CustomerDashboard } from "@/modules/customer/CustomerDashboard"
 import { AdminDashboard } from "@/modules/admin/AdminDashboard"
 import InvitationRenderer from "@/modules/renderer/InvitationRenderer"
@@ -19,6 +20,8 @@ export function App() {
           <Route path="/" element={<LandingPage />} />
           <Route path="/tema" element={<ThemesCatalogPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ForgotPasswordPage />} />
           <Route path="/daftar" element={<RegistrationPage />} />
           <Route path="/payment/success" element={<PaymentSuccessPage />} />
           <Route path="/payment/failed" element={<PaymentFailedPage />} />

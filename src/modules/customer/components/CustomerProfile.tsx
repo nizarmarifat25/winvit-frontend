@@ -6,7 +6,7 @@ import type { InvitationData } from "@/types/winvit"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Loader2, LogOut } from "lucide-react"
+import { Loader2, LogOut, ShieldCheck } from "lucide-react"
 import {
   getAccessToken,
   decodeJwt,
@@ -16,6 +16,7 @@ import {
 } from "@/lib/api"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog"
+import { ChangePasswordForm } from "@/components/ChangePasswordForm"
 
 interface CustomerProfileProps {
   draft: InvitationData
@@ -175,6 +176,24 @@ export default function CustomerProfile({
               )}
             </Button>
           </form>
+        </CardContent>
+      </Card>
+
+      <Card className="rounded-2xl shadow-xs">
+        <CardContent className="p-4 sm:p-5 space-y-4">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-[#A8763E]" />
+            <div>
+              <h2 className="text-sm font-bold text-[#2C2018]">
+                Ganti Password
+              </h2>
+              <p className="text-[11px] text-[#6B5B4E]">
+                Ubah password akun login Anda kapan saja.
+              </p>
+            </div>
+          </div>
+
+          <ChangePasswordForm />
 
           <div className="pt-3 border-t border-[#E5DDD5]">
             <Button

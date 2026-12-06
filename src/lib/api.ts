@@ -161,7 +161,9 @@ apiClient.interceptors.response.use(
     const isAuthEndpoint =
       originalRequest?.url?.includes("/auth/login") ||
       originalRequest?.url?.includes("/auth/register") ||
-      originalRequest?.url?.includes("/auth/refresh")
+      originalRequest?.url?.includes("/auth/refresh") ||
+      originalRequest?.url?.includes("/auth/forgot-password") ||
+      originalRequest?.url?.includes("/auth/reset-password")
 
     if (
       error.response?.status === 401 &&
@@ -246,6 +248,19 @@ export async function registerApi(name: string, email: string, password: string)
     refreshToken,
     claims: decodeJwt(accessToken),
   }
+}
+
+export async function forgotPasswordApi(email: string) {
+  const res = await apiClient.post("/api/v1/auth/forgot-password", { email })
+  return unwrap<any>(res.data)
+}
+
+export async function resetPasswordApi(token: string, newPassword: string) {
+  const res = await apiClient.post("/api/v1/auth/reset-password", {
+    token,
+    new_password: newPassword,
+  })
+  return unwrap<any>(res.data)
 }
 
 // ==========================================
@@ -356,6 +371,76 @@ export async function updateInvitationApi(
 
 export async function getPublicInvitationBySlugApi(slug: string) {
   const res = await apiClient.get(`/api/v1/public/invitations/${slug}`)
+  return unwrap<any>(res.data)
+}
+
+export interface AdminCreateInvitationEventPayload {
+  name: string
+  start_time: string
+  end_time: string
+  location_name: string
+  location_address: string
+  location_url: string
+  sort_order: number
+}
+
+export interface AdminCreateInvitationGiftPayload {
+  account_name: string
+  account_number: string
+  on_behalf_of: string
+  sort_order: number
+}
+
+export interface AdminCreateInvitationFaqPayload {
+  question: string
+  answer: string
+  sort_order: number
+  is_published: boolean
+}
+
+export interface AdminCreateInvitationPayload {
+  theme_id: string
+  slug: string
+  groom_name: string
+  groom_nickname: string
+  groom_info: string
+  bride_name: string
+  bride_nickname: string
+  bride_info: string
+  music_url: string | null
+  quote_preset: string | null
+  is_published: boolean
+  events: AdminCreateInvitationEventPayload[]
+  gifts: AdminCreateInvitationGiftPayload[]
+  faqs: AdminCreateInvitationFaqPayload[]
+}
+
+export async function createAdminInvitationApi(
+  payload: AdminCreateInvitationPayload
+) {
+  const res = await apiClient.post("/api/v1/admin/invitations", payload)
+  return unwrap<any>(res.data)
+}
+
+export async function getAdminInvitationsApi(params?: {
+  page?: number
+  per_page?: number
+  search?: string
+}) {
+  const res = await apiClient.get("/api/v1/admin/invitations", {
+    params: params
+      ? {
+          ...(params.page ? { page: params.page } : {}),
+          ...(params.per_page ? { per_page: params.per_page } : {}),
+          ...(params.search ? { search: params.search } : {}),
+        }
+      : undefined,
+  })
+  return unwrap<any>(res.data)
+}
+
+export async function getAdminInvitationDetailApi(id: string) {
+  const res = await apiClient.get(`/api/v1/admin/invitations/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -607,6 +692,17 @@ export async function createUserApi(payload: {
   role: "user" | "admin"
 }) {
   const res = await apiClient.post("/api/v1/users", payload)
+  return unwrap<any>(res.data)
+}
+
+export async function changePasswordApi(
+  currentPassword: string,
+  newPassword: string
+) {
+  const res = await apiClient.patch("/api/v1/users/me/password", {
+    current_password: currentPassword,
+    new_password: newPassword,
+  })
   return unwrap<any>(res.data)
 }
 

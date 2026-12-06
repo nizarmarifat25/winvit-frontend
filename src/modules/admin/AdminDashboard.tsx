@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import {
+  FileHeart,
+  KeyRound,
   Palette,
   Wallet,
   Users,
@@ -25,14 +27,17 @@ import {
   clearTokens,
   getOrdersApi,
   getAdminThemesApi,
+  getAdminInvitationsApi,
   getUsersApi,
 } from "@/lib/api"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog"
+import { ChangePasswordDialog } from "@/components/ChangePasswordForm"
 import { AdminThemesTab } from "@/modules/admin/components/AdminThemesTab"
 import { AdminUsersTab } from "@/modules/admin/components/AdminUsersTab"
+import { AdminInvitationsTab } from "@/modules/admin/components/AdminInvitationsTab"
 
-type AdminTab = "orders" | "template" | "users" | "revenue"
+type AdminTab = "orders" | "invitations" | "template" | "users" | "revenue"
 
 export function AdminDashboard() {
   const navigate = useNavigate()
@@ -44,6 +49,7 @@ export function AdminDashboard() {
   } = useWinvit()
   const [activeTab, setActiveTab] = useState<AdminTab>("orders")
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false)
+  const [changePasswordOpen, setChangePasswordOpen] = useState(false)
 
   // 1. ORDERS STATE
   const [backendOrders, setBackendOrders] = useState<any[]>([])
@@ -52,11 +58,15 @@ export function AdminDashboard() {
   const [orderStatusFilter, setOrderStatusFilter] = useState("")
   const [orderError, setOrderError] = useState("")
 
-  // 2. THEMES STATE
+  // 2. INVITATIONS STATE
+  const [adminInvitations, setAdminInvitations] = useState<any[]>([])
+  const [loadingInvitations, setLoadingInvitations] = useState(false)
+
+  // 3. THEMES STATE
   const [adminThemes, setAdminThemes] = useState<any[]>([])
   const [loadingThemes, setLoadingThemes] = useState(false)
 
-  // 3. USERS STATE
+  // 4. USERS STATE
   const [usersList, setUsersList] = useState<any[]>([])
   const [loadingUsers, setLoadingUsers] = useState(false)
   const [userSearch, setUserSearch] = useState("")
@@ -121,8 +131,25 @@ export function AdminDashboard() {
     }
   }
 
+  const fetchAdminInvitations = async () => {
+    if (!getAccessToken()) return
+    setLoadingInvitations(true)
+    try {
+      const res = await getAdminInvitationsApi()
+      const list = Array.isArray(res)
+        ? res
+        : res?.items || res?.invitations || res?.data || []
+      setAdminInvitations(Array.isArray(list) ? list : [])
+    } catch {
+      // ignore
+    } finally {
+      setLoadingInvitations(false)
+    }
+  }
+
   useEffect(() => {
     fetchOrders()
+    fetchAdminInvitations()
     fetchAdminThemes()
     fetchUsers()
   }, [])
@@ -453,6 +480,13 @@ export function AdminDashboard() {
           <span className="text-xs text-[#6B5B4E]">Admin</span>
         </div>
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setChangePasswordOpen(true)}
+            className="text-xs font-medium text-[#6B5B4E] hover:text-[#2C2018]"
+          >
+            Password
+          </button>
           <Link to="/" className="text-xs font-medium text-[#A8763E]">
             Katalog
           </Link>
@@ -487,6 +521,18 @@ export function AdminDashboard() {
               }`}
             >
               Daftar Order
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab("invitations")}
+              className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition cursor-pointer ${
+                activeTab === "invitations"
+                  ? "bg-[#2C2018] text-white"
+                  : "text-[#6B5B4E] hover:bg-[#F2ECE4]"
+              }`}
+            >
+              Kelola Undangan
             </button>
 
             <button
@@ -528,6 +574,14 @@ export function AdminDashboard() {
         </div>
 
         <div className="space-y-1.5 pt-4 border-t border-[#E5DDD5] text-xs">
+          <button
+            type="button"
+            onClick={() => setChangePasswordOpen(true)}
+            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-[#6B5B4E] hover:bg-[#F2ECE4] text-left cursor-pointer"
+          >
+            <KeyRound className="w-3.5 h-3.5 text-[#A8763E]" />
+            Ganti Password
+          </button>
           <Link
             to="/"
             className="block px-3 py-2 rounded-lg text-[#6B5B4E] hover:bg-[#F2ECE4]"
@@ -684,7 +738,18 @@ export function AdminDashboard() {
           </div>
         )}
 
-        {/* TAB 2: KELOLA TEMA (POST / PATCH /api/v1/themes) */}
+        {/* TAB 2: KELOLA UNDANGAN (GET / POST /api/v1/admin/invitations) */}
+        {activeTab === "invitations" && (
+          <AdminInvitationsTab
+            invitations={adminInvitations}
+            loadingInvitations={loadingInvitations}
+            adminThemes={adminThemes}
+            localThemes={themes}
+            onRefresh={fetchAdminInvitations}
+          />
+        )}
+
+        {/* TAB 3: KELOLA TEMA (POST / PATCH /api/v1/themes) */}
         {activeTab === "template" && (
           <AdminThemesTab
             adminThemes={adminThemes}
@@ -764,12 +829,13 @@ export function AdminDashboard() {
 
       {/* Mobile Floating Bottom App Bar */}
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-3 pb-3 pt-1 pointer-events-none">
-        <nav className="pointer-events-auto mx-auto max-w-md bg-white/95 backdrop-blur-lg border border-[#E5DDD5] shadow-[0_8px_30px_rgba(44,32,24,0.14)] rounded-2xl grid grid-cols-4 p-1.5">
+        <nav className="pointer-events-auto mx-auto max-w-md bg-white/95 backdrop-blur-lg border border-[#E5DDD5] shadow-[0_8px_30px_rgba(44,32,24,0.14)] rounded-2xl grid grid-cols-5 p-1.5">
           {[
             { id: "orders" as AdminTab, label: "Order", Icon: Receipt },
+            { id: "invitations" as AdminTab, label: "Undangan", Icon: FileHeart },
             { id: "template" as AdminTab, label: "Tema", Icon: Palette },
             { id: "users" as AdminTab, label: "Users", Icon: Users },
-            { id: "revenue" as AdminTab, label: "Pendapatan", Icon: Wallet },
+            { id: "revenue" as AdminTab, label: "Omzet", Icon: Wallet },
           ].map(({ id, label, Icon }) => {
             const active = activeTab === id
             return (
@@ -796,6 +862,11 @@ export function AdminDashboard() {
           })}
         </nav>
       </div>
+
+      <ChangePasswordDialog
+        open={changePasswordOpen}
+        onOpenChange={setChangePasswordOpen}
+      />
 
       <LogoutConfirmDialog
         open={logoutDialogOpen}
