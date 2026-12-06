@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import type { ThemeItem } from "@/types/winvit"
 import { ExternalLink, Eye } from "lucide-react"
 
@@ -25,16 +26,23 @@ export function ThemeCatalogCard({
     theme.thumbMobile || `/asset/img/thumbnails/${theme.id}/mobile.jpg`
   const cleanPromo = theme.pricePromo.replace(/[^0-9.]/g, "").trim()
 
+  const stageStyle = {
+    "--stage-accent-1": theme.palette?.[1] || "#C89B57",
+    "--stage-accent-2": theme.palette?.[2] || theme.palette?.[0] || "#E5C27A",
+  } as CSSProperties
+
   return (
     <article
       data-aos="fade-up"
       data-aos-delay={(index % 4) * 60}
       className="theme-card group bg-white border border-[#E5DDD5] rounded-2xl overflow-hidden shadow-[0_6px_24px_-12px_rgba(44,32,24,0.08)] hover:border-[#C89B57]/75 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(44,32,24,0.16)] transition-all duration-300 flex flex-col"
     >
-      {/* Visual Multi-Device Showcase Stage (Desktop + Tablet + Mobile together) */}
-      <div className="mockup-stage">
+      {/* Visual Multi-Device Showcase Stage (Fluid Asymmetric 3D Cascade) */}
+      <div className="mockup-stage" style={stageStyle}>
+        <div className="mockup-stage-aura" aria-hidden="true" />
+
         {/* Top Left Category Tag */}
-        <span className="absolute top-3 left-3 z-20 bg-white/92 backdrop-blur-md text-[#5B4B3F] text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full border border-[#E5DDD5]">
+        <span className="absolute top-3 left-3 z-20 bg-white/92 backdrop-blur-md text-[#5B4B3F] text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full border border-[#E5DDD5]/90">
           {theme.categoryName}
         </span>
 
@@ -45,7 +53,7 @@ export function ThemeCatalogCard({
           </span>
         )}
 
-        {/* Clickable Multi-Device Diorama Stage -> opens Preview */}
+        {/* Clickable Multi-Device Studio Diorama -> opens Preview */}
         <div
           role="button"
           tabIndex={0}
@@ -62,7 +70,7 @@ export function ThemeCatalogCard({
           <div className="device-ensemble">
             <div className="ensemble-shadow" aria-hidden="true" />
 
-            {/* Back Center: Desktop / Laptop */}
+            {/* Back-Left Elevated Anchor: Desktop / MacBook Pro */}
             <button
               type="button"
               title="Preview Tampilan Desktop"
@@ -74,26 +82,28 @@ export function ThemeCatalogCard({
               className="ensemble-laptop laptop-frame cursor-pointer"
             >
               <div className="laptop-lid">
-                <div className="laptop-notch" />
-                <div className="laptop-screen">
-                  <img
-                    src={thumbDesktop}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null
-                      e.currentTarget.src = theme.thumb
-                    }}
-                    alt={`${theme.title} Desktop`}
-                    loading="lazy"
-                  />
+                <div className="laptop-bezel">
+                  <div className="laptop-notch" />
+                  <div className="laptop-screen">
+                    <img
+                      src={thumbDesktop}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null
+                        e.currentTarget.src = theme.thumb
+                      }}
+                      alt={`${theme.title} Desktop`}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="laptop-glare" />
                 </div>
-                <div className="laptop-glare" />
               </div>
               <div className="laptop-base">
                 <div className="laptop-groove" />
               </div>
             </button>
 
-            {/* Front Left: Tablet */}
+            {/* Mid-Right Angled Layer: Tablet / iPad Pro */}
             <button
               type="button"
               title="Preview Tampilan Tablet"
@@ -104,23 +114,25 @@ export function ThemeCatalogCard({
               }}
               className="ensemble-tablet tablet-frame cursor-pointer"
             >
-              <div className="tablet-cam" />
-              <div className="tablet-screen">
-                <img
-                  src={thumbTablet}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null
-                    e.currentTarget.src = theme.thumb2 || theme.thumb
-                  }}
-                  alt={`${theme.title} Tablet`}
-                  loading="lazy"
-                />
+              <div className="tablet-bezel">
+                <div className="tablet-cam" />
+                <div className="tablet-screen">
+                  <img
+                    src={thumbTablet}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null
+                      e.currentTarget.src = theme.thumb2 || theme.thumb
+                    }}
+                    alt={`${theme.title} Tablet`}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="tablet-glare" />
+                <div className="tablet-home-bar" />
               </div>
-              <div className="tablet-glare" />
-              <div className="tablet-home-bar" />
             </button>
 
-            {/* Front Right: Mobile */}
+            {/* Foreground Focal Layer: Mobile / iPhone 17 Pro */}
             <button
               type="button"
               title="Preview Tampilan Mobile"
@@ -131,20 +143,22 @@ export function ThemeCatalogCard({
               }}
               className="ensemble-phone phone-frame cursor-pointer"
             >
-              <div className="phone-island" />
-              <div className="phone-screen">
-                <img
-                  src={thumbMobile}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null
-                    e.currentTarget.src = theme.thumb3 || theme.thumb
-                  }}
-                  alt={`${theme.title} Mobile`}
-                  loading="lazy"
-                />
+              <div className="phone-bezel">
+                <div className="phone-island" />
+                <div className="phone-screen">
+                  <img
+                    src={thumbMobile}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null
+                      e.currentTarget.src = theme.thumb3 || theme.thumb
+                    }}
+                    alt={`${theme.title} Mobile`}
+                    loading="lazy"
+                  />
+                </div>
+                <div className="phone-glare" />
+                <div className="phone-home-bar" />
               </div>
-              <div className="phone-glare" />
-              <div className="phone-home-bar" />
             </button>
           </div>
         </div>

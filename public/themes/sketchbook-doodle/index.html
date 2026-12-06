@@ -10,29 +10,45 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Patrick+Hand&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         /* =========================================================
-           THEME: SKETCHBOOK DOODLE — Hand-Drawn Monochrome Zine
-           Warm Sketch Paper, Fine-Liner Black Ink, Wavy Scallop Frame,
-           Playful Wedding Doodles & Taped Polaroid Scrapbook
+           THEME: SKETCHBOOK DOODLE 2.0 — Tactile Art-Journal Zine
+           Warm Cotton Sketch Paper, Fine-Liner Ink, Gouache Washes,
+           Torn Washi Tapes, Admit-One Tickets, India-Ink Chalk Spread,
+           & Polaroid Clothesline Scrapbook
         ========================================================== */
         :root {
-            --paper: #fcfbf8;
-            --paper-warm: #f5f2eb;
-            --paper-card: #ffffff;
-            --ink: #1a1a1a;
-            --ink-soft: #4e4b46;
-            --ink-mute: #858078;
-            --line: #222222;
-            --line-soft: rgba(26, 26, 26, 0.16);
-            --tape: rgba(235, 226, 206, 0.78);
+            --paper: #fcf9f2;
+            --paper-warm: #f4eee2;
+            --paper-card: #fffdf9;
+            --ink: #1e1b18;
+            --ink-soft: #524d45;
+            --ink-mute: #888074;
+            --line: #23201c;
+            --line-soft: rgba(30, 27, 24, 0.14);
+
+            /* Art-Journal Gouache & Highlighter Palette */
             --blush: #d96b70;
-            --ink-shadow: 4px 4px 0 #1a1a1a;
-            --ink-shadow-sm: 3px 3px 0 #1a1a1a;
+            --blush-soft: #f7d9d8;
+            --butter: #f8e5a0;
+            --butter-soft: #fdf4cf;
+            --sage: #7a9478;
+            --sage-soft: #dce8d6;
+            --sky-soft: #d9e7f0;
+            --charcoal: #1f1d1a;
+            --charcoal-card: #292622;
+
+            --tape-kraft: rgba(232, 217, 189, 0.84);
+            --tape-blush: rgba(242, 198, 197, 0.82);
+            --tape-sage: rgba(203, 222, 199, 0.82);
+            --tape-butter: rgba(247, 226, 152, 0.82);
+
+            --ink-shadow: 5px 5px 0 #1e1b18;
+            --ink-shadow-sm: 3px 3px 0 #1e1b18;
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
         }
 
@@ -53,7 +69,7 @@
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--paper);
             background-image:
-                radial-gradient(rgba(26, 26, 26, 0.09) 1px, transparent 1px);
+                radial-gradient(rgba(30, 27, 24, 0.1) 1.05px, transparent 1.05px);
             background-size: 22px 22px;
             color: var(--ink);
             line-height: 1.75;
@@ -66,15 +82,15 @@
             height: 100vh;
         }
 
-        /* Subtle sketchbook paper texture */
+        /* Fine handmade cotton paper grain */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 9990;
-            opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.042;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
         img {
@@ -94,7 +110,7 @@
 
         .container {
             width: 100%;
-            max-width: 980px;
+            max-width: 990px;
             margin: 0 auto;
             padding: 0 1.35rem;
             position: relative;
@@ -102,14 +118,14 @@
         }
 
         .container.narrow {
-            max-width: 720px;
+            max-width: 740px;
         }
 
         /* ── REVEAL ANIMATION ── */
         .rv {
             opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+            transform: translateY(22px);
+            transition: opacity 0.78s var(--ease), transform 0.78s var(--ease);
         }
 
         .rv.in,
@@ -118,35 +134,47 @@
             transform: translateY(0);
         }
 
-        /* ── HAND-DRAWN TYPOGRAPHY ── */
-        .hand {
-            font-family: 'Caveat', cursive;
-            font-weight: 600;
-        }
-
-        .sketch {
-            font-family: 'Patrick Hand', cursive;
-            font-weight: 400;
-        }
-
+        /* ── SHARED ART-JOURNAL UTILITIES ── */
         .section {
-            padding: 5rem 0;
+            padding: 5.2rem 0;
             position: relative;
         }
 
         .section-warm {
             background-color: var(--paper-warm);
             background-image:
-                linear-gradient(rgba(26, 26, 26, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(26, 26, 26, 0.045) 1px, transparent 1px);
-            background-size: 28px 28px;
-            border-top: 1.5px dashed rgba(26, 26, 26, 0.25);
-            border-bottom: 1.5px dashed rgba(26, 26, 26, 0.25);
+                linear-gradient(rgba(30, 27, 24, 0.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 27, 24, 0.045) 1px, transparent 1px);
+            background-size: 26px 26px;
+            border-top: 1.5px dashed rgba(30, 27, 24, 0.24);
+            border-bottom: 1.5px dashed rgba(30, 27, 24, 0.24);
+        }
+
+        /* Torn deckle-edge paper wave separator */
+        .torn-edge {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 16px;
+            pointer-events: none;
+            z-index: 3;
+            background-repeat: repeat-x;
+            background-size: 48px 16px;
+        }
+
+        .torn-edge.top-dark {
+            top: -15px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0,16 L0,10 Q6,4 12,9 T24,8 T36,10 T48,7 L48,16 Z' fill='%231f1d1a'/%3E%3C/svg%3E");
+        }
+
+        .torn-edge.bottom-dark {
+            bottom: -15px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='16' viewBox='0 0 48 16'%3E%3Cpath d='M0,0 L0,6 Q6,13 12,7 T24,9 T36,6 T48,10 L48,0 Z' fill='%231f1d1a'/%3E%3C/svg%3E");
         }
 
         .section-head {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 3.1rem;
         }
 
         .eyebrow {
@@ -154,32 +182,61 @@
             align-items: center;
             gap: 0.45rem;
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--ink-soft);
-            padding: 0.15rem 0.85rem;
+            color: var(--ink);
+            padding: 0.18rem 0.95rem;
             border: 1.5px solid var(--ink);
             border-radius: 999px;
-            background: var(--paper-card);
-            box-shadow: 2px 2px 0 var(--ink);
-            margin-bottom: 0.8rem;
+            background: var(--butter-soft);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            margin-bottom: 0.85rem;
+            transform: rotate(-1deg);
         }
+
+        .eyebrow.rose { background: var(--blush-soft); }
+        .eyebrow.sage { background: var(--sage-soft); }
+        .eyebrow.sky { background: var(--sky-soft); }
 
         .section-head h2 {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: clamp(2.4rem, 7vw, 3.6rem);
+            font-size: clamp(2.55rem, 7vw, 3.85rem);
             color: var(--ink);
-            line-height: 1.05;
+            line-height: 1.02;
             margin-bottom: 0.35rem;
         }
 
         .section-head .sub {
             font-family: 'Patrick Hand', cursive;
-            font-size: 1.05rem;
+            font-size: 1.08rem;
             color: var(--ink-soft);
         }
+
+        /* Pastel highlighter brush stroke behind key titles */
+        .hl {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+            padding: 0 0.22em;
+        }
+
+        .hl::after {
+            content: '';
+            position: absolute;
+            left: -2px;
+            right: -2px;
+            bottom: 4px;
+            height: 36%;
+            background: var(--butter);
+            border-radius: 6px 12px 4px 10px;
+            transform: rotate(-0.8deg);
+            z-index: -1;
+        }
+
+        .hl-blush::after { background: var(--blush-soft); }
+        .hl-sage::after { background: var(--sage-soft); }
 
         .doodle-divider {
             display: flex;
@@ -191,44 +248,44 @@
         }
 
         .doodle-divider svg {
-            width: 82px;
+            width: 84px;
             height: 16px;
         }
 
         .doodle-divider i {
-            font-size: 0.82rem;
-            color: var(--ink);
+            font-size: 0.85rem;
+            color: var(--blush);
         }
 
-        /* ── HAND-DRAWN TACTILE BUTTONS ── */
+        /* ── TACTILE INK-PRESS BUTTONS ── */
         .btn-ink {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.55rem;
-            padding: 0.72rem 1.75rem;
+            padding: 0.72rem 1.8rem;
             border-radius: 999px;
             border: 1.75px solid var(--ink);
             background: var(--paper-card);
             color: var(--ink);
             font-family: 'Caveat', cursive;
-            font-size: 1.28rem;
+            font-size: 1.32rem;
             font-weight: 700;
             letter-spacing: 0.02em;
-            box-shadow: var(--ink-shadow-sm);
+            box-shadow: 3.5px 3.5px 0 var(--ink);
             transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s ease, color 0.2s ease;
         }
 
         .btn-ink:hover {
             transform: translate(-2px, -2px);
-            box-shadow: 5px 5px 0 var(--ink);
+            box-shadow: 5.5px 5.5px 0 var(--ink);
             background: var(--ink);
             color: var(--paper-card);
         }
 
         .btn-ink:active {
-            transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0 var(--ink);
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1.5px 1.5px 0 var(--ink);
         }
 
         .btn-ink:disabled {
@@ -243,25 +300,68 @@
         }
 
         .btn-ink-solid:hover {
-            background: #2f2f2f;
-            color: var(--paper-card);
+            background: var(--blush);
+            border-color: var(--ink);
+            color: #ffffff;
         }
 
-        /* Washi masking tape ornament */
+        .btn-ink-butter {
+            background: var(--butter);
+            color: var(--ink);
+        }
+
+        .btn-ink-butter:hover {
+            background: var(--ink);
+            color: var(--butter);
+        }
+
+        /* ── REALISTIC TORN WASHI MASKING TAPES ── */
         .tape {
             position: absolute;
-            top: -11px;
+            top: -12px;
             left: 50%;
-            transform: translateX(-50%) rotate(-2.5deg);
-            width: 82px;
-            height: 22px;
-            background: var(--tape);
-            border: 1px dashed rgba(26, 26, 26, 0.25);
-            z-index: 4;
+            transform: translateX(-50%) rotate(-2.4deg);
+            width: 88px;
+            height: 23px;
+            background: var(--tape-kraft);
+            clip-path: polygon(
+                2% 0%, 98% 0%, 100% 18%, 97% 36%, 100% 56%, 98% 76%, 100% 100%,
+                2% 100%, 0% 80%, 3% 60%, 0% 38%, 2% 18%
+            );
+            box-shadow: inset 0 0 0 1px rgba(30, 27, 24, 0.09);
+            z-index: 6;
             pointer-events: none;
         }
 
-        /* Gentle playful doodle animations */
+        .tape-blush {
+            background-color: var(--tape-blush);
+            background-image: repeating-linear-gradient(
+                -45deg,
+                transparent,
+                transparent 6px,
+                rgba(255, 255, 255, 0.36) 6px,
+                rgba(255, 255, 255, 0.36) 11px
+            );
+        }
+
+        .tape-sage {
+            background-color: var(--tape-sage);
+            background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px);
+            background-size: 9px 9px;
+        }
+
+        .tape-butter {
+            background-color: var(--tape-butter);
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 7px,
+                rgba(255, 255, 255, 0.32) 7px,
+                rgba(255, 255, 255, 0.32) 12px
+            );
+        }
+
+        /* Playful micro-animations */
         @keyframes floatBob {
             0%, 100% { transform: translateY(0) rotate(-3deg); }
             50% { transform: translateY(-6px) rotate(2deg); }
@@ -273,35 +373,50 @@
         }
 
         @keyframes twinkle {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.12); opacity: 1; }
+            0%, 100% { transform: scale(1); opacity: 0.88; }
+            50% { transform: scale(1.13); opacity: 1; }
         }
 
-        .anim-bob { animation: floatBob 4.2s ease-in-out infinite; }
-        .anim-wiggle { animation: wiggle 5s ease-in-out infinite; }
+        @keyframes heartBeat {
+            0%, 100% { transform: rotate(10deg) scale(1); }
+            50% { transform: rotate(12deg) scale(1.05); }
+        }
+
+        .anim-bob { animation: floatBob 4.4s ease-in-out infinite; }
+        .anim-wiggle { animation: wiggle 5.2s ease-in-out infinite; }
         .anim-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
 
+        /* Floating Margin Doodles */
+        .doodle {
+            position: absolute;
+            pointer-events: none;
+            z-index: 4;
+            color: var(--ink);
+        }
+
         /* =========================================================
-           COVER — SIGNATURE WAVY HAND-DRAWN DOODLE FRAME
+           COVER — OPENED ART-JOURNAL SKETCHBOOK SPREAD (DESKTOP)
+                   & WAVY SCALLOP ZINE COVER (MOBILE)
         ========================================================== */
         #cover {
             position: fixed;
             inset: 0;
             z-index: 9999;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1.15rem 1rem 1.4rem;
-            background-color: var(--paper);
-            background-image: radial-gradient(rgba(26, 26, 26, 0.08) 1px, transparent 1px);
-            background-size: 20px 20px;
+            display: grid;
+            place-items: center;
+            padding: 1.25rem;
+            background-color: #f3ecdf;
+            background-image:
+                radial-gradient(circle at 18% 22%, rgba(247, 217, 216, 0.42) 0%, transparent 45%),
+                radial-gradient(circle at 84% 80%, rgba(248, 229, 160, 0.4) 0%, transparent 48%),
+                radial-gradient(rgba(30, 27, 24, 0.085) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 20px 20px;
             overflow-y: auto;
             transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.85s ease;
         }
 
         #cover.open {
-            transform: translateY(-100%);
+            transform: translateY(-100%) rotate(-1deg);
             opacity: 0;
             pointer-events: none;
         }
@@ -310,22 +425,87 @@
             display: none;
         }
 
-        .cover-wrap {
-            width: 100%;
-            max-width: 390px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
+        /* Opened 2-Page Sketchbook Spread on Desktop */
+        .cover-journal {
+            position: relative;
+            width: min(94vw, 840px);
+            display: grid;
+            grid-template-columns: 1.04fr 0.96fr;
+            background: var(--paper-card);
+            border: 2px solid var(--ink);
+            border-radius: 26px;
+            box-shadow:
+                10px 10px 0 rgba(30, 27, 24, 0.92),
+                0 28px 65px -18px rgba(30, 27, 24, 0.22);
+            overflow: visible;
             margin: auto;
         }
 
-        /* Double wavy scallop frame matching the reference */
+        /* Stitched bookbinding crease down the middle (Desktop) */
+        .cover-journal::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            left: 52%;
+            width: 24px;
+            transform: translateX(-50%);
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(30, 27, 24, 0.05) 38%,
+                rgba(30, 27, 24, 0.14) 50%,
+                rgba(30, 27, 24, 0.05) 62%,
+                transparent 100%
+            );
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .cover-journal::after {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: 24px;
+            left: 52%;
+            transform: translateX(-50%);
+            border-left: 1.5px dashed rgba(30, 27, 24, 0.28);
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .cover-page-left {
+            position: relative;
+            padding: 1.65rem 1.8rem 1.55rem 1.65rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cover-page-right {
+            position: relative;
+            padding: 2.75rem 2.2rem 2.1rem 2.4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background-image:
+                linear-gradient(rgba(30, 27, 24, 0.045) 1px, transparent 1px);
+            background-size: 100% 26px;
+            border-radius: 0 24px 24px 0;
+        }
+
+        /* Double Wavy Scallop Frame on Left Page */
         .wavy-stage {
             position: relative;
             width: 100%;
-            padding: 2.3rem 1.8rem 2.1rem;
-            margin-bottom: 1.05rem;
+            max-width: 375px;
+            padding: 2.05rem 1.65rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .wavy-frame-svg {
@@ -340,39 +520,30 @@
         .wavy-content {
             position: relative;
             z-index: 2;
+            width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
 
-        .save-title {
-            font-family: 'Caveat', cursive;
-            font-weight: 700;
-            font-size: clamp(2.15rem, 8.5vw, 2.75rem);
-            color: var(--ink);
-            line-height: 1;
-            margin-bottom: 0.95rem;
-        }
-
-        /* Polaroid-style cover photo + tilted hand-drawn Heart Date badge */
         .cover-photo-zone {
             position: relative;
             width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin: 0.35rem 0 0.85rem;
+            margin: 0.25rem 0 0.75rem;
         }
 
         .cover-polaroid {
             position: relative;
-            width: min(195px, 52vw);
+            width: min(215px, 56vw);
             background: #ffffff;
-            padding: 8px 8px 22px;
-            border: 1.75px solid var(--ink);
-            border-radius: 8px;
-            box-shadow: 4px 4px 0 var(--ink);
-            transform: rotate(-2deg);
+            padding: 9px 9px 28px;
+            border: 1.85px solid var(--ink);
+            border-radius: 9px;
+            box-shadow: 5px 5px 0 var(--ink);
+            transform: rotate(-2.2deg);
             transition: transform 0.35s var(--ease);
         }
 
@@ -384,22 +555,37 @@
             width: 100%;
             aspect-ratio: 4 / 5;
             object-fit: cover;
-            border: 1px solid rgba(26, 26, 26, 0.16);
+            object-position: center 20%;
+            border: 1.25px solid rgba(30, 27, 24, 0.2);
             border-radius: 4px;
         }
 
-        /* Tilted Heart Date Badge like reference (30 / 08 / 26) */
+        .polaroid-chin {
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            letter-spacing: 0.03em;
+        }
+
+        /* Hand-Drawn Blush Watercolor Heart Date Sticker (19 / 06 / 27) */
         .heart-date {
             position: absolute;
-            right: 2px;
-            top: -14px;
-            width: 78px;
-            height: 74px;
+            right: -6px;
+            top: -16px;
+            width: 82px;
+            height: 78px;
             display: grid;
             place-items: center;
             transform: rotate(10deg);
-            z-index: 5;
+            z-index: 7;
             pointer-events: none;
+            animation: heartBeat 4.6s ease-in-out infinite;
         }
 
         .heart-date svg {
@@ -407,6 +593,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
+            filter: drop-shadow(2px 3px 0 rgba(30, 27, 24, 0.85));
         }
 
         .heart-date-inner {
@@ -416,73 +603,152 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            line-height: 1.02;
-            padding-top: 2px;
+            line-height: 1.04;
+            padding-top: 11px;
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--ink);
         }
 
-        /* Floating Doodles inside Cover Wavy Frame */
-        .doodle {
-            position: absolute;
-            pointer-events: none;
-            z-index: 3;
-            color: var(--ink);
+        .margin-scribble {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            color: var(--blush);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            transform: rotate(-2deg);
+            margin-top: 0.2rem;
         }
 
-        .d-letter { top: 22px; left: 26px; width: 34px; }
-        .d-spark-tr { top: 18px; right: 24px; width: 34px; }
-        .d-rose { top: 82px; left: 24px; width: 32px; }
-        .d-rings { top: 52%; left: 18px; width: 28px; }
-        .d-balloon { top: 56%; right: 20px; width: 28px; }
-        .d-gift { bottom: 72px; left: 24px; width: 30px; }
-        .d-spark-bl { bottom: 26px; left: 24px; width: 30px; }
-        .d-cake { bottom: 26px; right: 24px; width: 34px; }
+        /* Floating Doodles Around Wavy Frame */
+        .d-letter { top: 18px; left: 20px; width: 38px; }
+        .d-spark-tr { top: 12px; right: 76px; width: 30px; }
+        .d-rose { top: 88px; left: 16px; width: 34px; }
+        .d-rings { top: 53%; left: 14px; width: 30px; }
+        .d-balloon { top: 54%; right: 16px; width: 28px; }
+        .d-gift { bottom: 68px; left: 18px; width: 32px; }
+        .d-spark-bl { bottom: 20px; left: 22px; width: 28px; }
+        .d-cake { bottom: 20px; right: 20px; width: 36px; }
+
+        /* Right Page Editorial Content */
+        .cover-stamp {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(217, 107, 112, 0.72);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.56rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            line-height: 1.15;
+            color: var(--blush);
+            transform: rotate(12deg);
+            pointer-events: none;
+        }
+
+        .cover-stamp b {
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+        }
+
+        .save-title {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(2.1rem, 4.6vw, 2.75rem);
+            color: var(--ink);
+            line-height: 1.02;
+            margin-bottom: 0.35rem;
+        }
 
         .cover-names {
-            font-family: 'Patrick Hand', cursive;
-            font-size: clamp(1.9rem, 7.2vw, 2.35rem);
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: clamp(2.55rem, 5vw, 3.5rem);
             color: var(--ink);
-            line-height: 1.15;
-            margin-top: 0.15rem;
+            line-height: 1.02;
+            margin: 0.2rem 0 0.1rem;
         }
 
         .cover-swirl {
-            width: 130px;
-            height: 18px;
-            margin: 0.25rem auto 0;
+            width: 152px;
+            height: 20px;
+            margin: 0.25rem auto 0.65rem;
         }
 
+        .cover-date-line {
+            display: inline-block;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.96rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink);
+            padding: 0.16rem 0.95rem;
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            background: var(--sage-soft);
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 1.2rem;
+        }
+
+        /* Pinned Sticky-Note Guest Plaque */
         .cover-guest {
-            margin-bottom: 0.85rem;
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto 1.3rem;
+            padding: 0.95rem 1.15rem 0.85rem;
+            background: var(--butter-soft);
+            border: 1.6px solid var(--ink);
+            border-radius: 14px;
+            box-shadow: 3.5px 3.5px 0 var(--ink);
+            transform: rotate(-1deg);
         }
 
         .cover-guest small {
             display: block;
-            font-family: 'Caveat', cursive;
-            font-size: 1.15rem;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.84rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
             color: var(--ink-soft);
         }
 
         #guest-name {
             display: block;
-            font-family: 'Patrick Hand', cursive;
-            font-size: 1.35rem;
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            font-size: 1.65rem;
             color: var(--ink);
-            margin-top: 0.05rem;
+            line-height: 1.15;
+            margin-top: 0.1rem;
+        }
+
+        .cover-note-foot {
+            margin-top: 0.8rem;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.86rem;
+            color: var(--ink-mute);
         }
 
         /* =========================================================
-           HERO SECTION — EDITORIAL SKETCHBOOK SPREAD
+           HERO SECTION — SPIRAL-BOUND SKETCHBOOK SPREAD
         ========================================================== */
         header.hero {
-            min-height: 100svh;
+            min-height: min(100svh, 880px);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 4.5rem 1.25rem 5rem;
+            padding: 4.5rem 1.25rem 5.2rem;
             position: relative;
             overflow: hidden;
         }
@@ -490,20 +756,56 @@
         .hero-card {
             position: relative;
             width: 100%;
-            max-width: 780px;
+            max-width: 820px;
             background: var(--paper-card);
             border: 2px solid var(--ink);
-            border-radius: 24px;
-            box-shadow: 7px 7px 0 var(--ink);
-            padding: 3rem 2rem 2.8rem;
+            border-radius: 26px;
+            box-shadow: 8px 8px 0 var(--ink);
+            padding: 3.5rem 2.4rem 3rem;
             text-align: center;
+        }
+
+        /* Authentic Notebook Spiral Ring-Binder Holes Along Top */
+        .spiral-holes {
+            position: absolute;
+            top: 12px;
+            left: 28px;
+            right: 28px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .spiral-hole {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 1.6px solid var(--ink);
+            box-shadow: inset 1.5px 1.5px 0 rgba(30, 27, 24, 0.25);
+            position: relative;
+        }
+
+        .spiral-hole::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 5px;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 22px;
+            border-radius: 999px;
+            border: 1.6px solid var(--ink);
+            background: linear-gradient(90deg, #fffdf9, #dad2c5);
         }
 
         .hero-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.2rem;
+            grid-template-columns: 0.98fr 1.02fr;
+            gap: 2.3rem;
             align-items: center;
+            margin-top: 0.5rem;
         }
 
         .hero-visual {
@@ -514,63 +816,105 @@
 
         .hero-photo {
             position: relative;
-            width: min(280px, 76vw);
+            width: min(275px, 74vw);
             background: #ffffff;
-            padding: 10px 10px 30px;
-            border: 1.75px solid var(--ink);
+            padding: 10px 10px 36px;
+            border: 1.85px solid var(--ink);
             border-radius: 10px;
-            box-shadow: 5px 5px 0 var(--ink);
-            transform: rotate(-2deg);
+            box-shadow: 6px 6px 0 var(--ink);
+            transform: rotate(-2.4deg);
+            transition: transform 0.35s var(--ease);
+        }
+
+        .hero-photo:hover {
+            transform: rotate(-0.5deg) translateY(-3px);
         }
 
         .hero-photo img {
             width: 100%;
             aspect-ratio: 4 / 5;
             object-fit: cover;
-            border: 1px solid rgba(26, 26, 26, 0.16);
+            object-position: center 20%;
+            border: 1.2px solid rgba(30, 27, 24, 0.2);
             border-radius: 5px;
+        }
+
+        .hero-photo-note {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 6px;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink-soft);
+        }
+
+        .hero-sticker-yes {
+            position: absolute;
+            left: -10px;
+            top: -14px;
+            padding: 0.26rem 0.85rem;
+            background: var(--butter);
+            border: 1.6px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 3px 3px 0 var(--ink);
+            font-family: 'Caveat', cursive;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--ink);
+            transform: rotate(-8deg);
+            z-index: 6;
         }
 
         .hero-text {
             text-align: center;
+            position: relative;
         }
 
         .hero-eyebrow {
+            display: inline-block;
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.95rem;
-            letter-spacing: 0.18em;
+            font-size: 0.92rem;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--ink-soft);
+            color: var(--ink);
+            background: var(--blush-soft);
+            border: 1.5px solid var(--ink);
+            border-radius: 999px;
+            padding: 0.14rem 0.95rem;
+            box-shadow: 2px 2px 0 var(--ink);
+            margin-bottom: 0.65rem;
         }
 
         .hero-names {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: clamp(2.8rem, 9vw, 4.5rem);
+            font-size: clamp(2.9rem, 8.5vw, 4.65rem);
             color: var(--ink);
-            line-height: 1.02;
-            margin: 0.45rem 0 0.6rem;
+            line-height: 0.98;
+            margin: 0.25rem 0 0.45rem;
         }
 
         .hero-date {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.5rem;
-            padding: 0.38rem 1.15rem;
-            border: 1.5px solid var(--ink);
+            gap: 0.55rem;
+            padding: 0.42rem 1.25rem;
+            border: 1.6px solid var(--ink);
             border-radius: 999px;
             background: var(--paper-warm);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
             font-family: 'Patrick Hand', cursive;
-            font-size: 1rem;
+            font-size: 1.04rem;
             letter-spacing: 0.08em;
             color: var(--ink);
-            margin-bottom: 1.4rem;
+            margin-bottom: 1.45rem;
         }
 
-        .hero-date b {
-            font-weight: 600;
-        }
+        .hero-date b { font-weight: 700; }
 
         .hero-date > span:first-child:empty,
         .hero-date > span:first-child:empty + .sep {
@@ -578,35 +922,50 @@
         }
 
         /* =========================================================
-           QUOTE / AYAT — PINNED NOTEBOOK CARD
+           QUOTE / AYAT — RULED NOTEBOOK LETTER CARD
         ========================================================== */
         .ayat-card {
             position: relative;
-            background: var(--paper-card);
-            border: 1.75px solid var(--ink);
-            border-radius: 20px;
-            padding: 2.8rem 2.2rem 2.4rem;
+            background-color: var(--paper-card);
+            background-image: linear-gradient(rgba(30, 27, 24, 0.055) 1px, transparent 1px);
+            background-size: 100% 30px;
+            border: 1.85px solid var(--ink);
+            border-radius: 22px;
+            padding: 3rem 2.4rem 2.5rem 2.9rem;
             text-align: center;
             box-shadow: var(--ink-shadow);
+            overflow: visible;
+        }
+
+        /* Classic red-blush notebook margin rule */
+        .ayat-card::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            bottom: 14px;
+            left: 26px;
+            width: 1.5px;
+            background: rgba(217, 107, 112, 0.42);
+            pointer-events: none;
         }
 
         .arabic {
             font-family: 'Amiri', serif;
-            font-size: clamp(1.38rem, 3.6vw, 1.8rem);
+            font-size: clamp(1.4rem, 3.6vw, 1.85rem);
             line-height: 2.25;
             direction: rtl;
             color: var(--ink);
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.45rem;
         }
 
         .ayat-quote {
             font-family: 'Cormorant Garamond', Georgia, serif;
             font-style: italic;
-            font-size: clamp(1.08rem, 2.5vw, 1.24rem);
+            font-size: clamp(1.1rem, 2.5vw, 1.28rem);
             color: var(--ink-soft);
             line-height: 1.8;
-            max-width: 58ch;
-            margin: 0 auto 1rem;
+            max-width: 56ch;
+            margin: 0 auto 1.15rem;
         }
 
         .ayat-src {
@@ -615,31 +974,32 @@
             font-size: 0.96rem;
             letter-spacing: 0.1em;
             color: var(--ink);
-            padding: 0.15rem 0.9rem;
+            padding: 0.18rem 1rem;
             border: 1.5px solid var(--ink);
             border-radius: 999px;
-            background: var(--paper-warm);
+            background: var(--butter-soft);
+            box-shadow: 2px 2px 0 var(--ink);
         }
 
         /* =========================================================
-           MEMPELAI (#mempelai) — TAPED POLAROID CARDS
+           MEMPELAI (#mempelai) — SCRAPBOOK COUPLE FOLIO
         ========================================================== */
         .salam-wrap {
             text-align: center;
-            max-width: 580px;
+            max-width: 590px;
             margin: 0 auto 3.2rem;
         }
 
         .salam {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: clamp(1.85rem, 5vw, 2.5rem);
+            font-size: clamp(1.95rem, 5vw, 2.65rem);
             color: var(--ink);
             margin-bottom: 0.4rem;
         }
 
         .salam-wrap p {
-            font-size: 0.92rem;
+            font-size: 0.93rem;
             color: var(--ink-soft);
         }
 
@@ -647,207 +1007,344 @@
             display: grid;
             grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            gap: 1.8rem;
+            gap: 1.9rem;
         }
 
         .person {
             position: relative;
             background: var(--paper-card);
-            border: 1.75px solid var(--ink);
-            border-radius: 18px;
-            padding: 1.8rem 1.4rem 1.7rem;
+            border: 1.85px solid var(--ink);
+            border-radius: 22px;
+            padding: 2.1rem 1.5rem 1.85rem;
             text-align: center;
             box-shadow: var(--ink-shadow);
-            transition: transform 0.3s var(--ease);
+            transition: transform 0.32s var(--ease), box-shadow 0.32s var(--ease);
         }
 
-        .person:first-of-type {
-            transform: rotate(-1.2deg);
-        }
-
-        .person:last-of-type {
-            transform: rotate(1.2deg);
-        }
+        .person:first-of-type { transform: rotate(-1.6deg); }
+        .person:last-of-type { transform: rotate(1.6deg); }
 
         .person:hover {
-            transform: rotate(0deg) translateY(-3px);
+            transform: rotate(0deg) translateY(-4px);
+            box-shadow: 7px 7px 0 var(--ink);
         }
 
+        /* Hand-drawn organic wobbly portrait frame + dashed ink orbit */
         .person-photo {
-            width: 176px;
-            height: 176px;
-            margin: 0.4rem auto 1.25rem;
-            padding: 6px;
+            position: relative;
+            width: 184px;
+            height: 184px;
+            margin: 0.3rem auto 1.35rem;
+            padding: 7px;
             background: var(--paper-warm);
-            border: 1.75px solid var(--ink);
-            border-radius: 50%;
-            box-shadow: 3px 3px 0 var(--ink);
+            border: 1.85px solid var(--ink);
+            border-radius: 53% 47% 52% 48% / 48% 53% 47% 52%;
+            box-shadow: 4px 4px 0 var(--ink);
+        }
+
+        .person-photo::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            border: 1.4px dashed rgba(30, 27, 24, 0.35);
+            border-radius: 48% 52% 47% 53% / 53% 48% 52% 47%;
+            pointer-events: none;
         }
 
         .person-photo img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            border-radius: 50%;
-            border: 1px solid rgba(26, 26, 26, 0.2);
+            object-position: center top;
+            border-radius: inherit;
+            border: 1px solid rgba(30, 27, 24, 0.2);
         }
 
         .person-tag {
             display: inline-block;
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: var(--ink-soft);
-            margin-bottom: 0.2rem;
+            color: var(--ink);
+            padding: 0.12rem 0.85rem;
+            border: 1.4px solid var(--ink);
+            border-radius: 999px;
+            background: var(--blush-soft);
+            margin-bottom: 0.45rem;
+        }
+
+        .person:last-of-type .person-tag {
+            background: var(--sky-soft);
         }
 
         .person-name {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: clamp(1.85rem, 4.5vw, 2.3rem);
+            font-size: clamp(1.95rem, 4.5vw, 2.45rem);
             color: var(--ink);
-            line-height: 1.1;
-            margin-bottom: 0.5rem;
+            line-height: 1.08;
+            margin-bottom: 0.45rem;
         }
 
         .person p {
-            font-size: 0.88rem;
+            font-size: 0.89rem;
             color: var(--ink-soft);
             max-width: 28ch;
             margin: 0 auto;
         }
 
         .couple-amp {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            border: 1.85px dashed var(--ink);
+            background: var(--butter-soft);
+            box-shadow: 3px 3px 0 var(--ink);
+            display: grid;
+            place-items: center;
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: clamp(3.4rem, 7vw, 4.6rem);
+            font-size: 2.8rem;
             color: var(--ink);
             line-height: 1;
-            text-align: center;
+            transform: rotate(-6deg);
         }
 
         /* =========================================================
-           ACARA (#acara) — HAND-DRAWN TICKET CARDS
+           ACARA (#acara) — PERFORATED ADMIT-ONE WEDDING TICKETS
         ========================================================== */
         .event-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 2rem;
+            gap: 1.65rem;
+            margin-bottom: 2.2rem;
         }
 
         .event-card {
             position: relative;
-            flex: 1 1 280px;
-            max-width: 390px;
+            flex: 1 1 290px;
+            max-width: 400px;
             background: var(--paper-card);
-            border: 1.75px solid var(--ink);
-            border-radius: 18px;
-            padding: 2rem 1.6rem;
+            border: 1.85px solid var(--ink);
+            border-radius: 20px;
+            padding: 2.15rem 1.75rem 1.85rem;
             text-align: center;
             box-shadow: var(--ink-shadow);
+            transition: transform 0.3s var(--ease);
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Perforated ticket side notches */
+        .event-card::before,
+        .event-card::after {
+            content: '';
+            position: absolute;
+            top: 63%;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 1.85px solid var(--ink);
+            z-index: 3;
+        }
+
+        .event-card::before {
+            left: -11px;
+            clip-path: inset(0 0 0 48%);
+        }
+
+        .event-card::after {
+            right: -11px;
+            clip-path: inset(0 48% 0 0);
+        }
+
+        .ticket-stamp {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--blush);
+            border: 1.4px solid var(--blush);
+            border-radius: 6px;
+            padding: 0.08rem 0.45rem;
+            transform: rotate(7deg);
+            opacity: 0.85;
         }
 
         .ev-doodle {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 0.85rem;
-            border: 1.5px solid var(--ink);
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 0.9rem;
+            border: 1.65px solid var(--ink);
             border-radius: 50%;
-            background: var(--paper-warm);
+            background: var(--butter-soft);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
             display: grid;
             place-items: center;
-            font-size: 1.05rem;
+            font-size: 1.18rem;
             color: var(--ink);
+        }
+
+        .event-card:nth-child(2) .ev-doodle {
+            background: var(--blush-soft);
         }
 
         .event-card h4 {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: 2rem;
+            font-size: 2.15rem;
             color: var(--ink);
-            line-height: 1.1;
+            line-height: 1.05;
             margin-bottom: 0.35rem;
         }
 
         .event-day {
             font-family: 'Patrick Hand', cursive;
-            font-size: 1rem;
+            font-size: 1.04rem;
             color: var(--ink-soft);
-            margin-bottom: 0.8rem;
+            padding-bottom: 1.05rem;
+            margin-bottom: 1.05rem;
+            border-bottom: 1.5px dashed rgba(30, 27, 24, 0.25);
         }
 
         .event-time {
             display: inline-block;
-            padding: 0.35rem 1.05rem;
+            padding: 0.38rem 1.2rem;
             border: 1.5px solid var(--ink);
             border-radius: 999px;
-            background: var(--paper-warm);
+            background: var(--sage-soft);
+            box-shadow: 2px 2px 0 var(--ink);
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             color: var(--ink);
         }
 
+        /* Airmail Postcard Venue Box */
         .venue-box {
             position: relative;
-            max-width: 620px;
+            max-width: 650px;
             margin: 0 auto;
             background: var(--paper-card);
-            border: 1.75px solid var(--ink);
-            border-radius: 18px;
-            padding: 1.8rem 1.5rem;
+            border: 1.85px solid var(--ink);
+            border-radius: 20px;
+            padding: 2rem 1.7rem;
             text-align: center;
             box-shadow: var(--ink-shadow);
+            overflow: hidden;
+        }
+
+        .venue-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--blush) 0 12px,
+                #fffdf9 12px 20px,
+                #63849e 20px 32px,
+                #fffdf9 32px 40px
+            );
+            border-bottom: 1.5px solid var(--ink);
         }
 
         .event-address p {
-            font-size: 0.94rem;
+            font-size: 0.96rem;
             color: var(--ink-soft);
-            margin-bottom: 1.35rem;
+            margin-bottom: 1.4rem;
         }
 
         .venue-actions {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 0.8rem;
+            gap: 0.85rem;
         }
 
         /* =========================================================
-           COUNTDOWN — PINNED SKETCH CALENDAR SQUARES
+           COUNTDOWN — HIGH-CONTRAST INDIA-INK CHALKBOARD SPREAD!
         ========================================================== */
+        #countdown-section {
+            background-color: var(--charcoal);
+            background-image:
+                radial-gradient(rgba(252, 249, 242, 0.11) 1px, transparent 1px),
+                radial-gradient(circle at 20% 20%, rgba(248, 229, 160, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 82% 80%, rgba(217, 107, 112, 0.1) 0%, transparent 50%);
+            background-size: 24px 24px, 100% 100%, 100% 100%;
+            color: var(--paper);
+            border: none;
+            padding: 5.8rem 0;
+        }
+
+        #countdown-section .eyebrow {
+            background: var(--butter);
+            color: var(--ink);
+            border-color: var(--paper);
+            box-shadow: 2.5px 2.5px 0 rgba(252, 249, 242, 0.32);
+        }
+
+        #countdown-section .section-head h2 {
+            color: var(--paper);
+        }
+
+        #countdown-section .section-head .sub {
+            color: rgba(252, 249, 242, 0.72);
+        }
+
         #countdown {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1rem;
-            max-width: 620px;
-            margin: 0 auto 2rem;
+            gap: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 2.35rem;
         }
 
         .cd-box {
             position: relative;
             background: var(--paper-card);
-            border: 1.75px solid var(--ink);
+            border: 2px solid var(--ink);
             border-radius: 16px;
-            padding: 1.35rem 0.6rem 1.1rem;
+            padding: 1.65rem 0.6rem 1.2rem;
             text-align: center;
-            box-shadow: var(--ink-shadow-sm);
+            box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+            transition: transform 0.3s var(--ease);
         }
 
-        .cd-box:nth-child(odd) {
-            transform: rotate(-1.5deg);
+        .cd-box:nth-child(1) { background: var(--butter-soft); transform: rotate(-2deg); }
+        .cd-box:nth-child(2) { background: var(--blush-soft); transform: rotate(1.6deg); }
+        .cd-box:nth-child(3) { background: var(--sage-soft); transform: rotate(-1.4deg); }
+        .cd-box:nth-child(4) { background: var(--sky-soft); transform: rotate(2deg); }
+
+        .cd-box:hover {
+            transform: rotate(0deg) translateY(-4px);
         }
 
-        .cd-box:nth-child(even) {
-            transform: rotate(1.5deg);
+        .cd-box::before {
+            content: '';
+            position: absolute;
+            top: -9px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 50px;
+            height: 16px;
+            background: rgba(252, 249, 242, 0.85);
+            border: 1px dashed rgba(30, 27, 24, 0.25);
         }
 
         .cd-num {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: clamp(2.2rem, 6vw, 3.2rem);
+            font-size: clamp(2.4rem, 6.2vw, 3.45rem);
             color: var(--ink);
             line-height: 1;
             font-variant-numeric: tabular-nums;
@@ -855,125 +1352,186 @@
 
         .cd-label {
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.88rem;
-            letter-spacing: 0.12em;
+            font-size: 0.9rem;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--ink-soft);
-            margin-top: 0.3rem;
+            margin-top: 0.35rem;
         }
 
         /* =========================================================
-           LOVE STORY (#story) — SCRAPBOOK TIMELINE
+           LOVE STORY (#story) — ILLUSTRATED DIARY TIMELINE
         ========================================================== */
         .timeline {
             position: relative;
-            max-width: 640px;
+            max-width: 660px;
             margin: 0 auto;
-            padding-left: 36px;
+            padding-left: 42px;
         }
 
         .timeline::before {
             content: '';
             position: absolute;
-            left: 10px;
-            top: 8px;
-            bottom: 8px;
+            left: 13px;
+            top: 10px;
+            bottom: 10px;
             width: 0;
-            border-left: 2px dashed var(--ink);
+            border-left: 2.2px dashed var(--ink);
         }
 
         .timeline-item {
             position: relative;
-            margin-bottom: 1.65rem;
-            padding: 1.5rem 1.6rem;
+            margin-bottom: 1.75rem;
+            padding: 1.6rem 1.7rem;
             background: var(--paper-card);
-            border: 1.75px solid var(--ink);
-            border-radius: 16px;
+            border: 1.85px solid var(--ink);
+            border-radius: 18px;
             box-shadow: var(--ink-shadow-sm);
+            transition: transform 0.28s var(--ease);
         }
 
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
+        .timeline-item:nth-child(odd) { transform: rotate(-0.6deg); }
+        .timeline-item:nth-child(even) { transform: rotate(0.6deg); }
+        .timeline-item:hover { transform: rotate(0deg) translateY(-2px); }
+        .timeline-item:last-child { margin-bottom: 0; }
 
         .timeline-dot {
             position: absolute;
-            left: -35px;
-            top: 1.55rem;
-            width: 20px;
-            height: 20px;
+            left: -40px;
+            top: 1.5rem;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            background: var(--paper-card);
-            border: 1.75px solid var(--ink);
+            background: var(--blush-soft);
+            border: 1.8px solid var(--ink);
+            box-shadow: 2px 2px 0 var(--ink);
             display: grid;
             place-items: center;
-            font-size: 0.6rem;
+            font-size: 0.65rem;
             color: var(--blush);
         }
 
         .story-date {
             display: inline-block;
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.85rem;
-            letter-spacing: 0.08em;
-            padding: 0.1rem 0.7rem;
-            border: 1.25px solid var(--ink);
+            font-size: 0.86rem;
+            letter-spacing: 0.1em;
+            padding: 0.12rem 0.85rem;
+            border: 1.4px solid var(--ink);
             border-radius: 999px;
-            background: var(--paper-warm);
+            background: var(--butter-soft);
             color: var(--ink);
-            margin-bottom: 0.45rem;
+            margin-bottom: 0.5rem;
         }
+
+        .timeline-item:nth-child(2) .story-date { background: var(--sage-soft); }
+        .timeline-item:nth-child(3) .story-date { background: var(--blush-soft); }
 
         .timeline-item h4 {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: 1.75rem;
+            font-size: 1.9rem;
             color: var(--ink);
-            line-height: 1.15;
+            line-height: 1.1;
             margin-bottom: 0.35rem;
         }
 
         .timeline-item p {
-            font-size: 0.9rem;
+            font-size: 0.91rem;
             color: var(--ink-soft);
         }
 
         /* =========================================================
-           GALLERY (#galeri) — SCATTERED POLAROID WALL
+           GALLERY (#galeri) — WASHI-TAPED POLAROID WALL
         ========================================================== */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 1.35rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.6rem 1.4rem;
         }
 
         .g-item {
             position: relative;
-            background: var(--paper-card);
-            padding: 9px 9px 26px;
-            border: 1.75px solid var(--ink);
+            background: #ffffff;
+            padding: 10px 10px 36px;
+            border: 1.85px solid var(--ink);
             border-radius: 10px;
             box-shadow: var(--ink-shadow-sm);
             cursor: pointer;
             transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
         }
 
-        .g-item:nth-child(4n+1) { transform: rotate(-1.5deg); }
-        .g-item:nth-child(4n+2) { transform: rotate(1.3deg); }
-        .g-item:nth-child(4n+3) { transform: rotate(-0.9deg); }
-        .g-item:nth-child(4n+4) { transform: rotate(1.5deg); }
+        /* Individual torn washi tape on every Polaroid */
+        .g-item::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 68px;
+            height: 20px;
+            background: var(--tape-kraft);
+            clip-path: polygon(
+                3% 0%, 97% 0%, 100% 25%, 97% 50%, 100% 75%, 97% 100%,
+                3% 100%, 0% 75%, 3% 50%, 0% 25%
+            );
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .g-item:nth-child(4n+2)::before {
+            background: var(--tape-blush);
+            transform: translateX(-50%) rotate(2.5deg);
+        }
+
+        .g-item:nth-child(4n+3)::before {
+            background: var(--tape-sage);
+            transform: translateX(-50%) rotate(-2deg);
+        }
+
+        .g-item:nth-child(4n+4)::before {
+            background: var(--tape-butter);
+            transform: translateX(-50%) rotate(3.5deg);
+        }
+
+        /* Handwritten Polaroid chin caption */
+        .g-item::after {
+            content: 'moment ♥';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 7px;
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--ink-soft);
+            pointer-events: none;
+        }
+
+        .g-item:nth-child(1)::after { content: '#01 · always'; }
+        .g-item:nth-child(2)::after { content: '#02 · forever'; }
+        .g-item:nth-child(3)::after { content: '#03 · sweet day'; }
+        .g-item:nth-child(4)::after { content: '#04 · you & me'; }
+        .g-item:nth-child(5)::after { content: '#05 · our laugh'; }
+        .g-item:nth-child(6)::after { content: '#06 · love note'; }
+
+        .g-item:nth-child(3n+1) { transform: rotate(-1.8deg); }
+        .g-item:nth-child(3n+2) { transform: rotate(1.4deg); }
+        .g-item:nth-child(3n+3) { transform: rotate(-1deg); }
 
         .g-item:hover {
-            transform: rotate(0deg) translateY(-4px);
-            box-shadow: 6px 6px 0 var(--ink);
-            z-index: 3;
+            transform: rotate(0deg) translateY(-6px) scale(1.02);
+            box-shadow: 7px 7px 0 var(--ink);
+            z-index: 4;
         }
 
         .g-item img {
             width: 100%;
             aspect-ratio: 4 / 5;
             object-fit: cover;
-            border: 1px solid rgba(26, 26, 26, 0.16);
+            object-position: center 22%;
+            border: 1.1px solid rgba(30, 27, 24, 0.18);
             border-radius: 4px;
         }
 
@@ -981,7 +1539,7 @@
         .lb-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(20, 20, 18, 0.92);
+            background: rgba(20, 19, 17, 0.92);
             backdrop-filter: blur(8px);
             z-index: 99999;
             display: flex;
@@ -1011,7 +1569,7 @@
             max-height: 82vh;
             object-fit: contain;
             background: #ffffff;
-            padding: 8px;
+            padding: 10px 10px 28px;
             border: 2px solid var(--ink);
             border-radius: 10px;
             box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
@@ -1022,13 +1580,14 @@
             position: fixed;
             top: 1.2rem;
             left: 1.2rem;
-            background: var(--paper-card);
-            border: 1.5px solid var(--ink);
+            background: var(--butter-soft);
+            border: 1.6px solid var(--ink);
             border-radius: 999px;
             color: var(--ink);
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.92rem;
-            padding: 0.25rem 0.85rem;
+            font-size: 0.94rem;
+            padding: 0.25rem 0.9rem;
+            box-shadow: 2px 2px 0 var(--ink);
         }
 
         .lb-close,
@@ -1037,18 +1596,18 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            border: 1.5px solid var(--ink);
+            border: 1.6px solid var(--ink);
             background: var(--paper-card);
             color: var(--ink);
             display: grid;
             place-items: center;
-            box-shadow: 2px 2px 0 var(--ink);
+            box-shadow: 2.5px 2.5px 0 var(--ink);
         }
 
         .lb-close:hover,
         .lb-nav:hover {
-            background: var(--ink);
-            color: var(--paper-card);
+            background: var(--butter);
+            color: var(--ink);
         }
 
         .lb-close { top: 1.1rem; right: 1.2rem; }
@@ -1057,46 +1616,67 @@
         .lb-next { right: 1rem; }
 
         /* =========================================================
-           WEDDING GIFT (#gift) — SKETCH ENVELOPE CARDS
+           WEDDING GIFT (#gift) — HAND-DRAWN LOVE ENVELOPE CARDS
         ========================================================== */
         .gift-grid {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 1.5rem;
+            gap: 1.6rem;
         }
 
         .gift-card {
             position: relative;
             flex: 1 1 280px;
-            max-width: 360px;
+            max-width: 370px;
             background: var(--paper-card);
-            border: 1.75px solid var(--ink);
-            border-radius: 18px;
-            padding: 2rem 1.6rem;
+            border: 1.85px solid var(--ink);
+            border-radius: 20px;
+            padding: 2.15rem 1.65rem 1.85rem;
             text-align: center;
             box-shadow: var(--ink-shadow);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.5rem;
+        }
+
+        .gift-stamp-corner {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            width: 36px;
+            height: 42px;
+            border: 1.4px dashed rgba(30, 27, 24, 0.4);
+            border-radius: 4px;
+            background: var(--blush-soft);
+            display: grid;
+            place-items: center;
+            color: var(--blush);
+            font-size: 0.85rem;
+            transform: rotate(5deg);
         }
 
         .gift-bank-logo {
             height: 28px;
             width: auto;
             object-fit: contain;
+            margin-bottom: 0.2rem;
         }
 
         .gift-number {
             font-family: 'Patrick Hand', cursive;
-            font-size: 1.5rem;
+            font-size: 1.6rem;
             letter-spacing: 0.08em;
             color: var(--ink);
+            padding: 0.2rem 0.9rem;
+            background: var(--paper-warm);
+            border: 1.4px dashed rgba(30, 27, 24, 0.35);
+            border-radius: 10px;
         }
 
         .gift-owner {
-            font-size: 0.88rem;
+            font-size: 0.89rem;
             color: var(--ink-soft);
         }
 
@@ -1105,39 +1685,42 @@
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            padding: 0.48rem 1.2rem;
+            padding: 0.5rem 1.3rem;
             border-radius: 999px;
-            border: 1.5px solid var(--ink);
-            background: var(--paper-warm);
+            border: 1.6px solid var(--ink);
+            background: var(--butter-soft);
             color: var(--ink);
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.95rem;
-            box-shadow: 2px 2px 0 var(--ink);
-            transition: all 0.2s ease;
+            font-size: 0.96rem;
+            box-shadow: 2.5px 2.5px 0 var(--ink);
+            transition: all 0.2s var(--ease);
         }
 
         .btn-copy:hover {
+            transform: translate(-1.5px, -1.5px);
+            box-shadow: 4px 4px 0 var(--ink);
             background: var(--ink);
             color: var(--paper-card);
         }
 
         /* =========================================================
-           FAQ
+           FAQ — NOTEBOOK FLASHCARD ACCORDION
         ========================================================== */
         .faq-list {
-            max-width: 660px;
+            max-width: 670px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.9rem;
         }
 
         .faq-item {
             background: var(--paper-card);
-            border: 1.75px solid var(--ink);
-            border-radius: 14px;
-            box-shadow: 3px 3px 0 var(--ink);
+            border: 1.85px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 3.5px 3.5px 0 var(--ink);
             overflow: hidden;
+            transition: transform 0.2s ease;
         }
 
         .faq-q {
@@ -1145,24 +1728,24 @@
             text-align: left;
             background: transparent;
             border: none;
-            padding: 1.05rem 1.3rem;
+            padding: 1.08rem 1.35rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 1rem;
             font-family: 'Patrick Hand', cursive;
-            font-size: 1.08rem;
+            font-size: 1.12rem;
             color: var(--ink);
         }
 
         .faq-q i {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             transition: transform 0.25s ease;
         }
 
         .faq-item.open .faq-q {
-            background: var(--paper-warm);
-            border-bottom: 1.5px dashed rgba(26, 26, 26, 0.25);
+            background: var(--butter-soft);
+            border-bottom: 1.5px dashed rgba(30, 27, 24, 0.26);
         }
 
         .faq-item.open .faq-q i {
@@ -1171,8 +1754,8 @@
 
         .faq-a {
             display: none;
-            padding: 0.95rem 1.3rem 1.15rem;
-            font-size: 0.88rem;
+            padding: 1rem 1.35rem 1.2rem;
+            font-size: 0.9rem;
             color: var(--ink-soft);
         }
 
@@ -1181,37 +1764,37 @@
         }
 
         /* =========================================================
-           UCAPAN & DOA (#ucapan) — GUESTBOOK NOTES
+           UCAPAN & DOA (#ucapan) — STICKY-NOTE GUESTBOOK
         ========================================================== */
         .ucapan-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.5rem;
+            gap: 1.6rem;
             align-items: start;
         }
 
         .ucapan-card {
             position: relative;
             background: var(--paper-card);
-            border: 1.75px solid var(--ink);
-            border-radius: 18px;
-            padding: 1.9rem 1.6rem;
+            border: 1.85px solid var(--ink);
+            border-radius: 20px;
+            padding: 2rem 1.65rem;
             box-shadow: var(--ink-shadow);
         }
 
         .ucapan-card h3 {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: 1.95rem;
+            font-size: 2.05rem;
             color: var(--ink);
             margin-bottom: 1rem;
         }
 
         .ucapan-input {
             width: 100%;
-            border: 1.5px solid var(--ink);
+            border: 1.6px solid var(--ink);
             border-radius: 12px;
-            padding: 0.78rem 1rem;
+            padding: 0.8rem 1rem;
             font-family: inherit;
             font-size: 0.9rem;
             color: var(--ink);
@@ -1227,46 +1810,50 @@
         }
 
         textarea.ucapan-input {
-            min-height: 110px;
+            min-height: 118px;
             resize: vertical;
+            background-image: linear-gradient(rgba(30, 27, 24, 0.055) 1px, transparent 1px);
+            background-size: 100% 26px;
+            line-height: 26px;
         }
 
         .ucapan-list {
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.9rem;
             max-height: 360px;
             overflow-y: auto;
             padding-right: 4px;
         }
 
-        .ucapan-list::-webkit-scrollbar {
-            width: 4px;
-        }
-
+        .ucapan-list::-webkit-scrollbar { width: 4px; }
         .ucapan-list::-webkit-scrollbar-thumb {
-            background: rgba(26, 26, 26, 0.25);
+            background: rgba(30, 27, 24, 0.28);
             border-radius: 999px;
         }
 
         .ucapan-bubble {
-            background: var(--paper-warm);
+            background: var(--butter-soft);
             border: 1.5px solid var(--ink);
             border-radius: 14px 14px 14px 4px;
             padding: 0.95rem 1.1rem;
+            box-shadow: 2.5px 2.5px 0 var(--ink);
         }
+
+        .ucapan-bubble:nth-child(3n+2) { background: var(--blush-soft); }
+        .ucapan-bubble:nth-child(3n+3) { background: var(--sage-soft); }
 
         .uc-name {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             color: var(--ink);
             line-height: 1.15;
             margin-bottom: 0.2rem;
         }
 
         .uc-msg {
-            font-size: 0.88rem;
+            font-size: 0.89rem;
             color: var(--ink-soft);
             line-height: 1.6;
         }
@@ -1275,52 +1862,57 @@
             text-align: center;
             color: var(--ink-mute);
             font-family: 'Patrick Hand', cursive;
-            font-size: 1rem;
+            font-size: 1.02rem;
             padding: 2rem 0.5rem;
         }
 
         /* =========================================================
-           FOOTER
+           FOOTER — CLOSING SCRAPBOOK PAGE
         ========================================================== */
         footer {
-            background: var(--paper-card);
-            border-top: 2px dashed rgba(26, 26, 26, 0.3);
+            background-color: var(--paper-card);
+            background-image:
+                radial-gradient(rgba(30, 27, 24, 0.06) 1px, transparent 1px);
+            background-size: 20px 20px;
+            border-top: 2px dashed rgba(30, 27, 24, 0.3);
             text-align: center;
-            padding: 4.5rem 1.4rem 6.5rem;
+            padding: 4.8rem 1.4rem 6.5rem;
             position: relative;
+            overflow: hidden;
         }
 
         .footer-polaroid {
             position: relative;
-            width: 156px;
-            margin: 0 auto 1.6rem;
+            width: 170px;
+            margin: 0 auto 1.65rem;
             background: #ffffff;
-            padding: 7px 7px 20px;
-            border: 1.75px solid var(--ink);
+            padding: 8px 8px 26px;
+            border: 1.85px solid var(--ink);
             border-radius: 10px;
-            box-shadow: 4px 4px 0 var(--ink);
-            transform: rotate(2deg);
+            box-shadow: 5px 5px 0 var(--ink);
+            transform: rotate(2.4deg);
         }
 
         .footer-polaroid img {
             width: 100%;
             aspect-ratio: 1;
             object-fit: cover;
+            object-position: center 22%;
             border-radius: 4px;
-            border: 1px solid rgba(26, 26, 26, 0.16);
+            border: 1px solid rgba(30, 27, 24, 0.18);
         }
 
         .wassalam {
             font-family: 'Caveat', cursive;
             font-weight: 600;
-            font-size: clamp(1.5rem, 4.2vw, 2rem);
+            font-size: clamp(1.55rem, 4.2vw, 2.05rem);
             color: var(--ink-soft);
         }
 
         .footer-thanks {
             font-family: 'Caveat', cursive;
             font-weight: 700;
-            font-size: clamp(3rem, 9vw, 4.4rem);
+            font-size: clamp(3.1rem, 9vw, 4.55rem);
             color: var(--ink);
             line-height: 1.05;
             margin: 0.25rem 0 0.55rem;
@@ -1328,13 +1920,13 @@
 
         .footer-names {
             font-family: 'Patrick Hand', cursive;
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             color: var(--ink);
         }
 
         .footer-date {
             font-family: 'Patrick Hand', cursive;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
             letter-spacing: 0.14em;
             color: var(--ink-mute);
             margin-top: 0.25rem;
@@ -1345,13 +1937,13 @@
         ========================================================== */
         .floating-audio {
             position: fixed;
-            bottom: 5.1rem;
+            bottom: 5.2rem;
             right: 1.1rem;
             width: 44px;
             height: 44px;
             border-radius: 50%;
             border: 1.75px solid var(--ink);
-            background: var(--paper-card);
+            background: var(--butter);
             color: var(--ink);
             display: none;
             align-items: center;
@@ -1374,16 +1966,14 @@
             display: none;
             align-items: center;
             gap: 0.3rem;
-            padding: 0.35rem 0.55rem;
+            padding: 0.38rem 0.6rem;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.96);
-            border: 1.75px solid var(--ink);
-            box-shadow: 3px 3px 0 var(--ink);
+            background: rgba(255, 253, 249, 0.96);
+            border: 1.85px solid var(--ink);
+            box-shadow: 3.5px 3.5px 0 var(--ink);
         }
 
-        .dock.show {
-            display: flex;
-        }
+        .dock.show { display: flex; }
 
         .dock a {
             width: 38px;
@@ -1397,8 +1987,8 @@
         }
 
         .dock a:hover {
-            background: var(--ink);
-            color: var(--paper-card);
+            background: var(--butter);
+            color: var(--ink);
         }
 
         #toast {
@@ -1407,13 +1997,13 @@
             left: 50%;
             transform: translate(-50%, -20px);
             background: var(--ink);
-            color: var(--paper-card);
+            color: var(--butter-soft);
             border: 1.5px solid var(--ink);
             border-radius: 999px;
-            padding: 0.55rem 1.25rem;
+            padding: 0.55rem 1.3rem;
             font-family: 'Patrick Hand', cursive;
             font-size: 0.98rem;
-            box-shadow: 3px 3px 0 rgba(26, 26, 26, 0.25);
+            box-shadow: 3px 3px 0 rgba(30, 27, 24, 0.25);
             opacity: 0;
             pointer-events: none;
             z-index: 100000;
@@ -1429,23 +2019,159 @@
         /* =========================================================
            RESPONSIVE
         ========================================================== */
-        @media (max-width: 768px) {
-            .section {
-                padding: 3.8rem 0;
+        @media (max-width: 840px) {
+            #cover {
+                padding: 0.85rem 0.8rem 1rem;
             }
 
+            .cover-journal {
+                width: min(94vw, 392px);
+                grid-template-columns: 1fr;
+                border-radius: 24px;
+                box-shadow: 6px 6px 0 var(--ink);
+            }
+
+            .cover-journal::before,
+            .cover-journal::after {
+                display: none;
+            }
+
+            .cover-page-left {
+                padding: 0.85rem 0.85rem 0.2rem;
+            }
+
+            .wavy-stage {
+                padding: 1.4rem 1.25rem 1.15rem;
+            }
+
+            .cover-polaroid {
+                width: clamp(148px, 44vw, 184px);
+                padding: 7px 7px 22px;
+            }
+
+            .polaroid-chin {
+                font-size: 0.82rem;
+                bottom: 2px;
+            }
+
+            .heart-date {
+                width: 68px;
+                height: 64px;
+                right: 4px;
+                top: -12px;
+            }
+
+            .heart-date-inner {
+                font-size: 0.7rem;
+                padding-top: 9px;
+            }
+
+            .d-letter { top: 12px; left: 16px; width: 30px; }
+            .d-spark-tr { display: none; }
+            .d-rose { top: 68px; left: 12px; width: 26px; }
+            .d-rings { top: 52%; left: 12px; width: 24px; }
+            .d-balloon { top: 54%; right: 12px; width: 22px; }
+            .d-gift { bottom: 52px; left: 14px; width: 24px; }
+            .d-spark-bl { bottom: 14px; left: 16px; width: 22px; }
+            .d-cake { bottom: 14px; right: 16px; width: 28px; }
+
+            .cover-page-right {
+                padding: 0.5rem 1.25rem 1.35rem;
+                background-image: none;
+                border-radius: 0 0 22px 22px;
+            }
+
+            .cover-stamp {
+                display: none;
+            }
+
+            .save-title {
+                font-size: clamp(1.75rem, 6.8vw, 2.15rem);
+                margin-bottom: 0.1rem;
+            }
+
+            .cover-names {
+                font-size: clamp(2.15rem, 8.6vw, 2.75rem);
+                margin: 0.05rem 0;
+            }
+
+            .cover-swirl {
+                width: 122px;
+                height: 16px;
+                margin: 0.1rem auto 0.45rem;
+            }
+
+            .cover-date-line {
+                font-size: 0.82rem;
+                padding: 0.12rem 0.78rem;
+                margin-bottom: 0.75rem;
+            }
+
+            .cover-guest {
+                padding: 0.62rem 0.9rem 0.58rem;
+                margin-bottom: 0.85rem;
+                max-width: 260px;
+            }
+
+            .cover-guest small { font-size: 0.72rem; }
+            #guest-name { font-size: 1.32rem; }
+
+            .cover-note-foot {
+                display: none;
+            }
+
+            .btn-ink {
+                padding: 0.62rem 1.55rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 840px) and (max-height: 700px) {
+            .cover-polaroid {
+                width: 128px;
+                padding: 6px 6px 18px;
+            }
+            .wavy-stage { padding: 1.05rem 1rem 0.85rem; }
+            .cover-guest { padding: 0.45rem 0.75rem; margin-bottom: 0.65rem; }
+            .margin-scribble { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 3.9rem 0; }
+            #countdown-section { padding: 4.5rem 0; }
+
             .hero-card {
-                padding: 2.2rem 1.25rem 2rem;
+                padding: 2.8rem 1.3rem 2.2rem;
+            }
+
+            .spiral-holes {
+                left: 16px;
+                right: 16px;
             }
 
             .hero-grid {
                 grid-template-columns: 1fr;
-                gap: 1.6rem;
+                gap: 1.7rem;
+            }
+
+            .ayat-card {
+                padding: 2.35rem 1.35rem 2rem 1.85rem;
+            }
+
+            .ayat-card::before {
+                left: 14px;
             }
 
             .couple {
                 grid-template-columns: 1fr;
-                gap: 1.15rem;
+                gap: 1.35rem;
+            }
+
+            .couple-amp {
+                margin: 0 auto;
+                width: 62px;
+                height: 62px;
+                font-size: 2.3rem;
             }
 
             .person:first-of-type,
@@ -1453,13 +2179,10 @@
                 transform: rotate(0deg);
             }
 
-            .ayat-card {
-                padding: 2.2rem 1.35rem;
-            }
-
             #countdown {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                max-width: 310px;
+                max-width: 320px;
+                gap: 0.95rem;
             }
 
             .ucapan-grid {
@@ -1467,25 +2190,30 @@
             }
 
             .ucapan-card {
-                padding: 1.5rem 1.2rem;
+                padding: 1.55rem 1.25rem;
             }
 
             .gallery-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 0.85rem;
+                gap: 1.15rem 0.9rem;
             }
 
             .g-item {
-                padding: 6px 6px 18px;
+                padding: 7px 7px 28px;
+            }
+
+            .g-item::after {
+                font-size: 0.86rem;
+                bottom: 5px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .anim-bob, .anim-wiggle, .anim-twinkle {
+            .anim-bob, .anim-wiggle, .anim-twinkle, .heart-date {
                 animation: none !important;
             }
         }
-    
+
         /* ================= INVITAA.ID BRAND WATERMARK ================= */
         #invitaa-watermark {
             position: relative !important;
@@ -1580,48 +2308,45 @@
         #invitaa-watermark.invitaa-wm-light .inv-wm-sub {
             color: rgba(44, 32, 24, 0.46) !important;
         }
-
     </style>
 </head>
 
 <body class="locked">
 
-    <!-- Reusable Hand-Drawn Fine-Liner Doodle SVG Symbols -->
+    <!-- Reusable Hand-Drawn Fine-Liner + Gouache Doodle SVG Symbols -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs>
-            <!-- Double Wavy Scallop Frame with Corner Hearts -->
-            <symbol id="wavy-frame" viewBox="0 0 360 470" preserveAspectRatio="none">
-                <g fill="none" stroke="#1a1a1a" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- Outer wavy top/bottom/left/right -->
+            <!-- Double Wavy Scallop Frame with Blush Corner Hearts -->
+            <symbol id="wavy-frame" viewBox="0 0 360 440" preserveAspectRatio="none">
+                <g fill="none" stroke="#1e1b18" stroke-linecap="round" stroke-linejoin="round">
                     <path stroke-width="2.1" d="M22,22 Q45,10 68,22 T114,22 T160,22 T206,22 T252,22 T298,22 T338,22
-                        Q348,46 338,70 T338,118 T338,166 T338,214 T338,262 T338,310 T338,358 T338,406 T338,448
-                        Q315,460 292,448 T246,448 T200,448 T154,448 T108,448 T62,448 T22,448
-                        Q12,424 22,400 T22,352 T22,304 T22,256 T22,208 T22,160 T22,112 T22,64 T22,22 Z" />
-                    <!-- Inner parallel wavy line -->
-                    <path stroke-width="1.35" d="M29,29 Q50,18 71,29 T115,29 T159,29 T203,29 T247,29 T291,29 T331,29
-                        Q340,51 331,73 T331,120 T331,167 T331,214 T331,261 T331,308 T331,355 T331,402 T331,441
-                        Q310,452 289,441 T245,441 T201,441 T157,441 T113,441 T69,441 T29,441
-                        Q20,419 29,397 T29,350 T29,303 T29,256 T29,209 T29,162 T29,115 T29,68 T29,29 Z" />
-                    <!-- Corner tiny hearts -->
-                    <path stroke-width="1.6" fill="#fcfbf8" d="M16,18 C13,12 6,14 8,20 C9,24 16,28 16,28 C16,28 23,24 24,20 C26,14 19,12 16,18 Z" />
-                    <path stroke-width="1.6" fill="#fcfbf8" d="M344,18 C341,12 334,14 336,20 C337,24 344,28 344,28 C344,28 351,24 352,20 C354,14 347,12 344,18 Z" />
-                    <path stroke-width="1.6" fill="#fcfbf8" d="M16,448 C13,442 6,444 8,450 C9,454 16,458 16,458 C16,458 23,454 24,450 C26,444 19,442 16,448 Z" />
-                    <path stroke-width="1.6" fill="#fcfbf8" d="M344,448 C341,442 334,444 336,450 C337,454 344,458 344,458 C344,458 351,454 352,450 C354,444 347,442 344,448 Z" />
+                        Q348,46 338,70 T338,118 T338,166 T338,214 T338,262 T338,310 T338,358 T338,418
+                        Q315,430 292,418 T246,418 T200,418 T154,418 T108,418 T62,418 T22,418
+                        Q12,394 22,370 T22,322 T22,274 T22,226 T22,178 T22,130 T22,82 T22,22 Z" />
+                    <path stroke-width="1.25" opacity="0.72" d="M29,29 Q50,18 71,29 T115,29 T159,29 T203,29 T247,29 T291,29 T331,29
+                        Q340,51 331,73 T331,120 T331,167 T331,214 T331,261 T331,308 T331,355 T331,411
+                        Q310,422 289,411 T245,411 T201,411 T157,411 T113,411 T69,411 T29,411
+                        Q20,389 29,367 T29,320 T29,273 T29,226 T29,179 T29,132 T29,85 T29,29 Z" />
+                    <!-- Blush-filled corner hearts -->
+                    <path stroke-width="1.6" fill="#f7d9d8" d="M16,18 C13,12 6,14 8,20 C9,24 16,28 16,28 C16,28 23,24 24,20 C26,14 19,12 16,18 Z" />
+                    <path stroke-width="1.6" fill="#f8e5a0" d="M344,18 C341,12 334,14 336,20 C337,24 344,28 344,28 C344,28 351,24 352,20 C354,14 347,12 344,18 Z" />
+                    <path stroke-width="1.6" fill="#dce8d6" d="M16,418 C13,412 6,414 8,420 C9,424 16,428 16,428 C16,428 23,424 24,420 C26,414 19,412 16,418 Z" />
+                    <path stroke-width="1.6" fill="#f7d9d8" d="M344,418 C341,412 334,414 336,420 C337,424 344,428 344,428 C344,428 351,424 352,420 C354,414 347,412 344,418 Z" />
                 </g>
             </symbol>
 
-            <!-- Hand-drawn Heart Date Bubble -->
+            <!-- Hand-drawn Gouache Blush Heart Date Sticker -->
             <symbol id="doodle-heart-bubble" viewBox="0 0 96 90">
                 <path d="M48,22 C38,4 10,8 10,30 C10,54 34,70 48,82 C62,70 86,54 86,30 C86,8 58,4 48,22 Z"
-                    fill="#ffffff" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    fill="#f7d9d8" stroke="#1e1b18" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M48,27 C40,12 17,15 17,32 C17,50 36,64 48,74 C60,64 79,50 79,32 C79,15 56,12 48,27 Z"
-                    fill="none" stroke="#1a1a1a" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" />
+                    fill="none" stroke="#1e1b18" stroke-width="1.05" stroke-dasharray="3 3" opacity="0.55" />
             </symbol>
 
-            <!-- Love Envelope Doodle -->
+            <!-- Love Envelope Doodle with Red Heart Wax Seal -->
             <symbol id="doodle-letter" viewBox="0 0 48 38">
-                <g fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="6" width="40" height="26" rx="3" fill="#ffffff" transform="rotate(-7 24 19)" />
+                <g fill="none" stroke="#1e1b18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="6" width="40" height="26" rx="3" fill="#fdf4cf" transform="rotate(-7 24 19)" />
                     <path d="M5,9 L24,22 L43,7" transform="rotate(-7 24 19)" />
                     <path d="M24,18 C22.5,15.5 19.5,16.5 20.5,19 C21.2,20.5 24,22.2 24,22.2 C24,22.2 26.8,20.5 27.5,19 C28.5,16.5 25.5,15.5 24,18 Z"
                         fill="#d96b70" stroke-width="1.2" transform="rotate(-7 24 19)" />
@@ -1630,45 +2355,46 @@
 
             <!-- Fireworks / Sparkles Doodle -->
             <symbol id="doodle-sparks" viewBox="0 0 48 48">
-                <g fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <g fill="none" stroke="#1e1b18" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M24,6 L24,14 M24,34 L24,42 M6,24 L14,24 M34,24 L42,24 M11,11 L17,17 M31,31 L37,37 M37,11 L31,17 M17,31 L11,37" />
-                    <path d="M36,30 L38,34 L42,35 L38.5,38 L39.5,42 L36,40 L32.5,42 L33.5,38 L30,35 L34,34 Z" fill="#ffffff" stroke-width="1.4" />
-                    <circle cx="13" cy="36" r="2" fill="#1a1a1a" />
+                    <path d="M36,30 L38,34 L42,35 L38.5,38 L39.5,42 L36,40 L32.5,42 L33.5,38 L30,35 L34,34 Z" fill="#f8e5a0" stroke-width="1.4" />
+                    <circle cx="13" cy="36" r="2.2" fill="#d96b70" stroke="none" />
                 </g>
             </symbol>
 
-            <!-- Little Rose Stem Doodle -->
+            <!-- Gouache Rose Stem Doodle -->
             <symbol id="doodle-rose" viewBox="0 0 44 44">
-                <g fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <g fill="none" stroke="#1e1b18" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="26" cy="15" r="8" fill="#f7d9d8" stroke="none" />
                     <path d="M24,14 C24,9 30,9 30,14 C30,19 22,20 20,15 C18,10 26,6 32,11 C36,15 32,23 24,23" />
                     <path d="M23,23 Q19,31 12,38" />
-                    <path d="M18,30 Q11,29 12,24 Q17,24 18,30 Z" fill="#ffffff" />
-                    <path d="M19,31 Q26,31 25,36 Q20,36 19,31 Z" fill="#ffffff" />
+                    <path d="M18,30 Q11,29 12,24 Q17,24 18,30 Z" fill="#dce8d6" />
+                    <path d="M19,31 Q26,31 25,36 Q20,36 19,31 Z" fill="#dce8d6" />
                 </g>
             </symbol>
 
             <!-- Twin Hearts Doodle -->
             <symbol id="doodle-rings" viewBox="0 0 44 32">
-                <g fill="#ffffff" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M15,12 C12,6 4,8 6,15 C7,20 15,25 15,25 C15,25 23,20 24,15 C26,8 18,6 15,12 Z" />
-                    <path d="M29,14 C26.5,9 20,10.5 21.5,16.5 C22.5,20.5 29,25 29,25 C29,25 35.5,20.5 36.5,16.5 C38,10.5 31.5,9 29,14 Z" />
+                <g stroke="#1e1b18" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path fill="#f7d9d8" d="M15,12 C12,6 4,8 6,15 C7,20 15,25 15,25 C15,25 23,20 24,15 C26,8 18,6 15,12 Z" />
+                    <path fill="#fdf4cf" d="M29,14 C26.5,9 20,10.5 21.5,16.5 C22.5,20.5 29,25 29,25 C29,25 35.5,20.5 36.5,16.5 C38,10.5 31.5,9 29,14 Z" />
                 </g>
             </symbol>
 
             <!-- Heart Balloon Doodle -->
             <symbol id="doodle-balloon" viewBox="0 0 40 62">
-                <g fill="none" stroke="#1a1a1a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20,13 C16,5 5,7 7,17 C8.5,25 20,32 20,32 C20,32 31.5,25 33,17 C35,7 24,5 20,13 Z" fill="#ffffff" />
-                    <path d="M18,33 L22,33 L20,36 Z" fill="#1a1a1a" />
+                <g fill="none" stroke="#1e1b18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20,13 C16,5 5,7 7,17 C8.5,25 20,32 20,32 C20,32 31.5,25 33,17 C35,7 24,5 20,13 Z" fill="#f7d9d8" />
+                    <path d="M18,33 L22,33 L20,36 Z" fill="#1e1b18" />
                     <path d="M20,36 Q25,43 18,49 T21,60" />
                 </g>
             </symbol>
 
             <!-- Cute Gift Box Doodle -->
             <symbol id="doodle-gift" viewBox="0 0 44 44">
-                <g fill="none" stroke="#1a1a1a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="8" y="18" width="28" height="20" rx="2" fill="#ffffff" />
-                    <rect x="6" y="13" width="32" height="6" rx="1.5" fill="#ffffff" />
+                <g fill="none" stroke="#1e1b18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="18" width="28" height="20" rx="2" fill="#dce8d6" />
+                    <rect x="6" y="13" width="32" height="6" rx="1.5" fill="#fdf4cf" />
                     <line x1="22" y1="13" x2="22" y2="38" />
                     <path d="M22,13 C17,6 11,8 14,13 M22,13 C27,6 33,8 30,13" />
                 </g>
@@ -1676,9 +2402,9 @@
 
             <!-- Cute Wedding Cake Doodle -->
             <symbol id="doodle-cake" viewBox="0 0 48 48">
-                <g fill="none" stroke="#1a1a1a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="8" y="28" width="32" height="12" rx="2" fill="#ffffff" />
-                    <rect x="13" y="18" width="22" height="10" rx="2" fill="#ffffff" />
+                <g fill="none" stroke="#1e1b18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="28" width="32" height="12" rx="2" fill="#fffdf9" />
+                    <rect x="13" y="18" width="22" height="10" rx="2" fill="#fdf4cf" />
                     <path d="M8,32 Q12,35 16,32 T24,32 T32,32 T40,32" stroke-width="1.3" />
                     <path d="M13,22 Q17,24.5 21,22 T29,22 T35,22" stroke-width="1.3" />
                     <path d="M24,11 C22,8 18,9.5 19.5,12.5 C20.5,14.5 24,16.5 24,16.5 C24,16.5 27.5,14.5 28.5,12.5 C30,9.5 26,8 24,11 Z" fill="#d96b70" stroke-width="1.4" />
@@ -1686,19 +2412,32 @@
                 </g>
             </symbol>
 
-            <!-- Swirl Underline with Tiny Hearts -->
+            <!-- Clinking Champagne Flutes Doodle -->
+            <symbol id="doodle-cheers" viewBox="0 0 56 56">
+                <g fill="none" stroke="#1e1b18" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16,14 L23,28 L17,31 L10,17 Z" fill="#fdf4cf" />
+                    <line x1="20" y1="30" x2="25" y2="41" />
+                    <line x1="20" y1="43" x2="30" y2="39" />
+                    <path d="M40,14 L33,28 L39,31 L46,17 Z" fill="#f7d9d8" />
+                    <line x1="36" y1="30" x2="31" y2="41" />
+                    <line x1="26" y1="39" x2="36" y2="43" />
+                    <path d="M28,6 L28,11 M22,8 L24,12 M34,8 L32,12" stroke="#d96b70" stroke-width="1.6" />
+                </g>
+            </symbol>
+
+            <!-- Swirl Underline with Tiny Blush Hearts -->
             <symbol id="doodle-swirl" viewBox="0 0 180 24">
-                <g fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <g fill="none" stroke="#1e1b18" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M44,12 Q72,7 90,12 T136,12" />
-                    <path d="M56,16 Q90,11 124,16" stroke-width="1.2" opacity="0.7" />
-                    <path d="M24,10 C22,6 17,7.5 18.5,11.5 C19.5,14 24,16.5 24,16.5 C24,16.5 28.5,14 29.5,11.5 C31,7.5 26,6 24,10 Z" fill="#ffffff" />
-                    <path d="M156,10 C154,6 149,7.5 150.5,11.5 C151.5,14 156,16.5 156,16.5 C156,16.5 160.5,14 161.5,11.5 C163,7.5 158,6 156,10 Z" fill="#ffffff" />
+                    <path d="M56,16 Q90,11 124,16" stroke-width="1.2" opacity="0.65" />
+                    <path d="M24,10 C22,6 17,7.5 18.5,11.5 C19.5,14 24,16.5 24,16.5 C24,16.5 28.5,14 29.5,11.5 C31,7.5 26,6 24,10 Z" fill="#f7d9d8" />
+                    <path d="M156,10 C154,6 149,7.5 150.5,11.5 C151.5,14 156,16.5 156,16.5 C156,16.5 160.5,14 161.5,11.5 C163,7.5 158,6 156,10 Z" fill="#f7d9d8" />
                 </g>
             </symbol>
 
             <!-- Simple wavy divider line -->
             <symbol id="doodle-wave" viewBox="0 0 90 16">
-                <path d="M3,8 Q15,2 27,8 T51,8 T75,8 T87,8" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M3,8 Q15,2 27,8 T51,8 T75,8 T87,8" fill="none" stroke="#1e1b18" stroke-width="1.65" stroke-linecap="round" />
             </symbol>
         </defs>
     </svg>
@@ -1718,90 +2457,123 @@
         <a href="#ucapan" title="Ucapan"><i class="far fa-comment-dots"></i></a>
     </nav>
 
-    <!-- ================= COVER (SIGNATURE WAVY DOODLE FRAME) ================= -->
+    <!-- ================= COVER (OPENED SKETCHBOOK ZINE SPREAD) ================= -->
     <div id="cover">
-        <div class="cover-wrap">
-            <div class="wavy-stage">
-                <svg class="wavy-frame-svg" aria-hidden="true"><use href="#wavy-frame" /></svg>
+        <div class="cover-journal">
+            <!-- Left Journal Page: Signature Wavy Frame + Taped Polaroid + Doodles -->
+            <div class="cover-page-left">
+                <div class="wavy-stage">
+                    <svg class="wavy-frame-svg" aria-hidden="true"><use href="#wavy-frame" /></svg>
 
-                <!-- Floating Hand-Drawn Doodles Around Frame -->
-                <svg class="doodle d-letter anim-wiggle" viewBox="0 0 48 38" aria-hidden="true"><use href="#doodle-letter" /></svg>
-                <svg class="doodle d-spark-tr anim-twinkle" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-sparks" /></svg>
-                <svg class="doodle d-rose" viewBox="0 0 44 44" aria-hidden="true"><use href="#doodle-rose" /></svg>
-                <svg class="doodle d-rings" viewBox="0 0 44 32" aria-hidden="true"><use href="#doodle-rings" /></svg>
-                <svg class="doodle d-balloon anim-bob" viewBox="0 0 40 62" aria-hidden="true"><use href="#doodle-balloon" /></svg>
-                <svg class="doodle d-gift" viewBox="0 0 44 44" aria-hidden="true"><use href="#doodle-gift" /></svg>
-                <svg class="doodle d-spark-bl anim-twinkle" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-sparks" /></svg>
-                <svg class="doodle d-cake" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-cake" /></svg>
+                    <svg class="doodle d-letter anim-wiggle" viewBox="0 0 48 38" aria-hidden="true"><use href="#doodle-letter" /></svg>
+                    <svg class="doodle d-spark-tr anim-twinkle" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-sparks" /></svg>
+                    <svg class="doodle d-rose" viewBox="0 0 44 44" aria-hidden="true"><use href="#doodle-rose" /></svg>
+                    <svg class="doodle d-rings" viewBox="0 0 44 32" aria-hidden="true"><use href="#doodle-rings" /></svg>
+                    <svg class="doodle d-balloon anim-bob" viewBox="0 0 40 62" aria-hidden="true"><use href="#doodle-balloon" /></svg>
+                    <svg class="doodle d-gift" viewBox="0 0 44 44" aria-hidden="true"><use href="#doodle-gift" /></svg>
+                    <svg class="doodle d-spark-bl anim-twinkle" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-sparks" /></svg>
+                    <svg class="doodle d-cake" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-cake" /></svg>
 
-                <div class="wavy-content">
-                    <p class="save-title">Save the Date</p>
+                    <div class="wavy-content">
+                        <div class="cover-photo-zone">
+                            <div class="cover-polaroid">
+                                <span class="tape tape-blush"></span>
+                                <img src="../../asset/img/pre3.jpeg" alt="Rangga &amp; Andini">
+                                <span class="polaroid-chin">forever &amp; always ♥</span>
+                            </div>
 
-                    <div class="cover-photo-zone">
-                        <div class="cover-polaroid">
-                            <span class="tape"></span>
-                            <img src="../../asset/img/pre9.jpeg" alt="Rangga &amp; Andini">
-                        </div>
-
-                        <div class="heart-date anim-wiggle" aria-label="Tanggal Pernikahan">
-                            <svg viewBox="0 0 96 90" aria-hidden="true"><use href="#doodle-heart-bubble" /></svg>
-                            <div class="heart-date-inner">
-                                <span class="doodle-date-d">--</span>
-                                <span class="doodle-date-m">--</span>
-                                <span class="doodle-date-y">--</span>
+                            <div class="heart-date" aria-label="Tanggal Pernikahan">
+                                <svg viewBox="0 0 96 90" aria-hidden="true"><use href="#doodle-heart-bubble" /></svg>
+                                <div class="heart-date-inner">
+                                    <span class="doodle-date-d">19</span>
+                                    <span class="doodle-date-m">06</span>
+                                    <span class="doodle-date-y">27</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div class="cover-names">Rangga &amp; Andini</div>
-                    <svg class="cover-swirl" viewBox="0 0 180 24" aria-hidden="true"><use href="#doodle-swirl" /></svg>
+                        <p class="margin-scribble">✦ our favorite shot! ✦</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="cover-guest">
-                <small>Kepada Yth.</small>
-                <span id="guest-name">Bapak / Ibu / Saudara/i</span>
-            </div>
+            <!-- Right Journal Page: Hand-Lettered Title + Guest Sticky Note + Ink CTA -->
+            <div class="cover-page-right">
+                <div class="cover-stamp" aria-hidden="true">
+                    <span>BANDUNG</span>
+                    <b>19 JUN</b>
+                    <span>2027</span>
+                </div>
 
-            <button type="button" class="btn-ink" onclick="openInvitation()">
-                <i class="far fa-envelope"></i>
-                <span>Buka Undangan</span>
-            </button>
+                <p class="save-title"><span class="hl">Save the Date</span></p>
+                <div class="cover-names">Rangga &amp; Andini</div>
+                <svg class="cover-swirl" viewBox="0 0 180 24" aria-hidden="true"><use href="#doodle-swirl" /></svg>
+                <p class="cover-date-line">Sabtu, 19 Juni 2027</p>
+
+                <div class="cover-guest">
+                    <span class="tape tape-sage" style="width:64px;height:18px;top:-9px;"></span>
+                    <small>Kepada Yth.</small>
+                    <span id="guest-name">Bapak / Ibu / Saudara/i</span>
+                </div>
+
+                <button type="button" class="btn-ink btn-ink-solid" onclick="openInvitation()">
+                    <i class="far fa-envelope-open"></i>
+                    <span>Buka Undangan</span>
+                </button>
+
+                <p class="cover-note-foot">✎ klik untuk membuka catatan hari bahagia kami</p>
+            </div>
         </div>
     </div>
 
-    <!-- ================= HERO ================= -->
+    <!-- ================= HERO (SPIRAL-BOUND SKETCHBOOK SPREAD) ================= -->
     <header class="hero">
         <div class="hero-card">
-            <span class="tape"></span>
+            <div class="spiral-holes" aria-hidden="true">
+                <span class="spiral-hole"></span>
+                <span class="spiral-hole"></span>
+                <span class="spiral-hole"></span>
+                <span class="spiral-hole"></span>
+                <span class="spiral-hole"></span>
+                <span class="spiral-hole"></span>
+                <span class="spiral-hole"></span>
+                <span class="spiral-hole"></span>
+                <span class="spiral-hole"></span>
+            </div>
+
+            <svg class="doodle anim-wiggle" style="top:34px;right:22px;width:44px;" viewBox="0 0 56 56" aria-hidden="true"><use href="#doodle-cheers" /></svg>
+            <svg class="doodle anim-twinkle" style="bottom:20px;left:22px;width:36px;" viewBox="0 0 48 48" aria-hidden="true"><use href="#doodle-sparks" /></svg>
+
             <div class="hero-grid">
                 <div class="hero-visual">
                     <div class="hero-photo">
-                        <span class="tape"></span>
+                        <span class="tape tape-butter"></span>
                         <img src="../../asset/img/pre3.jpeg" alt="Rangga &amp; Andini">
+                        <span class="hero-photo-note">Rangga &amp; Andini · 2027 ♥</span>
                     </div>
-                    <div class="heart-date anim-wiggle" style="right: -6px; top: -18px;">
+                    <div class="heart-date" style="right: 0px; top: -18px;">
                         <svg viewBox="0 0 96 90" aria-hidden="true"><use href="#doodle-heart-bubble" /></svg>
                         <div class="heart-date-inner">
-                            <span class="doodle-date-d">--</span>
-                            <span class="doodle-date-m">--</span>
-                            <span class="doodle-date-y">--</span>
+                            <span class="doodle-date-d">19</span>
+                            <span class="doodle-date-m">06</span>
+                            <span class="doodle-date-y">27</span>
                         </div>
                     </div>
+                    <span class="hero-sticker-yes">we said yes! ✦</span>
                 </div>
 
                 <div class="hero-text">
                     <p class="hero-eyebrow">We Are Getting Married!</p>
                     <h1 class="hero-names">Rangga &amp; Andini</h1>
-                    <svg class="cover-swirl" style="margin-bottom:0.9rem;" viewBox="0 0 180 24" aria-hidden="true"><use href="#doodle-swirl" /></svg>
+                    <svg class="cover-swirl" style="margin-bottom:0.95rem;" viewBox="0 0 180 24" aria-hidden="true"><use href="#doodle-swirl" /></svg>
                     <div>
                         <p class="hero-date">
-                            <span>Tanggal</span>
+                            <span>Sabtu</span>
                             <span class="sep">·</span>
                             <b>19.06.2027</b>
                         </p>
                     </div>
-                    <a id="btn-calendar-hero" href="#acara" target="_blank" rel="noopener" class="btn-ink">
+                    <a id="btn-calendar-hero" href="#acara" target="_blank" rel="noopener" class="btn-ink btn-ink-butter">
                         <i class="far fa-calendar-plus"></i>
                         <span>Save The Date</span>
                     </a>
@@ -1810,11 +2582,12 @@
         </div>
     </header>
 
-    <!-- ================= QUOTE / AYAT ================= -->
+    <!-- ================= QUOTE / AYAT (RULED NOTEBOOK NOTE) ================= -->
     <section class="section">
         <div class="container narrow">
             <div class="ayat-card rv">
-                <span class="tape"></span>
+                <span class="tape tape-blush" style="left:22%;transform:translateX(-50%) rotate(-8deg);width:76px;"></span>
+                <span class="tape tape-sage" style="left:78%;transform:translateX(-50%) rotate(7deg);width:76px;"></span>
                 <p class="arabic">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
                 <div class="doodle-divider">
                     <svg viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
@@ -1827,25 +2600,26 @@
         </div>
     </section>
 
-    <!-- ================= MEMPELAI ================= -->
+    <!-- ================= MEMPELAI (SCRAPBOOK FOLIO) ================= -->
     <section id="mempelai" class="section section-warm">
         <div class="container">
             <div class="salam-wrap rv">
+                <span class="eyebrow rose">Meet The Couple</span>
                 <div class="salam">Assalamu'alaikum Wr. Wb.</div>
                 <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
             </div>
 
             <div class="couple rv">
                 <article class="person">
-                    <span class="tape"></span>
+                    <span class="tape tape-blush"></span>
                     <div class="person-photo">
                         <img src="../../asset/img/crop1.jpeg" alt="Mempelai Wanita">
                     </div>
                     <span class="person-tag">The Bride</span>
                     <h3 class="person-name">Andini Prameswari Putri</h3>
-                    <div class="doodle-divider" style="margin: 0.65rem auto;">
+                    <div class="doodle-divider" style="margin: 0.6rem auto;">
                         <svg style="width:52px;" viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
-                        <i class="far fa-heart"></i>
+                        <i class="fas fa-heart"></i>
                         <svg style="width:52px;" viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
                     </div>
                     <p>Putri pertama dari Bapak Hendra Kusuma &amp; Ibu Ratna Sari</p>
@@ -1854,15 +2628,15 @@
                 <div class="couple-amp" aria-hidden="true">&amp;</div>
 
                 <article class="person">
-                    <span class="tape"></span>
+                    <span class="tape tape-sage"></span>
                     <div class="person-photo">
                         <img src="../../asset/img/crop2.jpeg" alt="Mempelai Pria">
                     </div>
                     <span class="person-tag">The Groom</span>
                     <h3 class="person-name">Rangga Pratama Wijaya</h3>
-                    <div class="doodle-divider" style="margin: 0.65rem auto;">
+                    <div class="doodle-divider" style="margin: 0.6rem auto;">
                         <svg style="width:52px;" viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
-                        <i class="far fa-heart"></i>
+                        <i class="fas fa-heart"></i>
                         <svg style="width:52px;" viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
                     </div>
                     <p>Putra pertama dari Bapak Suryo Wijaya &amp; Ibu Kartika Dewi</p>
@@ -1871,18 +2645,19 @@
         </div>
     </section>
 
-    <!-- ================= ACARA ================= -->
+    <!-- ================= ACARA (ADMIT-ONE WEDDING TICKETS) ================= -->
     <section id="acara" class="section">
         <div class="container">
             <div class="section-head rv">
                 <span class="eyebrow">Save The Date</span>
-                <h2>Rangkaian Acara</h2>
+                <h2><span class="hl hl-blush">Rangkaian Acara</span></h2>
                 <p class="sub">Sabtu, 19 Juni 2027</p>
             </div>
 
             <div class="event-grid rv">
                 <div class="event-card">
-                    <span class="tape"></span>
+                    <span class="tape tape-butter"></span>
+                    <span class="ticket-stamp" aria-hidden="true">ADMIT ONE</span>
                     <div class="ev-doodle"><i class="fas fa-ring"></i></div>
                     <h4>Akad Nikah</h4>
                     <div class="event-day">Sabtu, 19 Juni 2027</div>
@@ -1890,25 +2665,26 @@
                 </div>
 
                 <div class="event-card">
-                    <span class="tape"></span>
+                    <span class="tape tape-blush"></span>
+                    <span class="ticket-stamp" aria-hidden="true">ADMIT ONE</span>
                     <div class="ev-doodle"><i class="fas fa-cake-candles"></i></div>
                     <h4>Resepsi</h4>
                     <div class="event-day">Sabtu, 19 Juni 2027</div>
-                    <span class="event-time">11:00 WIB — Selesai</span>
+                    <span class="event-time">11:00 WIB — 14:00 WIB</span>
                 </div>
             </div>
 
             <div class="venue-box rv">
-                <div class="doodle-divider" style="margin-top:0;">
+                <div class="doodle-divider" style="margin-top:0.2rem;">
                     <svg viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
                     <i class="fas fa-location-dot"></i>
                     <svg viewBox="0 0 90 16" aria-hidden="true"><use href="#doodle-wave" /></svg>
                 </div>
                 <div class="event-address">
-                    <p>Jl. Braga Heritage No. 88, Bandung, Jawa Barat</p>
+                    <p><strong>The Hermitage Heritage Hall</strong> — Jl. Braga Heritage No. 88, Bandung, Jawa Barat</p>
                 </div>
                 <div class="venue-actions">
-                    <a id="btn-maps" href="#acara" target="_blank" rel="noopener" class="btn-ink">
+                    <a id="btn-maps" href="https://maps.google.com/?q=Braga+Bandung" target="_blank" rel="noopener" class="btn-ink">
                         <i class="fas fa-map-pin"></i>
                         <span>Buka Google Maps</span>
                     </a>
@@ -1921,13 +2697,14 @@
         </div>
     </section>
 
-    <!-- ================= COUNTDOWN ================= -->
-    <section id="countdown-section" class="section section-warm">
+    <!-- ================= COUNTDOWN (HIGH-CONTRAST INDIA-INK CHALKBOARD SPREAD) ================= -->
+    <section id="countdown-section" class="section">
+        <div class="torn-edge top-dark" aria-hidden="true"></div>
         <div class="container">
-            <div class="section-head rv" style="margin-bottom:2.2rem;">
+            <div class="section-head rv" style="margin-bottom:2.4rem;">
                 <span class="eyebrow">Counting Days</span>
                 <h2>Hitung Mundur</h2>
-                <p class="sub">Sampai hari bahagia kita tiba!</p>
+                <p class="sub">Sampai hari bahagia kita tiba — jangan lupa kosongkan jadwal ya!</p>
             </div>
 
             <div id="countdown" class="rv">
@@ -1950,52 +2727,53 @@
             </div>
 
             <div class="rv" style="text-align:center;">
-                <a id="btn-calendar-cd" href="#acara" target="_blank" rel="noopener" class="btn-ink">
+                <a id="btn-calendar-cd" href="#acara" target="_blank" rel="noopener" class="btn-ink btn-ink-butter">
                     <i class="far fa-bell"></i>
                     <span>Ingatkan Saya</span>
                 </a>
             </div>
         </div>
+        <div class="torn-edge bottom-dark" aria-hidden="true"></div>
     </section>
 
-    <!-- ================= LOVE STORY ================= -->
+    <!-- ================= LOVE STORY (ILLUSTRATED JOURNAL TIMELINE) ================= -->
     <section id="story" class="section">
         <div class="container">
             <div class="section-head rv">
-                <span class="eyebrow">Our Love Note</span>
-                <h2>Kisah Cinta Kami</h2>
+                <span class="eyebrow sage">Our Love Note</span>
+                <h2><span class="hl">Kisah Cinta Kami</span></h2>
                 <p class="sub">Catatan kecil perjalanan kami berdua</p>
             </div>
 
             <div class="timeline rv">
                 <div class="timeline-item">
                     <div class="timeline-dot"><i class="fas fa-heart"></i></div>
-                    <span class="story-date">Bab 01</span>
-                    <h4>Awal Bertemu</h4>
+                    <span class="story-date">Bab 01 · 2021</span>
+                    <h4>Awal Pertemuan</h4>
                     <p>Semua berawal dari perkenalan sederhana di sebuah sore yang hangat di Bandung. Obrolan ringan yang tak pernah terasa lama perlahan menumbuhkan rasa nyaman di antara kami berdua.</p>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-dot"><i class="fas fa-heart"></i></div>
-                    <span class="story-date">Bab 02</span>
-                    <h4>Tumbuh Bersama</h4>
+                    <span class="story-date">Bab 02 · 2023</span>
+                    <h4>Merajut Kasih</h4>
                     <p>Melalui tawa, doa, dan berbagai musim kehidupan, kami belajar bahwa ketenangan terbesar adalah memiliki tempat pulang yang selalu saling menjaga dan mendukung.</p>
                 </div>
                 <div class="timeline-item">
                     <div class="timeline-dot"><i class="fas fa-heart"></i></div>
-                    <span class="story-date">Bab 03</span>
-                    <h4>Melangkah ke Pelaminan</h4>
+                    <span class="story-date">Bab 03 · 2027</span>
+                    <h4>Menuju Pelaminan</h4>
                     <p>Dengan memohon rahmat Tuhan Yang Maha Esa serta restu kedua orang tua tercinta, kami memantapkan hati untuk melangkah bersama mengikat janji suci pernikahan.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ================= GALERI ================= -->
+    <!-- ================= GALERI (WASHI-TAPED POLAROID WALL) ================= -->
     <section id="galeri" class="section section-warm">
         <div class="container">
             <div class="section-head rv">
-                <span class="eyebrow">Scrapbook</span>
-                <h2>Galeri Foto</h2>
+                <span class="eyebrow rose">Scrapbook</span>
+                <h2><span class="hl hl-sage">Galeri Foto</span></h2>
                 <p class="sub">Kumpulan potret manis kenangan kita</p>
             </div>
 
@@ -2021,33 +2799,35 @@
         <button type="button" class="lb-nav lb-next" onclick="lbNav(1)" aria-label="Berikutnya"><i class="fas fa-chevron-right"></i></button>
     </div>
 
-    <!-- ================= WEDDING GIFT ================= -->
+    <!-- ================= WEDDING GIFT (HAND-DRAWN ENVELOPE SLIPS) ================= -->
     <section id="gift" class="section">
         <div class="container">
             <div class="section-head rv">
                 <span class="eyebrow">Wedding Gift</span>
-                <h2>Tanda Kasih</h2>
+                <h2><span class="hl hl-blush">Tanda Kasih</span></h2>
                 <p class="sub">Doa restu Anda adalah kado terindah bagi kami</p>
             </div>
 
             <div class="gift-grid rv">
                 <div class="gift-card">
-                    <span class="tape"></span>
+                    <span class="tape tape-blush"></span>
+                    <span class="gift-stamp-corner" aria-hidden="true"><i class="fas fa-heart"></i></span>
                     <img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA">
                     <div class="gift-number">7280 4192 88</div>
                     <p class="gift-owner">a.n. Andini Prameswari Putri</p>
-                    <button type="button" class="btn-copy" onclick="copyText('', this)">
+                    <button type="button" class="btn-copy" onclick="copyText('7280419288', this)">
                         <i class="far fa-copy"></i>
                         <span>Salin Rekening</span>
                     </button>
                 </div>
 
                 <div class="gift-card">
-                    <span class="tape"></span>
+                    <span class="tape tape-sage"></span>
+                    <span class="gift-stamp-corner" aria-hidden="true"><i class="fas fa-gift"></i></span>
                     <img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA">
                     <div class="gift-number">7280 5610 42</div>
                     <p class="gift-owner">a.n. Rangga Pratama Wijaya</p>
-                    <button type="button" class="btn-copy" onclick="copyText('', this)">
+                    <button type="button" class="btn-copy" onclick="copyText('7280561042', this)">
                         <i class="far fa-copy"></i>
                         <span>Salin Rekening</span>
                     </button>
@@ -2056,11 +2836,11 @@
         </div>
     </section>
 
-    <!-- ================= FAQ ================= -->
+    <!-- ================= FAQ (NOTEBOOK FLASHCARDS) ================= -->
     <section class="section section-warm">
         <div class="container">
             <div class="section-head rv">
-                <span class="eyebrow">Good to Know</span>
+                <span class="eyebrow sky">Good to Know</span>
                 <h2>Informasi Tambahan</h2>
                 <p class="sub">Info singkat biar acara makin nyaman</p>
             </div>
@@ -2081,26 +2861,26 @@
                         <i class="fas fa-chevron-down"></i>
                     </button>
                     <div class="faq-a">
-                        Bebas rapi &amp; nyaman! Nuansa monokrom (hitam, putih, cream, atau beige) bakal cocok banget buat foto bareng.
+                        Bebas rapi &amp; nyaman! Nuansa ivory, cream, pastel lembut, atau monokrom bakal cocok banget buat foto bareng.
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ================= UCAPAN & DOA ================= -->
+    <!-- ================= UCAPAN & DOA (STICKY-NOTE GUESTBOOK) ================= -->
     <section id="ucapan" class="section">
         <div class="container">
             <div class="section-head rv">
-                <span class="eyebrow">Guestbook</span>
-                <h2>Ucapan &amp; Doa</h2>
+                <span class="eyebrow rose">Guestbook</span>
+                <h2><span class="hl">Ucapan &amp; Doa</span></h2>
                 <p class="sub">Tulis pesan manis &amp; doa terbaik buat kami ya!</p>
             </div>
 
             <div class="ucapan-grid rv">
                 <div class="ucapan-card">
-                    <span class="tape"></span>
-                    <h3>Tulis Ucapanmu</h3>
+                    <span class="tape tape-butter"></span>
+                    <h3>Tulis Ucapanmu ✎</h3>
                     <input type="text" class="ucapan-input" id="uc-name" placeholder="Nama kamu..." maxlength="60">
                     <textarea class="ucapan-input" id="uc-msg" placeholder="Tulis doa dan ucapan terbaikmu di sini..." maxlength="400"></textarea>
                     <button type="button" id="btn-kirim" class="btn-ink btn-ink-solid" style="width:100%;" onclick="kirimUcapan()">
@@ -2110,8 +2890,8 @@
                 </div>
 
                 <div class="ucapan-card">
-                    <span class="tape"></span>
-                    <h3>Buku Tamu</h3>
+                    <span class="tape tape-sage"></span>
+                    <h3>Buku Tamu ♥</h3>
                     <div class="ucapan-list" id="ucapan-list">
                         <div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Yuk jadi yang pertama nulis di buku tamu!</div>
                     </div>
@@ -2124,15 +2904,16 @@
     <footer>
         <div class="container rv">
             <div class="footer-polaroid">
-                <span class="tape"></span>
+                <span class="tape tape-blush"></span>
                 <img src="../../asset/img/pre1.jpeg" alt="Rangga &amp; Andini">
+                <span class="polaroid-chin" style="font-size:0.86rem;">see you there ♥</span>
             </div>
             <div class="wassalam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</div>
-            <div class="footer-thanks">Terima Kasih!</div>
+            <div class="footer-thanks"><span class="hl">Terima Kasih!</span></div>
             <svg class="cover-swirl" style="margin-bottom:0.6rem;" viewBox="0 0 180 24" aria-hidden="true"><use href="#doodle-swirl" /></svg>
             <div class="footer-names">Rangga &amp; Andini</div>
             <div class="footer-date">19 · 06 · 2027</div>
-        
+
             <div id="invitaa-watermark" class="invitaa-wm-light">
                 <span class="inv-wm-label">Crafted with &#9829; by</span>
                 <a class="inv-wm-link" href="https://invitaa.id" target="_blank" rel="noopener noreferrer" aria-label="Invitaa.id — Undangan Pernikahan Digital">
@@ -2146,6 +2927,7 @@
     <script>
         var CONFIG = {
             couple: 'Rangga & Andini',
+            targetDate: '2027-06-19T08:00:00+07:00',
             audioStart: 0,
             gallery: [
                 '../../asset/img/pre1.jpeg',
@@ -2163,6 +2945,26 @@
         if (toName && guestEl) {
             guestEl.textContent = toName;
         }
+
+        /* Live Countdown Timer */
+        (function initCountdown() {
+            var target = new Date(CONFIG.targetDate).getTime();
+            var dEl = document.getElementById('cd-days');
+            var hEl = document.getElementById('cd-hours');
+            var mEl = document.getElementById('cd-min');
+            var sEl = document.getElementById('cd-sec');
+            if (!dEl || isNaN(target)) return;
+            function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+            function tick() {
+                var diff = Math.max(0, target - Date.now());
+                dEl.textContent = pad(diff / 86400000);
+                hEl.textContent = pad((diff % 86400000) / 3600000);
+                mEl.textContent = pad((diff % 3600000) / 60000);
+                sEl.textContent = pad((diff % 60000) / 1000);
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
 
         var toastTimer = null;
         function showToast(msg) {
@@ -2241,7 +3043,8 @@
         }
 
         function copyText(text, btn) {
-            if (!text) {
+            var value = text || (btn && btn.closest('.gift-card') && btn.closest('.gift-card').querySelector('.gift-number') ? btn.closest('.gift-card').querySelector('.gift-number').textContent.replace(/\s+/g, '') : '');
+            if (!value) {
                 showToast('Nomor rekening belum tersedia');
                 return;
             }
@@ -2254,12 +3057,12 @@
                 }
             };
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(done).catch(function () {
-                    fallbackCopy(text);
+                navigator.clipboard.writeText(value).then(done).catch(function () {
+                    fallbackCopy(value);
                     done();
                 });
             } else {
-                fallbackCopy(text);
+                fallbackCopy(value);
                 done();
             }
         }
