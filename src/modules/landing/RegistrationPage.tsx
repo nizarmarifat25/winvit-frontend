@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Copy,
   ExternalLink,
+  Info,
   Loader2,
   QrCode,
   RotateCcw,
@@ -43,12 +44,16 @@ const ORDER_ADD_ONS = [
   {
     id: "terima_beres",
     label: "Terima Beres",
+    description:
+      "Tim kami bantu input seluruh data & setup undangan kamu sampai siap sebar.",
     price: 20000,
     requiresPhotoTheme: false,
   },
   {
     id: "extra_5_gallery",
     label: "Tambah 5 Foto Galeri",
+    description:
+      "Tambahan 5 slot foto ekstra untuk ditampilkan di galeri undangan.",
     price: 10000,
     requiresPhotoTheme: true,
   },
@@ -76,6 +81,7 @@ export default function RegistrationPage() {
     () => (searchParams.get("ref") || searchParams.get("referral_code") || "").trim().toUpperCase()
   )
   const [selectedAddOns, setSelectedAddOns] = useState<OrderAddOnId[]>([])
+  const [openAddOnTooltip, setOpenAddOnTooltip] = useState<OrderAddOnId | null>(null)
   const initialPending = useMemo(() => loadPendingOrder(), [])
   const [submitting, setSubmitting] = useState(false)
   const [redirectingToPayment, setRedirectingToPayment] = useState(false)
@@ -207,8 +213,6 @@ export default function RegistrationPage() {
     selectedAddOns.includes(item.id)
   )
   const amount = Number(chosenTheme?.price) || 0
-  const addOnsAmount = activeAddOnItems.reduce((sum, item) => sum + item.price, 0)
-  const totalEstimatedAmount = amount + addOnsAmount
 
   const formatExpiry = (iso?: string | null) => {
     const normalized = normalizeIsoTimestamp(iso)
@@ -701,33 +705,69 @@ export default function RegistrationPage() {
                     Add-ons{" "}
                     <span className="text-[#8A796B] font-normal">(Opsional)</span>
                   </Label>
-                  <div className="space-y-1.5">
+                  <div className="space-y-1">
                     {availableAddOns.map((addon) => {
                       const checked = selectedAddOns.includes(addon.id)
+                      const isTooltipOpen = openAddOnTooltip === addon.id
                       return (
-                        <label
+                        <div
                           key={addon.id}
-                          className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 cursor-pointer transition-colors ${
-                            checked
-                              ? "border-[#A8763E] bg-[#FAF4EC]"
-                              : "border-[#E5DDD5] bg-white hover:border-[#C9B7A6]"
-                          }`}
+                          className="relative flex items-center justify-between gap-3 rounded-lg px-1.5 py-1.5 transition-colors hover:bg-[#FAF6F1]"
                         >
-                          <span className="flex items-center gap-2.5 min-w-0">
-                            <input
-                              type="checkbox"
-                              checked={checked}
-                              onChange={() => toggleAddOn(addon.id)}
-                              className="h-4 w-4 rounded border-[#C9B7A6] accent-[#A8763E] shrink-0"
-                            />
-                            <span className="text-xs sm:text-sm font-medium text-[#2C2018] truncate">
-                              {addon.label}
-                            </span>
-                          </span>
+                          <div className="flex items-center gap-2 min-w-0">
+                            <label className="flex items-center gap-2.5 cursor-pointer min-w-0">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleAddOn(addon.id)}
+                                className="h-4 w-4 rounded border-[#C9B7A6] accent-[#A8763E] shrink-0 cursor-pointer"
+                              />
+                              <span className="text-xs sm:text-sm font-medium text-[#2C2018] truncate">
+                                {addon.label}
+                              </span>
+                            </label>
+                            <div
+                              className="relative inline-flex items-center shrink-0"
+                              onMouseEnter={() => setOpenAddOnTooltip(addon.id)}
+                              onMouseLeave={() =>
+                                setOpenAddOnTooltip((prev) =>
+                                  prev === addon.id ? null : prev
+                                )
+                              }
+                            >
+                              <button
+                                type="button"
+                                aria-label={`Info ${addon.label}`}
+                                onClick={(e) => {
+                                  e.preventDefault()
+                                  e.stopPropagation()
+                                  setOpenAddOnTooltip((prev) =>
+                                    prev === addon.id ? null : addon.id
+                                  )
+                                }}
+                                onBlur={() =>
+                                  setOpenAddOnTooltip((prev) =>
+                                    prev === addon.id ? null : prev
+                                  )
+                                }
+                                className="p-0.5 rounded-full text-[#8A796B] hover:text-[#2C2018] hover:bg-[#EFE5D8] transition cursor-pointer"
+                              >
+                                <Info className="w-3.5 h-3.5" />
+                              </button>
+                              {isTooltipOpen && (
+                                <div
+                                  role="tooltip"
+                                  className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 z-30 w-56 rounded-xl bg-[#2C2018] px-3 py-2 text-[11px] leading-relaxed text-white shadow-lg pointer-events-none"
+                                >
+                                  {addon.description}
+                                </div>
+                              )}
+                            </div>
+                          </div>
                           <span className="shrink-0 text-xs font-semibold text-[#A8763E]">
                             +Rp {addon.price.toLocaleString("id-ID")}
                           </span>
-                        </label>
+                        </div>
                       )
                     })}
                   </div>
@@ -755,21 +795,28 @@ export default function RegistrationPage() {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#E5DDD5] pt-4">
-                  <div>
+                <div className="border-t border-[#E5DDD5] pt-4 space-y-1.5">
+                  <div className="flex items-center justify-between">
                     <span className="text-xs sm:text-sm text-[#6B5B4E]">
-                      Total Pembayaran
+                      Harga Tema
                     </span>
-                    {addOnsAmount > 0 && (
-                      <p className="text-[11px] text-[#8A796B]">
-                        Tema Rp {amount.toLocaleString("id-ID")} + Add-ons Rp{" "}
-                        {addOnsAmount.toLocaleString("id-ID")}
-                      </p>
-                    )}
+                    <span className="text-base sm:text-lg font-extrabold text-[#2C2018]">
+                      Rp {amount.toLocaleString("id-ID")}
+                    </span>
                   </div>
-                  <span className="text-lg font-extrabold text-[#2C2018]">
-                    Rp {totalEstimatedAmount.toLocaleString("id-ID")}
-                  </span>
+                  {activeAddOnItems.map((addon) => (
+                    <div
+                      key={addon.id}
+                      className="flex items-center justify-between"
+                    >
+                      <span className="text-xs sm:text-sm text-[#6B5B4E]">
+                        {addon.label}
+                      </span>
+                      <span className="text-sm font-bold text-[#A8763E]">
+                        +Rp {addon.price.toLocaleString("id-ID")}
+                      </span>
+                    </div>
+                  ))}
                 </div>
 
                 <Button
