@@ -213,6 +213,8 @@ export default function RegistrationPage() {
     selectedAddOns.includes(item.id)
   )
   const amount = Number(chosenTheme?.price) || 0
+  const addOnsAmount = activeAddOnItems.reduce((sum, item) => sum + item.price, 0)
+  const totalAmount = amount + addOnsAmount
 
   const formatExpiry = (iso?: string | null) => {
     const normalized = normalizeIsoTimestamp(iso)
@@ -796,27 +798,31 @@ export default function RegistrationPage() {
                 </div>
 
                 <div className="border-t border-[#E5DDD5] pt-4 space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs sm:text-sm text-[#6B5B4E]">
-                      Harga Tema
-                    </span>
-                    <span className="text-base sm:text-lg font-extrabold text-[#2C2018]">
+                  <div className="flex items-center justify-between text-xs sm:text-sm">
+                    <span className="text-[#6B5B4E]">Harga Tema</span>
+                    <span className="font-semibold text-[#2C2018]">
                       Rp {amount.toLocaleString("id-ID")}
                     </span>
                   </div>
                   {activeAddOnItems.map((addon) => (
                     <div
                       key={addon.id}
-                      className="flex items-center justify-between"
+                      className="flex items-center justify-between text-xs sm:text-sm"
                     >
-                      <span className="text-xs sm:text-sm text-[#6B5B4E]">
-                        {addon.label}
-                      </span>
-                      <span className="text-sm font-bold text-[#A8763E]">
+                      <span className="text-[#6B5B4E]">{addon.label}</span>
+                      <span className="font-semibold text-[#A8763E]">
                         +Rp {addon.price.toLocaleString("id-ID")}
                       </span>
                     </div>
                   ))}
+                  <div className="flex items-center justify-between pt-2.5 border-t border-dashed border-[#E5DDD5]">
+                    <span className="text-xs sm:text-sm font-semibold text-[#2C2018]">
+                      Total Harga
+                    </span>
+                    <span className="text-lg font-extrabold text-[#2C2018]">
+                      Rp {totalAmount.toLocaleString("id-ID")}
+                    </span>
+                  </div>
                 </div>
 
                 <Button
