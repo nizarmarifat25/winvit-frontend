@@ -1,4 +1,6 @@
 import axios, { type AxiosRequestConfig } from "axios"
+import { compressImageIfNeeded } from "@/lib/imageCompression"
+import { isValidUuid } from "@/lib/social"
 
 export const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "https://weinvite.freddylabs.my.id"
@@ -301,7 +303,9 @@ function resolveFileContentType(file: File): string {
 }
 
 export async function uploadMediaFile(file: File): Promise<string> {
-  const contentType = resolveFileContentType(file)
+  // Automatically compress uploaded photos to max 300 KB before presigning & uploading
+  const preparedFile = await compressImageIfNeeded(file, 300 * 1024)
+  const contentType = resolveFileContentType(preparedFile)
   const res = await apiClient.post("/api/v1/uploads/presign", {
     content_type: contentType,
   })
@@ -313,7 +317,7 @@ export async function uploadMediaFile(file: File): Promise<string> {
       formData.append(k, v)
     })
   }
-  formData.append("file", file)
+  formData.append("file", preparedFile)
 
   // Let the browser set the exact multipart/form-data boundary automatically
   const uploadRes = await fetch(presign.upload_url, {
@@ -332,7 +336,7 @@ export async function uploadMediaFile(file: File): Promise<string> {
   if (presign.file_url) return presign.file_url
   if (presign.public_url) return presign.public_url
   if (presign.url) return presign.url
-  const key = presign.fields?.key || file.name
+  const key = presign.fields?.key || preparedFile.name
   const base = presign.upload_url.replace(/\/$/, "")
   return `${base}/${key}`
 }
@@ -346,14 +350,35 @@ export interface BackendInvitationPayload {
   groom_nickname: string
   groom_info: string
   groom_photo_url: string
+  groom_social_link?: string | null
   bride_name: string
   bride_nickname: string
   bride_info: string
   bride_photo_url: string
+  bride_social_link?: string | null
   cover_photo_url: string
   music_url: string
   quote_preset: string
   is_published: boolean
+}
+
+export interface CheckSlugResponse {
+  slug: string
+  exists: boolean
+  available: boolean
+}
+
+export async function checkInvitationSlugApi(
+  slug: string,
+  excludeId?: string | null
+): Promise<CheckSlugResponse> {
+  const cleanSlug = slug.trim()
+  const params: Record<string, string> = { slug: cleanSlug }
+  if (excludeId && isValidUuid(excludeId)) {
+    params.exclude_id = excludeId.trim()
+  }
+  const res = await apiClient.get("/api/v1/invitations/check-slug", { params })
+  return unwrap<CheckSlugResponse>(res.data)
 }
 
 export async function getInvitationsApi() {
@@ -404,9 +429,11 @@ export interface AdminCreateInvitationPayload {
   groom_name: string
   groom_nickname: string
   groom_info: string
+  groom_social_link?: string | null
   bride_name: string
   bride_nickname: string
   bride_info: string
+  bride_social_link?: string | null
   music_url: string | null
   quote_preset: string | null
   is_published: boolean
@@ -715,6 +742,7 @@ export interface PlaceOrderPayload {
   email: string
   whatsapp: string
   referral_code?: string
+  add_ons?: string | null
 }
 
 export interface OrderPaymentInfo {
@@ -751,6 +779,7 @@ export interface PlaceOrderResponse {
   created_at?: string
   approval_at?: string | null
   reason?: string | null
+  add_ons?: string | null
   payment?: OrderPaymentInfo | null
 }
 
@@ -786,7 +815,7 @@ export interface BackendThemePayload {
   thumbnail_tab_url?: string | null
   price: number
   tag: string
-  photo_mode?: "with_photo" | "without_photo"
+  photo_mode?: "with_photo" | "without_photo" | string | null
   is_active?: boolean
 }
 
@@ -840,11 +869,14 @@ export async function updateThemeApi(
 // ==========================================
 // 12. WISH API (PUBLIC UCAPAN & DOA)
 // ==========================================
+export type WishAttendanceStatus = "attending" | "not_attending"
+
 export interface BackendWish {
   id: string
   invitation_id: string
   guest_name: string
   message: string
+  attendance_status?: WishAttendanceStatus | null
   created_at: string
 }
 
@@ -852,6 +884,7 @@ export interface CreateWishPayload {
   slug: string
   guest_name: string
   message: string
+  attendance_status?: WishAttendanceStatus | null
 }
 
 export async function getWishesBySlugApi(slug: string) {

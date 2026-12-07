@@ -8,10 +8,27 @@ export default function MediaStep({
   draft,
   setDraft,
   isLocked,
+  isWithoutPhoto = false,
   handleGalleryPhotosUpload,
   uploadingField,
 }: CustomerEditorStepProps) {
   if (detailTab !== "media") return null
+
+  if (isWithoutPhoto) {
+    return (
+      <Card className="rounded-2xl shadow-xs">
+        <CardContent className="p-6 text-center space-y-1.5">
+          <p className="text-sm font-semibold text-[#2C2018]">
+            Tema Tanpa Foto (Ilustrasi 3D)
+          </p>
+          <p className="text-xs text-[#6B5B4E]">
+            Tema yang Anda gunakan dirancang khusus tanpa galeri foto, sehingga
+            tidak perlu mengupload foto tambahan.
+          </p>
+        </CardContent>
+      </Card>
+    )
+  }
 
   const removeGalleryAt = (idx: number) => {
     setDraft((prev) => {
@@ -51,8 +68,8 @@ export default function MediaStep({
             )}
             <span>
               {uploadingField === "gallery"
-                ? "Mengupload Foto..."
-                : "Pilih Foto Galeri"}
+                ? "Mengompres & Mengupload Foto..."
+                : "Pilih Foto Galeri (Otomatis kompres maks. 300 KB)"}
             </span>
             <input
               type="file"

@@ -349,6 +349,32 @@ export function AdminDashboard() {
       },
     },
     {
+      key: "add_ons",
+      header: "Add-ons",
+      render: (ord) => {
+        const rawAddOns = String(ord.add_ons || ord.addOns || "").trim()
+        if (!rawAddOns) {
+          return <span className="text-xs text-[#9B8B7E]">-</span>
+        }
+        const parts = rawAddOns
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+        return (
+          <div className="flex flex-wrap gap-1 max-w-[220px]">
+            {parts.map((part, idx) => (
+              <span
+                key={idx}
+                className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#FBF4E7] border border-[#E8D2AA] text-[11px] font-medium text-[#8C5A22]"
+              >
+                {part}
+              </span>
+            ))}
+          </div>
+        )
+      },
+    },
+    {
       key: "payment",
       header: "Pembayaran",
       render: (ord) => {

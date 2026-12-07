@@ -115,11 +115,18 @@ export function WinvitProvider({ children }: { children: React.ReactNode }) {
             ? bt.thumbnail_tab_url
             : undefined
 
+          const resolvedPhotoMode =
+            bt.photo_mode ??
+            (priceNum <= 45000 || String(bt.tag || "").toLowerCase() === "basic"
+              ? "without_photo"
+              : "with_photo")
+
           if (existingIdx >= 0) {
             next[existingIdx] = {
               ...next[existingIdx],
               backendId: bt.id,
               tag: bt.tag || next[existingIdx].tag,
+              photoMode: resolvedPhotoMode,
               priceNumber: priceNum,
               priceRegular: formattedRegular,
               pricePromo: formattedPrice,
@@ -138,6 +145,7 @@ export function WinvitProvider({ children }: { children: React.ReactNode }) {
               category,
               categoryName,
               tag: bt.tag,
+              photoMode: resolvedPhotoMode,
               priceNumber: priceNum,
               isActive: bt.is_active ?? true,
               desc: `Template undangan digital eksklusif ${bt.name}.`,

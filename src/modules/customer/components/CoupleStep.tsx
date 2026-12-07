@@ -1,46 +1,128 @@
+import { useState } from "react"
 import type { CustomerEditorStepProps } from "../types"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Camera, ImagePlus, Music, Loader2, Quote, Check } from "lucide-react"
+import {
+  AlertCircle,
+  Camera,
+  Check,
+  CheckCircle2,
+  ImagePlus,
+  Loader2,
+  Music,
+  Quote,
+  RotateCcw,
+  Sparkles,
+} from "lucide-react"
 import { QUOTE_CATEGORIES, QUOTE_PRESETS, getQuotePreset } from "@/data/quotes"
 import { buildCoupleSlug } from "@/lib/slug"
+import { extractInstagramHandle } from "@/lib/social"
+import { sanitizeSlugInput } from "@/hooks/useSlugAvailability"
 
 export default function CoupleStep({
   detailTab,
   draft,
   setDraft,
   isLocked,
+  isWithoutPhoto = false,
+  slugAvailability,
   handleBridePhotoUpload,
   handleGroomPhotoUpload,
   handleCoverPhotoUpload,
   handleMusicUpload,
   uploadingField,
 }: CustomerEditorStepProps) {
+  const [slugManual, setSlugManual] = useState(false)
+
   if (detailTab !== "couple") return null
+
+  const autoSlug = buildCoupleSlug(
+    draft.couple.groom.nickname,
+    draft.couple.bride.nickname
+  )
+  const slugStatus = slugAvailability?.status ?? "idle"
 
   return (
     <Card className="rounded-2xl shadow-xs">
       <CardContent className="p-4 sm:p-5 space-y-4">
+        {isWithoutPhoto && (
+          <div className="flex items-start gap-2.5 rounded-2xl border border-[#E8D5B7] bg-[#FBF6EE] px-3.5 py-2.5 text-xs text-[#6B5335]">
+            <Sparkles className="w-4 h-4 text-[#A8763E] shrink-0 mt-0.5" />
+            <p className="leading-relaxed">
+              <strong>Tema Tanpa Foto (Ilustrasi 3D)</strong> — kolom upload foto
+              mempelai, sampul, galeri, dan love story disembunyikan otomatis
+              karena tema ini memakai ilustrasi bawaan.
+            </p>
+          </div>
+        )}
+
         <div>
-          <label className="block text-xs font-medium text-[#6B5B4E] mb-1">
-            Slug URL Undangan (/u/slug)
-          </label>
-          <Input
-            disabled
-            readOnly
-            value={
-              draft.slug ||
-              buildCoupleSlug(
-                draft.couple.groom.nickname,
-                draft.couple.bride.nickname
-              )
-            }
-            placeholder="otomatis dari nama panggilan pria & wanita"
-            className="h-11 sm:h-10 rounded-xl bg-[#FAF6F1] text-[#6B5B4E] cursor-not-allowed"
-          />
-          <p className="text-[11px] text-[#8A796B] mt-1">
-            Terisi otomatis dari gabungan nama panggilan mempelai pria dan wanita.
-          </p>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <label className="block text-xs font-medium text-[#6B5B4E]">
+              Slug URL Undangan
+            </label>
+            {slugManual && autoSlug && autoSlug !== draft.slug && !isLocked && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSlugManual(false)
+                  setDraft((prev) => ({ ...prev, slug: autoSlug }))
+                }}
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A8763E] hover:underline cursor-pointer"
+              >
+                <RotateCcw className="w-3 h-3" />
+                Gunakan otomatis ({autoSlug})
+              </button>
+            )}
+          </div>
+          <div className="relative flex items-center">
+            <span className="pointer-events-none absolute left-3 text-xs font-mono text-[#8A796B]">
+              /u/
+            </span>
+            <Input
+              disabled={isLocked}
+              value={draft.slug}
+              onChange={(e) => {
+                setSlugManual(true)
+                const next = sanitizeSlugInput(e.target.value)
+                setDraft((prev) => ({ ...prev, slug: next }))
+              }}
+              placeholder="cth: rangga-andini"
+              className={`h-11 sm:h-10 pl-9 rounded-xl bg-white font-mono text-xs sm:text-sm ${
+                slugStatus === "taken"
+                  ? "border-red-400 focus-visible:ring-red-400"
+                  : slugStatus === "available"
+                    ? "border-emerald-400 focus-visible:ring-emerald-400"
+                    : ""
+              }`}
+            />
+          </div>
+          {slugStatus !== "idle" ? (
+            <p
+              className={`mt-1 text-[11px] font-medium flex items-center gap-1.5 ${
+                slugStatus === "available"
+                  ? "text-emerald-700"
+                  : slugStatus === "taken" || slugStatus === "error"
+                    ? "text-red-600"
+                    : "text-[#8A796B]"
+              }`}
+            >
+              {slugStatus === "checking" && (
+                <Loader2 className="w-3 h-3 animate-spin shrink-0" />
+              )}
+              {slugStatus === "available" && (
+                <CheckCircle2 className="w-3 h-3 shrink-0" />
+              )}
+              {(slugStatus === "taken" || slugStatus === "error") && (
+                <AlertCircle className="w-3 h-3 shrink-0" />
+              )}
+              <span>{slugAvailability?.message}</span>
+            </p>
+          ) : (
+            <p className="text-[11px] text-[#8A796B] mt-1">
+              Otomatis dari nama panggilan mempelai, atau bisa diubah manual sesuai keinginan.
+            </p>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -84,7 +166,9 @@ export default function CoupleStep({
                   const nextNick = e.target.value
                   setDraft((prev) => ({
                     ...prev,
-                    slug: buildCoupleSlug(nextNick, prev.couple.bride.nickname),
+                    slug: slugManual
+                      ? prev.slug
+                      : buildCoupleSlug(nextNick, prev.couple.bride.nickname),
                     couple: {
                       ...prev.couple,
                       groom: {
@@ -121,51 +205,88 @@ export default function CoupleStep({
               />
             </div>
 
-            <div className="pt-1">
-              <label className="flex items-center justify-center gap-2 w-full h-11 px-3 rounded-xl border border-dashed border-[#C89B57] bg-white text-xs font-medium text-[#2C2018] cursor-pointer active:scale-[0.99]">
-                {uploadingField === "groom_photo" ? (
-                  <Loader2 className="w-4 h-4 text-[#C89B57] animate-spin" />
-                ) : (
-                  <Camera className="w-4 h-4 text-[#C89B57]" />
-                )}
-                <span>
-                  {uploadingField === "groom_photo"
-                    ? "Mengupload..."
-                    : "Upload Foto Pria"}
-                </span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  disabled={isLocked || uploadingField === "groom_photo"}
-                  onChange={handleGroomPhotoUpload}
-                  className="hidden"
-                />
+            <div>
+              <label className="block text-[11px] text-[#6B5B4E] mb-1">
+                Username Instagram <span className="text-[#8A796B]">(Opsional)</span>
               </label>
-              {draft.couple.groom.photo && (
-                <div className="mt-2 flex items-center gap-2.5">
-                  <img
-                    src={draft.couple.groom.photo}
-                    alt="Groom"
-                    className="w-14 h-14 rounded-xl object-cover border border-[#E5DDD5]"
-                  />
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setDraft((prev) => ({
-                        ...prev,
-                        couple: {
-                          ...prev.couple,
-                          groom: { ...prev.couple.groom, photo: "" },
+              <div className="relative">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#8A796B]">
+                  @
+                </span>
+                <Input
+                  disabled={isLocked}
+                  placeholder="cth: budi.santoso"
+                  className="h-11 sm:h-10 pl-7 bg-white rounded-xl"
+                  value={extractInstagramHandle(draft.couple.groom.socialLink)}
+                  onChange={(e) =>
+                    setDraft((prev) => ({
+                      ...prev,
+                      couple: {
+                        ...prev.couple,
+                        groom: {
+                          ...prev.couple.groom,
+                          socialLink: extractInstagramHandle(e.target.value),
                         },
-                      }))
-                    }
-                    className="text-xs text-red-600 underline"
-                  >
-                    Hapus
-                  </button>
-                </div>
+                      },
+                    }))
+                  }
+                />
+              </div>
+              {extractInstagramHandle(draft.couple.groom.socialLink) && (
+                <p className="text-[10px] text-[#8A796B] mt-1 truncate">
+                  Link: https://instagram.com/
+                  {extractInstagramHandle(draft.couple.groom.socialLink)}
+                </p>
               )}
             </div>
+
+            {!isWithoutPhoto && (
+              <div className="pt-1">
+                <label className="flex items-center justify-center gap-2 w-full h-11 px-3 rounded-xl border border-dashed border-[#C89B57] bg-white text-xs font-medium text-[#2C2018] cursor-pointer active:scale-[0.99]">
+                  {uploadingField === "groom_photo" ? (
+                    <Loader2 className="w-4 h-4 text-[#C89B57] animate-spin" />
+                  ) : (
+                    <Camera className="w-4 h-4 text-[#C89B57]" />
+                  )}
+                  <span>
+                    {uploadingField === "groom_photo"
+                      ? "Mengompres & Mengupload..."
+                      : "Upload Foto Pria"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    disabled={isLocked || uploadingField === "groom_photo"}
+                    onChange={handleGroomPhotoUpload}
+                    className="hidden"
+                  />
+                </label>
+                {draft.couple.groom.photo && (
+                  <div className="mt-2 flex items-center gap-2.5">
+                    <img
+                      src={draft.couple.groom.photo}
+                      alt="Groom"
+                      className="w-14 h-14 rounded-xl object-cover border border-[#E5DDD5]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDraft((prev) => ({
+                          ...prev,
+                          couple: {
+                            ...prev.couple,
+                            groom: { ...prev.couple.groom, photo: "" },
+                          },
+                        }))
+                      }
+                      className="text-xs text-red-600 underline"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Mempelai Wanita */}
@@ -208,7 +329,9 @@ export default function CoupleStep({
                   const nextNick = e.target.value
                   setDraft((prev) => ({
                     ...prev,
-                    slug: buildCoupleSlug(prev.couple.groom.nickname, nextNick),
+                    slug: slugManual
+                      ? prev.slug
+                      : buildCoupleSlug(prev.couple.groom.nickname, nextNick),
                     couple: {
                       ...prev.couple,
                       bride: {
@@ -245,31 +368,126 @@ export default function CoupleStep({
               />
             </div>
 
-            <div className="pt-1">
-              <label className="flex items-center justify-center gap-2 w-full h-11 px-3 rounded-xl border border-dashed border-[#C89B57] bg-white text-xs font-medium text-[#2C2018] cursor-pointer active:scale-[0.99]">
-                {uploadingField === "bride_photo" ? (
+            <div>
+              <label className="block text-[11px] text-[#6B5B4E] mb-1">
+                Username Instagram <span className="text-[#8A796B]">(Opsional)</span>
+              </label>
+              <div className="relative">
+                <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#8A796B]">
+                  @
+                </span>
+                <Input
+                  disabled={isLocked}
+                  placeholder="cth: ani.wijaya"
+                  className="h-11 sm:h-10 pl-7 bg-white rounded-xl"
+                  value={extractInstagramHandle(draft.couple.bride.socialLink)}
+                  onChange={(e) =>
+                    setDraft((prev) => ({
+                      ...prev,
+                      couple: {
+                        ...prev.couple,
+                        bride: {
+                          ...prev.couple.bride,
+                          socialLink: extractInstagramHandle(e.target.value),
+                        },
+                      },
+                    }))
+                  }
+                />
+              </div>
+              {extractInstagramHandle(draft.couple.bride.socialLink) && (
+                <p className="text-[10px] text-[#8A796B] mt-1 truncate">
+                  Link: https://instagram.com/
+                  {extractInstagramHandle(draft.couple.bride.socialLink)}
+                </p>
+              )}
+            </div>
+
+            {!isWithoutPhoto && (
+              <div className="pt-1">
+                <label className="flex items-center justify-center gap-2 w-full h-11 px-3 rounded-xl border border-dashed border-[#C89B57] bg-white text-xs font-medium text-[#2C2018] cursor-pointer active:scale-[0.99]">
+                  {uploadingField === "bride_photo" ? (
+                    <Loader2 className="w-4 h-4 text-[#C89B57] animate-spin" />
+                  ) : (
+                    <Camera className="w-4 h-4 text-[#C89B57]" />
+                  )}
+                  <span>
+                    {uploadingField === "bride_photo"
+                      ? "Mengompres & Mengupload..."
+                      : "Upload Foto Wanita"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    disabled={isLocked || uploadingField === "bride_photo"}
+                    onChange={handleBridePhotoUpload}
+                    className="hidden"
+                  />
+                </label>
+                {draft.couple.bride.photo && (
+                  <div className="mt-2 flex items-center gap-2.5">
+                    <img
+                      src={draft.couple.bride.photo}
+                      alt="Bride"
+                      className="w-14 h-14 rounded-xl object-cover border border-[#E5DDD5]"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setDraft((prev) => ({
+                          ...prev,
+                          couple: {
+                            ...prev.couple,
+                            bride: { ...prev.couple.bride, photo: "" },
+                          },
+                        }))
+                      }
+                      className="text-xs text-red-600 underline"
+                    >
+                      Hapus
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Cover Photo & Backsound Music (Sesuai PATCH /api/v1/invitations/:id) */}
+        <div
+          className={`grid grid-cols-1 ${
+            isWithoutPhoto ? "" : "sm:grid-cols-2"
+          } gap-4 pt-2 border-t border-[#E5DDD5]`}
+        >
+          {!isWithoutPhoto && (
+            <div className="space-y-2 p-3.5 rounded-2xl bg-[#FAF6F1] border border-[#E5DDD5]">
+              <label className="block text-xs font-semibold">
+                Foto Sampul Undangan
+              </label>
+              <label className="flex items-center justify-center gap-2 w-full h-11 px-3 rounded-xl border border-dashed border-[#C89B57] bg-white text-xs font-medium text-[#2C2018] cursor-pointer">
+                {uploadingField === "cover_photo" ? (
                   <Loader2 className="w-4 h-4 text-[#C89B57] animate-spin" />
                 ) : (
-                  <Camera className="w-4 h-4 text-[#C89B57]" />
+                  <ImagePlus className="w-4 h-4 text-[#C89B57]" />
                 )}
                 <span>
-                  {uploadingField === "bride_photo"
-                    ? "Mengupload..."
-                    : "Upload Foto Wanita"}
+                  {uploadingField === "cover_photo"
+                    ? "Mengompres & Mengupload..."
+                    : "Upload Foto Cover"}
                 </span>
                 <input
                   type="file"
                   accept="image/*"
-                  disabled={isLocked || uploadingField === "bride_photo"}
-                  onChange={handleBridePhotoUpload}
+                  disabled={isLocked || uploadingField === "cover_photo"}
+                  onChange={handleCoverPhotoUpload}
                   className="hidden"
                 />
               </label>
-              {draft.couple.bride.photo && (
-                <div className="mt-2 flex items-center gap-2.5">
+              {draft.meta.coverPhoto && (
+                <div className="flex items-center gap-2.5 pt-1">
                   <img
-                    src={draft.couple.bride.photo}
-                    alt="Bride"
+                    src={draft.meta.coverPhoto}
+                    alt="Cover"
                     className="w-14 h-14 rounded-xl object-cover border border-[#E5DDD5]"
                   />
                   <button
@@ -277,10 +495,7 @@ export default function CoupleStep({
                     onClick={() =>
                       setDraft((prev) => ({
                         ...prev,
-                        couple: {
-                          ...prev.couple,
-                          bride: { ...prev.couple.bride, photo: "" },
-                        },
+                        meta: { ...prev.meta, coverPhoto: "" },
                       }))
                     }
                     className="text-xs text-red-600 underline"
@@ -290,56 +505,7 @@ export default function CoupleStep({
                 </div>
               )}
             </div>
-          </div>
-        </div>
-
-        {/* Cover Photo & Backsound Music (Sesuai PUT /api/v1/invitations/:id) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#E5DDD5]">
-          <div className="space-y-2 p-3.5 rounded-2xl bg-[#FAF6F1] border border-[#E5DDD5]">
-            <label className="block text-xs font-semibold">
-              Foto Sampul Undangan
-            </label>
-            <label className="flex items-center justify-center gap-2 w-full h-11 px-3 rounded-xl border border-dashed border-[#C89B57] bg-white text-xs font-medium text-[#2C2018] cursor-pointer">
-              {uploadingField === "cover_photo" ? (
-                <Loader2 className="w-4 h-4 text-[#C89B57] animate-spin" />
-              ) : (
-                <ImagePlus className="w-4 h-4 text-[#C89B57]" />
-              )}
-              <span>
-                {uploadingField === "cover_photo"
-                  ? "Mengupload..."
-                  : "Upload Foto Cover"}
-              </span>
-              <input
-                type="file"
-                accept="image/*"
-                disabled={isLocked || uploadingField === "cover_photo"}
-                onChange={handleCoverPhotoUpload}
-                className="hidden"
-              />
-            </label>
-            {draft.meta.coverPhoto && (
-              <div className="flex items-center gap-2.5 pt-1">
-                <img
-                  src={draft.meta.coverPhoto}
-                  alt="Cover"
-                  className="w-14 h-14 rounded-xl object-cover border border-[#E5DDD5]"
-                />
-                <button
-                  type="button"
-                  onClick={() =>
-                    setDraft((prev) => ({
-                      ...prev,
-                      meta: { ...prev.meta, coverPhoto: "" },
-                    }))
-                  }
-                  className="text-xs text-red-600 underline"
-                >
-                  Hapus
-                </button>
-              </div>
-            )}
-          </div>
+          )}
 
           <div className="space-y-2 p-3.5 rounded-2xl bg-[#FAF6F1] border border-[#E5DDD5]">
             <label className="block text-xs font-semibold">

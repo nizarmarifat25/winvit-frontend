@@ -1,5 +1,6 @@
 import type { Dispatch, SetStateAction, ChangeEventHandler, ChangeEvent } from "react"
 import type { InvitationData, ThemeCategory } from "@/types/winvit"
+import type { SlugAvailabilityState } from "@/hooks/useSlugAvailability"
 
 export type DetailSubTab =
   | "couple"
@@ -16,6 +17,8 @@ export interface CustomerEditorStepProps {
   draft: InvitationData
   setDraft: Dispatch<SetStateAction<InvitationData>>
   isLocked: boolean
+  isWithoutPhoto?: boolean
+  slugAvailability?: SlugAvailabilityState
   handleBridePhotoUpload: ChangeEventHandler<HTMLInputElement>
   handleGroomPhotoUpload: ChangeEventHandler<HTMLInputElement>
   handleCoverPhotoUpload: ChangeEventHandler<HTMLInputElement>

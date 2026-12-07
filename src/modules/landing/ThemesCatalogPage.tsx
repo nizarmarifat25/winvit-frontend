@@ -35,6 +35,7 @@ const CATEGORY_ROWS = [
 ] as const
 
 function isBasicTheme(t: ThemeItem): boolean {
+  if (t.photoMode === "without_photo") return true
   if (typeof t.priceNumber === "number" && t.priceNumber <= 45000) return true
   const numericPromo = Number((t.pricePromo || "").replace(/[^0-9]/g, ""))
   if (numericPromo > 0 && numericPromo <= 45000) return true

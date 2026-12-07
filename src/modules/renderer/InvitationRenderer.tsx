@@ -34,6 +34,7 @@ import {
   getFaqsApi,
   getWishesBySlugApi,
   createWishApi,
+  type WishAttendanceStatus,
   getAccessToken,
   getAuthUser,
 } from "@/lib/api"
@@ -136,6 +137,7 @@ export default function InvitationRenderer({
   const [wishesOpen, setWishesOpen] = useState(false)
   const [wishName, setWishName] = useState(searchParams.get("to") || "")
   const [wishMessage, setWishMessage] = useState("")
+  const [wishAttendance, setWishAttendance] = useState<WishAttendanceStatus | "">("")
   const [submittingWish, setSubmittingWish] = useState(false)
   const [wishError, setWishError] = useState("")
 
@@ -255,6 +257,7 @@ export default function InvitationRenderer({
               nickname: inv.groom_nickname || inv.groom_name?.split(" ")[0] || "",
               info: inv.groom_info || "",
               photo: inv.groom_photo_url || "",
+              socialLink: inv.groom_social_link || "",
             },
             bride: {
               ...DEFAULT_INVITATION.couple.bride,
@@ -262,6 +265,7 @@ export default function InvitationRenderer({
               nickname: inv.bride_nickname || inv.bride_name?.split(" ")[0] || "",
               info: inv.bride_info || "",
               photo: inv.bride_photo_url || "",
+              socialLink: inv.bride_social_link || "",
             },
           },
           eventList: mappedEvents,
@@ -426,6 +430,7 @@ export default function InvitationRenderer({
                       "",
                     info: ownerInv.groom_info || "",
                     photo: ownerInv.groom_photo_url || "",
+                    socialLink: ownerInv.groom_social_link || "",
                   },
                   bride: {
                     ...DEFAULT_INVITATION.couple.bride,
@@ -436,6 +441,7 @@ export default function InvitationRenderer({
                       "",
                     info: ownerInv.bride_info || "",
                     photo: ownerInv.bride_photo_url || "",
+                    socialLink: ownerInv.bride_social_link || "",
                   },
                 },
                 eventList: mappedEvents,
@@ -653,6 +659,10 @@ export default function InvitationRenderer({
   const handleSubmitWish = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!wishName.trim() || !wishMessage.trim()) return
+    if (!wishAttendance) {
+      setWishError("Mohon pilih konfirmasi kehadiran terlebih dahulu.")
+      return
+    }
 
     setSubmittingWish(true)
     setWishError("")
@@ -662,17 +672,20 @@ export default function InvitationRenderer({
         slug: activeSlug,
         guest_name: wishName.trim(),
         message: wishMessage.trim(),
+        attendance_status: wishAttendance,
       })
       setWishes((prev) => [
         created || {
           id: `wish-${Date.now()}`,
           guest_name: wishName.trim(),
           message: wishMessage.trim(),
+          attendance_status: wishAttendance,
           created_at: new Date().toISOString(),
         },
         ...prev,
       ])
       setWishMessage("")
+      setWishAttendance("")
     } catch (err: any) {
       setWishError(err?.message || "")
     } finally {
@@ -1086,6 +1099,42 @@ export default function InvitationRenderer({
 
                 <div>
                   <label className="block text-[11px] font-medium text-[#6B5B4E] mb-1">
+                    Konfirmasi Kehadiran <span className="text-red-500">*</span>
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWishAttendance("attending")
+                        if (wishError) setWishError("")
+                      }}
+                      className={`h-9 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                        wishAttendance === "attending"
+                          ? "bg-emerald-50 border-emerald-500 text-emerald-800"
+                          : "bg-white border-[#E5DDD5] text-[#6B5B4E] hover:border-[#C89B57]"
+                      }`}
+                    >
+                      ✓ Hadir
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setWishAttendance("not_attending")
+                        if (wishError) setWishError("")
+                      }}
+                      className={`h-9 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                        wishAttendance === "not_attending"
+                          ? "bg-rose-50 border-rose-500 text-rose-800"
+                          : "bg-white border-[#E5DDD5] text-[#6B5B4E] hover:border-[#C89B57]"
+                      }`}
+                    >
+                      ✕ Tidak Hadir
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-medium text-[#6B5B4E] mb-1">
                     Ucapan & Doa
                   </label>
                   <textarea
@@ -1122,9 +1171,35 @@ export default function InvitationRenderer({
               </form>
 
               <div className="space-y-2.5">
-                <h4 className="text-xs font-semibold text-[#6B5B4E]">
-                  Daftar Ucapan ({wishes.length})
-                </h4>
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h4 className="text-xs font-semibold text-[#6B5B4E]">
+                    Daftar Ucapan ({wishes.length})
+                  </h4>
+                  {wishes.some(
+                    (w) =>
+                      w.attendance_status === "attending" ||
+                      w.attendance_status === "not_attending"
+                  ) && (
+                    <div className="flex items-center gap-1.5 text-[10px] font-semibold">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        {
+                          wishes.filter(
+                            (w) => w.attendance_status === "attending"
+                          ).length
+                        }{" "}
+                        Hadir
+                      </span>
+                      <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+                        {
+                          wishes.filter(
+                            (w) => w.attendance_status === "not_attending"
+                          ).length
+                        }{" "}
+                        Tidak Hadir
+                      </span>
+                    </div>
+                  )}
+                </div>
                 {wishes.length === 0 ? (
                   <p className="text-xs text-[#6B5B4E] py-6 text-center rounded-2xl bg-white border border-dashed border-[#E5DDD5]">
                     Belum ada ucapan. Jadilah yang pertama memberikan doa restu!
@@ -1136,9 +1211,21 @@ export default function InvitationRenderer({
                       className="p-3 rounded-2xl bg-white border border-[#E5DDD5] space-y-1 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-[#2C2018] truncate">
-                          {w.guest_name || "Tamu Undangan"}
-                        </span>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <span className="font-bold text-[#2C2018] truncate">
+                            {w.guest_name || "Tamu Undangan"}
+                          </span>
+                          {w.attendance_status === "attending" && (
+                            <span className="shrink-0 px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-semibold">
+                              Hadir
+                            </span>
+                          )}
+                          {w.attendance_status === "not_attending" && (
+                            <span className="shrink-0 px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-semibold">
+                              Tidak Hadir
+                            </span>
+                          )}
+                        </div>
                         {w.created_at && (
                           <span className="text-[10px] text-[#8A796B] shrink-0">
                             {new Intl.DateTimeFormat("id-ID", {

@@ -10,6 +10,7 @@ export default function StoryStep({
   draft,
   setDraft,
   isLocked,
+  isWithoutPhoto = false,
   handleStoryPhotoUpload,
   uploadingField,
 }: CustomerEditorStepProps) {
@@ -143,42 +144,46 @@ export default function StoryStep({
                     }
                   />
 
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
-                    <label className="flex items-center justify-center gap-2 h-10 px-3.5 rounded-xl border border-dashed border-[#C89B57] bg-white text-xs font-medium text-[#2C2018] cursor-pointer">
-                      {isUploading ? (
-                        <Loader2 className="w-4 h-4 text-[#C89B57] animate-spin" />
-                      ) : (
-                        <Camera className="w-4 h-4 text-[#C89B57]" />
-                      )}
-                      <span>
-                        {isUploading ? "Mengupload..." : "Upload Foto Cerita"}
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        disabled={isLocked || isUploading}
-                        onChange={(e) => handleStoryPhotoUpload(idx, e)}
-                        className="hidden"
-                      />
-                    </label>
-
-                    {st.photo && (
-                      <div className="flex items-center gap-2">
-                        <img
-                          src={st.photo}
-                          alt={st.title}
-                          className="w-12 h-12 rounded-lg object-cover border border-[#E5DDD5]"
+                  {!isWithoutPhoto && (
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                      <label className="flex items-center justify-center gap-2 h-10 px-3.5 rounded-xl border border-dashed border-[#C89B57] bg-white text-xs font-medium text-[#2C2018] cursor-pointer">
+                        {isUploading ? (
+                          <Loader2 className="w-4 h-4 text-[#C89B57] animate-spin" />
+                        ) : (
+                          <Camera className="w-4 h-4 text-[#C89B57]" />
+                        )}
+                        <span>
+                          {isUploading
+                            ? "Mengompres & Mengupload..."
+                            : "Upload Foto Cerita"}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          disabled={isLocked || isUploading}
+                          onChange={(e) => handleStoryPhotoUpload(idx, e)}
+                          className="hidden"
                         />
-                        <button
-                          type="button"
-                          onClick={() => updateStoryAt(idx, { photo: "" })}
-                          className="text-xs text-red-600 underline"
-                        >
-                          Hapus Foto
-                        </button>
-                      </div>
-                    )}
-                  </div>
+                      </label>
+
+                      {st.photo && (
+                        <div className="flex items-center gap-2">
+                          <img
+                            src={st.photo}
+                            alt={st.title}
+                            className="w-12 h-12 rounded-lg object-cover border border-[#E5DDD5]"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => updateStoryAt(idx, { photo: "" })}
+                            className="text-xs text-red-600 underline"
+                          >
+                            Hapus Foto
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )
             })}

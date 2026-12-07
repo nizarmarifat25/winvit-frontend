@@ -1,5 +1,6 @@
 import type { InvitationData, EventItem } from "@/types/winvit"
 import { getWishesBySlugApi, createWishApi } from "@/lib/api"
+import { buildInstagramSocialUrl, formatInstagramDisplay } from "@/lib/social"
 import { getQuotePreset } from "@/data/quotes"
 
 export function formatIndonesianDateParts(dateStr?: string) {
@@ -236,13 +237,52 @@ export function injectInvitationIntoIframe(
     groomCard = crop2Img?.closest(".tile, article, .person, .col-md-4") || null
   }
 
+  if (!doc.getElementById("wv-couple-social-style")) {
+    const socialStyle = doc.createElement("style")
+    socialStyle.id = "wv-couple-social-style"
+    socialStyle.textContent = `
+      .wv-couple-social-wrap {
+        margin-top: 0.75rem;
+        display: flex;
+        justify-content: center;
+      }
+      .wv-couple-social {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.38rem;
+        padding: 0.36rem 0.88rem;
+        border-radius: 999px;
+        border: 1px solid currentColor;
+        background: rgba(255, 255, 255, 0.14);
+        color: inherit;
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        opacity: 0.88;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .wv-couple-social:hover {
+        opacity: 1;
+        transform: translateY(-1px);
+      }
+      .wv-couple-social svg {
+        width: 13px;
+        height: 13px;
+        flex-shrink: 0;
+      }
+    `
+    doc.head?.appendChild(socialStyle)
+  }
+
   const applyPersonCard = (
     card: Element | null,
     shortName: string,
     fullName: string,
     infoText: string,
     photoUrl: string,
-    initialChar: string
+    initialChar: string,
+    socialRaw?: string
   ) => {
     if (!card) return
     const nickEl = card.querySelector(".nick, .script")
@@ -262,6 +302,33 @@ export function injectInvitationIntoIframe(
     const pEl = card.querySelector("p")
     if (pEl) {
       pEl.textContent = infoText
+    }
+
+    const socialUrl = buildInstagramSocialUrl(socialRaw)
+    const socialLabel = formatInstagramDisplay(socialRaw)
+    const existingSocial = card.querySelector(".wv-couple-social-wrap")
+    if (socialUrl && socialLabel) {
+      const wrap = existingSocial || doc.createElement("div")
+      wrap.className = "wv-couple-social-wrap"
+      wrap.innerHTML = ""
+      const a = doc.createElement("a")
+      a.className = "wv-couple-social"
+      a.href = socialUrl
+      a.target = "_blank"
+      a.rel = "noopener noreferrer"
+      a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span></span>`
+      const span = a.querySelector("span")
+      if (span) span.textContent = socialLabel
+      wrap.appendChild(a)
+      if (!existingSocial) {
+        if (pEl && pEl.parentElement) {
+          pEl.insertAdjacentElement("afterend", wrap)
+        } else {
+          card.appendChild(wrap)
+        }
+      }
+    } else if (existingSocial) {
+      existingSocial.remove()
     }
 
     if (photoUrl) {
@@ -286,7 +353,8 @@ export function injectInvitationIntoIframe(
     displayBrideFull,
     brideInfoText,
     invitation.couple.bride.photo,
-    bInit
+    bInit,
+    invitation.couple.bride.socialLink
   )
   applyPersonCard(
     groomCard,
@@ -294,7 +362,8 @@ export function injectInvitationIntoIframe(
     displayGroomFull,
     groomInfoText,
     invitation.couple.groom.photo,
-    gInit
+    gInit,
+    invitation.couple.groom.socialLink
   )
 
   if (invitation.couple.bride.photo) {
@@ -1543,7 +1612,7 @@ export function injectInvitationIntoIframe(
   }
 
   // =========================================================================
-  // 8. HOOK UP BUILT-IN #ucapan TO BACKEND WISHES API (SIMPLE: SLUG + NAME + MESSAGE)
+  // 8. HOOK UP BUILT-IN #ucapan TO BACKEND WISHES API (WITH MANDATORY ATTENDANCE_STATUS)
   // =========================================================================
   if (!doc.getElementById("wv-wishes-simple-style")) {
     const wishStyle = doc.createElement("style")
@@ -1563,30 +1632,154 @@ export function injectInvitationIntoIframe(
       #ucapan .compose .two {
         grid-template-columns: 1fr !important;
       }
+      .wv-attend-box {
+        margin: 0.25rem 0 0.75rem;
+        text-align: left;
+      }
+      .wv-attend-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        opacity: 0.82;
+        margin-bottom: 0.4rem;
+      }
+      .wv-attend-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+      }
+      .wv-attend-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.62rem 0.75rem;
+        border-radius: 12px;
+        border: 1.5px solid rgba(148, 128, 108, 0.38);
+        background: rgba(255, 255, 255, 0.88);
+        color: #2C2018;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .wv-attend-btn:hover {
+        border-color: #C89B57;
+      }
+      .wv-attend-btn.is-active[data-status="attending"] {
+        background: #ecfdf5;
+        border-color: #10b981;
+        color: #065f46;
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18);
+      }
+      .wv-attend-btn.is-active[data-status="not_attending"] {
+        background: #fff1f2;
+        border-color: #f43f5e;
+        color: #9f1239;
+        box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.16);
+      }
+      .wv-attend-box.is-error .wv-attend-btn {
+        border-color: #ef4444;
+      }
+      .wv-rsvp-summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-bottom: 0.75rem;
+      }
+      .wv-rsvp-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.24rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .wv-rsvp-pill.attending {
+        background: rgba(16, 185, 129, 0.14);
+        color: #047857;
+        border: 1px solid rgba(16, 185, 129, 0.35);
+      }
+      .wv-rsvp-pill.not-attending {
+        background: rgba(244, 63, 94, 0.12);
+        color: #be123c;
+        border: 1px solid rgba(244, 63, 94, 0.32);
+      }
+      .wv-wish-badge {
+        display: inline-flex;
+        align-items: center;
+        margin-left: 0.45rem;
+        padding: 0.14rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        vertical-align: middle;
+      }
+      .wv-wish-badge.attending {
+        background: rgba(16, 185, 129, 0.15);
+        color: #047857;
+        border: 1px solid rgba(16, 185, 129, 0.32);
+      }
+      .wv-wish-badge.not-attending {
+        background: rgba(244, 63, 94, 0.12);
+        color: #be123c;
+        border: 1px solid rgba(244, 63, 94, 0.28);
+      }
     `
     doc.head?.appendChild(wishStyle)
   }
 
-  // Hide legacy "Kehadiran" labels & RSVP helper copy inside #ucapan
+  // Hide legacy "Jumlah Tamu" / old 3-option labels inside #ucapan
   const ucapanSection = doc.getElementById("ucapan")
   if (ucapanSection) {
     ucapanSection
       .querySelectorAll<HTMLElement>(".field-label, label, span")
       .forEach((el) => {
+        if (el.closest("#wv-attendance-picker")) return
         const txt = (el.textContent || "").trim().toLowerCase()
         if (txt === "kehadiran" || txt.startsWith("jumlah tamu")) {
           el.style.display = "none"
         }
       })
-    ucapanSection.querySelectorAll<HTMLElement>("p, small").forEach((el) => {
-      const txt = (el.textContent || "").toLowerCase()
-      if (txt.includes("konfirmasi kehadiran")) {
-        el.textContent = "Titipkan ucapan dan doa terbaikmu untuk kami."
-      }
+  }
+
+  // Inject mandatory 2-option attendance picker right after #uc-name
+  const ucNameInput = doc.getElementById("uc-name") as HTMLInputElement | null
+  if (ucNameInput && !doc.getElementById("wv-attendance-picker")) {
+    const picker = doc.createElement("div")
+    picker.id = "wv-attendance-picker"
+    picker.className = "wv-attend-box"
+    picker.innerHTML = `
+      <span class="wv-attend-label">Konfirmasi Kehadiran <span style="color:#ef4444;">*</span></span>
+      <input type="hidden" id="wv-attend-value" value="" />
+      <div class="wv-attend-grid" role="radiogroup" aria-label="Konfirmasi Kehadiran">
+        <button type="button" class="wv-attend-btn" data-status="attending" aria-pressed="false">&#10003; Hadir</button>
+        <button type="button" class="wv-attend-btn" data-status="not_attending" aria-pressed="false">&#10005; Tidak Hadir</button>
+      </div>
+    `
+    const anchor = ucNameInput.closest(".field, .form-group") || ucNameInput
+    anchor.insertAdjacentElement("afterend", picker)
+
+    const hiddenVal = picker.querySelector("#wv-attend-value") as HTMLInputElement | null
+    const buttons = picker.querySelectorAll<HTMLButtonElement>(".wv-attend-btn")
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const status = btn.getAttribute("data-status") || ""
+        if (hiddenVal) hiddenVal.value = status
+        picker.classList.remove("is-error")
+        buttons.forEach((b) => {
+          const active = b === btn
+          b.classList.toggle("is-active", active)
+          b.setAttribute("aria-pressed", active ? "true" : "false")
+        })
+      })
     })
   }
 
-  // Pre-fill default wish sender name (#uc-name) from guest parameter (?to=...) across ALL 24 themes
+  // Pre-fill default wish sender name (#uc-name) from guest parameter (?to=...) across ALL themes
   let defaultGuestWishName = ""
   try {
     const rawTo =
@@ -1607,7 +1800,6 @@ export function injectInvitationIntoIframe(
     // ignore URL parse error
   }
 
-  const ucNameInput = doc.getElementById("uc-name") as HTMLInputElement | null
   if (ucNameInput && defaultGuestWishName && !ucNameInput.value.trim()) {
     ucNameInput.value = defaultGuestWishName
   }
@@ -1622,6 +1814,57 @@ export function injectInvitationIntoIframe(
       }
     }
 
+    const decorateWishesAttendance = (list: any[]) => {
+      const listEl = doc.getElementById("ucapan-list")
+      if (!listEl) return
+
+      const attendingCount = list.filter(
+        (w) => w?.attendance_status === "attending"
+      ).length
+      const notAttendingCount = list.filter(
+        (w) => w?.attendance_status === "not_attending"
+      ).length
+
+      let summaryEl = doc.getElementById("wv-rsvp-summary")
+      if (attendingCount > 0 || notAttendingCount > 0) {
+        if (!summaryEl) {
+          summaryEl = doc.createElement("div")
+          summaryEl.id = "wv-rsvp-summary"
+          summaryEl.className = "wv-rsvp-summary"
+          listEl.insertAdjacentElement("beforebegin", summaryEl)
+        }
+        summaryEl.innerHTML = `
+          <span class="wv-rsvp-pill attending">&#10003; ${attendingCount} Hadir</span>
+          <span class="wv-rsvp-pill not-attending">&#10005; ${notAttendingCount} Tidak Hadir</span>
+        `
+      } else if (summaryEl) {
+        summaryEl.remove()
+      }
+
+      const itemNodes = Array.from(listEl.children).filter(
+        (child) => !child.id.includes("uc-empty") && !child.classList.contains("ucapan-empty")
+      )
+      itemNodes.forEach((node, idx) => {
+        const status = list[idx]?.attendance_status
+        if (status !== "attending" && status !== "not_attending") return
+        if (node.querySelector(".wv-wish-badge")) return
+
+        const badge = doc.createElement("span")
+        badge.className = `wv-wish-badge ${
+          status === "attending" ? "attending" : "not-attending"
+        }`
+        badge.textContent = status === "attending" ? "Hadir" : "Tidak Hadir"
+
+        const nameHost =
+          node.querySelector(
+            ".uc-name, .wish-name, .ucapan-name, strong, h4, h5, b"
+          ) || node.firstElementChild
+        if (nameHost) {
+          nameHost.appendChild(badge)
+        }
+      })
+    }
+
     const syncWishesToIframe = async () => {
       try {
         const res: any = await getWishesBySlugApi(activeSlug)
@@ -1634,10 +1877,16 @@ export function injectInvitationIntoIframe(
             win.__origRenderUcapan(
               list.map((w: any) => ({
                 nama: w.guest_name || "Tamu",
-                kehadiran: "hadir",
+                kehadiran:
+                  w.attendance_status === "not_attending"
+                    ? "tidak"
+                    : w.attendance_status === "attending"
+                      ? "hadir"
+                      : "",
                 pesan: w.message || "",
               }))
             )
+            decorateWishesAttendance(list)
           }
         }
       } catch {
@@ -1657,13 +1906,30 @@ export function injectInvitationIntoIframe(
       const msgInput = doc.getElementById(
         "uc-msg"
       ) as HTMLTextAreaElement | null
+      const attendHidden = doc.getElementById(
+        "wv-attend-value"
+      ) as HTMLInputElement | null
+      const attendPicker = doc.getElementById("wv-attendance-picker")
 
       const guestNameVal = nameInput?.value?.trim() || ""
       const msgVal = msgInput?.value?.trim() || ""
+      const rawAttend = attendHidden?.value?.trim() || ""
+      const attendanceStatus =
+        rawAttend === "attending" || rawAttend === "not_attending"
+          ? rawAttend
+          : null
 
       if (!guestNameVal || !msgVal) {
         if (typeof win.showToast === "function") {
           win.showToast("Mohon lengkapi nama dan ucapan")
+        }
+        return
+      }
+
+      if (!attendanceStatus) {
+        attendPicker?.classList.add("is-error")
+        if (typeof win.showToast === "function") {
+          win.showToast("Mohon pilih konfirmasi kehadiran terlebih dahulu")
         }
         return
       }
@@ -1676,10 +1942,19 @@ export function injectInvitationIntoIframe(
           slug: activeSlug,
           guest_name: guestNameVal,
           message: msgVal,
+          attendance_status: attendanceStatus,
         })
 
         if (nameInput) nameInput.value = defaultGuestWishName
         if (msgInput) msgInput.value = ""
+        if (attendHidden) attendHidden.value = ""
+        attendPicker?.classList.remove("is-error")
+        attendPicker
+          ?.querySelectorAll<HTMLButtonElement>(".wv-attend-btn")
+          .forEach((b) => {
+            b.classList.remove("is-active")
+            b.setAttribute("aria-pressed", "false")
+          })
 
         await syncWishesToIframe()
         if (typeof win.showToast === "function") {

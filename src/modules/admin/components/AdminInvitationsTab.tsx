@@ -36,6 +36,16 @@ import {
   type AdminCreateInvitationPayload,
 } from "@/lib/api"
 import { buildCoupleSlug } from "@/lib/slug"
+import {
+  buildInstagramSocialUrl,
+  extractInstagramHandle,
+  formatInstagramDisplay,
+} from "@/lib/social"
+import {
+  finalizeSlug,
+  sanitizeSlugInput,
+  useSlugAvailability,
+} from "@/hooks/useSlugAvailability"
 import { QUOTE_PRESETS } from "@/data/quotes"
 import type { ThemeItem } from "@/types/winvit"
 
@@ -143,12 +153,15 @@ export function AdminInvitationsTab({
   const [groomName, setGroomName] = useState("")
   const [groomNickname, setGroomNickname] = useState("")
   const [groomInfo, setGroomInfo] = useState("")
+  const [groomSocial, setGroomSocial] = useState("")
   const [brideName, setBrideName] = useState("")
   const [brideNickname, setBrideNickname] = useState("")
   const [brideInfo, setBrideInfo] = useState("")
+  const [brideSocial, setBrideSocial] = useState("")
   const [musicUrl, setMusicUrl] = useState("")
   const [quotePreset, setQuotePreset] = useState("")
   const [isPublished, setIsPublished] = useState(false)
+  const slugCheck = useSlugAvailability(slug, { enabled: createOpen })
   const [events, setEvents] = useState<DraftEventRow[]>([
     {
       name: "Akad Nikah",
@@ -227,9 +240,11 @@ export function AdminInvitationsTab({
     setGroomName("")
     setGroomNickname("")
     setGroomInfo("")
+    setGroomSocial("")
     setBrideName("")
     setBrideNickname("")
     setBrideInfo("")
+    setBrideSocial("")
     setMusicUrl("")
     setQuotePreset("")
     setIsPublished(false)
@@ -281,13 +296,13 @@ export function AdminInvitationsTab({
       setCreateError("Pilih tema undangan terlebih dahulu.")
       return
     }
-    const cleanSlug = slug
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9-]+/g, "-")
-      .replace(/^-|-$/g, "")
+    const cleanSlug = finalizeSlug(slug)
     if (!cleanSlug) {
       setCreateError("Slug undangan wajib diisi.")
+      return
+    }
+    if (slugCheck.status === "taken") {
+      setCreateError("Slug sudah digunakan undangan lain. Silakan ganti slug.")
       return
     }
 
@@ -297,9 +312,11 @@ export function AdminInvitationsTab({
       groom_name: groomName.trim(),
       groom_nickname: groomNickname.trim() || groomName.trim(),
       groom_info: groomInfo.trim(),
+      groom_social_link: buildInstagramSocialUrl(groomSocial),
       bride_name: brideName.trim(),
       bride_nickname: brideNickname.trim() || brideName.trim(),
       bride_info: brideInfo.trim(),
+      bride_social_link: buildInstagramSocialUrl(brideSocial),
       music_url: musicUrl.trim() ? musicUrl.trim() : null,
       quote_preset: quotePreset.trim() ? quotePreset.trim() : null,
       is_published: isPublished,
@@ -667,6 +684,22 @@ export function AdminInvitationsTab({
                       <p className="text-[11px] text-[#6B5B4E]">
                         {detailData.groom_info || "-"}
                       </p>
+                      {detailData.groom_social_link && (
+                        <a
+                          href={
+                            buildInstagramSocialUrl(
+                              detailData.groom_social_link
+                            ) || detailData.groom_social_link
+                          }
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A8763E] hover:underline pt-0.5"
+                        >
+                          {formatInstagramDisplay(detailData.groom_social_link) ||
+                            detailData.groom_social_link}
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                     </div>
                     <div className="rounded-2xl border border-[#E5DDD5] bg-white p-3.5 space-y-1">
                       <p className="text-[10px] uppercase tracking-wider text-[#A8763E] font-bold">
@@ -681,6 +714,22 @@ export function AdminInvitationsTab({
                       <p className="text-[11px] text-[#6B5B4E]">
                         {detailData.bride_info || "-"}
                       </p>
+                      {detailData.bride_social_link && (
+                        <a
+                          href={
+                            buildInstagramSocialUrl(
+                              detailData.bride_social_link
+                            ) || detailData.bride_social_link
+                          }
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A8763E] hover:underline pt-0.5"
+                        >
+                          {formatInstagramDisplay(detailData.bride_social_link) ||
+                            detailData.bride_social_link}
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
                     </div>
                   </div>
 
@@ -882,10 +931,36 @@ export function AdminInvitationsTab({
                     value={slug}
                     onChange={(e) => {
                       setSlugTouched(true)
-                      setSlug(e.target.value)
+                      setSlug(sanitizeSlugInput(e.target.value))
                     }}
-                    className="h-10 rounded-xl bg-white font-mono text-xs"
+                    className={`h-10 rounded-xl bg-white font-mono text-xs ${
+                      slugCheck.status === "taken"
+                        ? "border-red-400 focus-visible:ring-red-400"
+                        : slugCheck.status === "available"
+                          ? "border-emerald-400 focus-visible:ring-emerald-400"
+                          : ""
+                    }`}
                   />
+                  {slugCheck.status !== "idle" && (
+                    <p
+                      className={`mt-1 text-[11px] flex items-center gap-1 font-medium ${
+                        slugCheck.status === "available"
+                          ? "text-emerald-700"
+                          : slugCheck.status === "taken" ||
+                              slugCheck.status === "error"
+                            ? "text-red-600"
+                            : "text-[#8A796B]"
+                      }`}
+                    >
+                      {slugCheck.status === "checking" && (
+                        <Loader2 className="w-3 h-3 animate-spin" />
+                      )}
+                      {slugCheck.status === "available" && (
+                        <CheckCircle2 className="w-3 h-3" />
+                      )}
+                      <span>{slugCheck.message}</span>
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -964,6 +1039,19 @@ export function AdminInvitationsTab({
                     onChange={(e) => setGroomInfo(e.target.value)}
                     className="h-9 rounded-xl text-xs"
                   />
+                  <div className="relative">
+                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#8A796B]">
+                      @
+                    </span>
+                    <Input
+                      placeholder="username Instagram pria (opsional)"
+                      value={groomSocial}
+                      onChange={(e) =>
+                        setGroomSocial(extractInstagramHandle(e.target.value))
+                      }
+                      className="h-9 pl-7 rounded-xl text-xs"
+                    />
+                  </div>
                 </div>
 
                 <div className="space-y-2.5">
@@ -993,6 +1081,19 @@ export function AdminInvitationsTab({
                     onChange={(e) => setBrideInfo(e.target.value)}
                     className="h-9 rounded-xl text-xs"
                   />
+                  <div className="relative">
+                    <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#8A796B]">
+                      @
+                    </span>
+                    <Input
+                      placeholder="username Instagram wanita (opsional)"
+                      value={brideSocial}
+                      onChange={(e) =>
+                        setBrideSocial(extractInstagramHandle(e.target.value))
+                      }
+                      className="h-9 pl-7 rounded-xl text-xs"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

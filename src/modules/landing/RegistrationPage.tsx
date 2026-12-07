@@ -36,7 +36,27 @@ interface PublicThemeItem {
   is_active: boolean
   price: number
   tag: string
+  photo_mode?: string | null
 }
+
+const ORDER_ADD_ONS = [
+  {
+    id: "terima_beres",
+    label: "Terima Beres",
+    description: "Tim kami bantu input data & setup undangan sampai siap sebar",
+    price: 20000,
+    requiresPhotoTheme: false,
+  },
+  {
+    id: "extra_5_gallery",
+    label: "Tambah 5 Foto Galeri",
+    description: "Ekstra 5 slot foto tambahan untuk galeri prewedding",
+    price: 10000,
+    requiresPhotoTheme: true,
+  },
+] as const
+
+type OrderAddOnId = (typeof ORDER_ADD_ONS)[number]["id"]
 
 export default function RegistrationPage() {
   const location = useLocation()
@@ -57,6 +77,7 @@ export default function RegistrationPage() {
   const [referralCode, setReferralCode] = useState(
     () => (searchParams.get("ref") || searchParams.get("referral_code") || "").trim().toUpperCase()
   )
+  const [selectedAddOns, setSelectedAddOns] = useState<OrderAddOnId[]>([])
   const initialPending = useMemo(() => loadPendingOrder(), [])
   const [submitting, setSubmitting] = useState(false)
   const [redirectingToPayment, setRedirectingToPayment] = useState(false)
@@ -154,7 +175,42 @@ export default function RegistrationPage() {
   const chosenTheme =
     apiThemes.find((theme) => theme.id === selectedThemeId) ?? apiThemes[0]
 
+  const isWithoutPhotoTheme =
+    chosenTheme?.photo_mode === "without_photo" ||
+    chosenTheme?.tag?.toLowerCase() === "basic" ||
+    (Number(chosenTheme?.price) > 0 && Number(chosenTheme?.price) <= 45000)
+
+  const availableAddOns = useMemo(
+    () =>
+      ORDER_ADD_ONS.filter(
+        (item) => !(isWithoutPhotoTheme && item.requiresPhotoTheme)
+      ),
+    [isWithoutPhotoTheme]
+  )
+
+  useEffect(() => {
+    if (!isWithoutPhotoTheme) return
+    setSelectedAddOns((prev) =>
+      prev.filter((id) => {
+        const meta = ORDER_ADD_ONS.find((a) => a.id === id)
+        return !(meta?.requiresPhotoTheme)
+      })
+    )
+  }, [isWithoutPhotoTheme])
+
+  const toggleAddOn = (id: OrderAddOnId) => {
+    setSelectedAddOns((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    )
+    if (errorMsg) setErrorMsg("")
+  }
+
+  const activeAddOnItems = availableAddOns.filter((item) =>
+    selectedAddOns.includes(item.id)
+  )
   const amount = Number(chosenTheme?.price) || 0
+  const addOnsAmount = activeAddOnItems.reduce((sum, item) => sum + item.price, 0)
+  const totalEstimatedAmount = amount + addOnsAmount
 
   const formatExpiry = (iso?: string | null) => {
     const normalized = normalizeIsoTimestamp(iso)
@@ -185,12 +241,23 @@ export default function RegistrationPage() {
 
     try {
       const trimmedReferral = referralCode.trim().toUpperCase()
+      const addOnsString =
+        activeAddOnItems.length > 0
+          ? activeAddOnItems
+              .map(
+                (item) =>
+                  `${item.label} (+Rp ${item.price.toLocaleString("id-ID")})`
+              )
+              .join(", ")
+          : null
+
       const result = await placeOrderApi({
         theme_id: selectedThemeId,
         customer_name: customerName.trim(),
         email: email.trim(),
         whatsapp: whatsapp.trim(),
         ...(trimmedReferral ? { referral_code: trimmedReferral } : {}),
+        add_ons: addOnsString,
       })
 
       const resolvedThemeName = result?.theme_name || chosenTheme?.name || ""
@@ -332,6 +399,15 @@ export default function RegistrationPage() {
                       {displayThemeName}
                     </span>
                   </div>
+
+                  {orderResult.add_ons && (
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[#6B5B4E] shrink-0">Add-ons</span>
+                      <span className="font-medium text-[#2C2018] text-right">
+                        {orderResult.add_ons}
+                      </span>
+                    </div>
+                  )}
 
                   {discountAmount > 0 && (
                     <div className="flex items-center justify-between gap-2 text-emerald-700">
@@ -622,6 +698,48 @@ export default function RegistrationPage() {
                   />
                 </div>
 
+                <div className="space-y-2">
+                  <Label className="text-xs text-[#6B5B4E]">
+                    Layanan Tambahan / Add-ons{" "}
+                    <span className="text-[#8A796B] font-normal">(Opsional)</span>
+                  </Label>
+                  <div className="space-y-2">
+                    {availableAddOns.map((addon) => {
+                      const checked = selectedAddOns.includes(addon.id)
+                      return (
+                        <label
+                          key={addon.id}
+                          className={`flex items-start gap-3 rounded-xl border px-3.5 py-3 cursor-pointer transition-colors ${
+                            checked
+                              ? "border-[#A8763E] bg-[#FAF4EC]"
+                              : "border-[#E5DDD5] bg-[#FAF6F1]/60 hover:border-[#C9B7A6]"
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleAddOn(addon.id)}
+                            className="mt-0.5 h-4 w-4 rounded border-[#C9B7A6] accent-[#A8763E]"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-xs sm:text-sm font-semibold text-[#2C2018]">
+                                {addon.label}
+                              </span>
+                              <span className="shrink-0 text-xs font-bold text-[#A8763E]">
+                                +Rp {addon.price.toLocaleString("id-ID")}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 text-[11px] text-[#6B5B4E] leading-relaxed">
+                              {addon.description}
+                            </p>
+                          </div>
+                        </label>
+                      )
+                    })}
+                  </div>
+                </div>
+
                 <div>
                   <Label htmlFor="referralCode" className="text-xs text-[#6B5B4E]">
                     Kode Referral <span className="text-[#8A796B] font-normal">(Opsional)</span>
@@ -644,13 +762,32 @@ export default function RegistrationPage() {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#E5DDD5] pt-4">
-                  <span className="text-xs sm:text-sm text-[#6B5B4E]">
-                    Harga Tema
-                  </span>
-                  <span className="text-lg font-extrabold text-[#2C2018]">
-                    Rp {amount.toLocaleString("id-ID")}
-                  </span>
+                <div className="border-t border-[#E5DDD5] pt-4 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs text-[#6B5B4E]">
+                    <span>Harga Tema</span>
+                    <span className="font-semibold text-[#2C2018]">
+                      Rp {amount.toLocaleString("id-ID")}
+                    </span>
+                  </div>
+                  {activeAddOnItems.map((addon) => (
+                    <div
+                      key={addon.id}
+                      className="flex items-center justify-between text-xs text-[#6B5B4E]"
+                    >
+                      <span>Add-on: {addon.label}</span>
+                      <span className="font-semibold text-[#A8763E]">
+                        +Rp {addon.price.toLocaleString("id-ID")}
+                      </span>
+                    </div>
+                  ))}
+                  <div className="flex items-center justify-between pt-2 border-t border-dashed border-[#E5DDD5]">
+                    <span className="text-xs sm:text-sm font-semibold text-[#2C2018]">
+                      Total Pembayaran
+                    </span>
+                    <span className="text-lg font-extrabold text-[#2C2018]">
+                      Rp {totalEstimatedAmount.toLocaleString("id-ID")}
+                    </span>
+                  </div>
                 </div>
 
                 <Button

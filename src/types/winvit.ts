@@ -22,6 +22,7 @@ export interface ThemeItem {
   category: ThemeCategory
   categoryName: string
   tag?: string
+  photoMode?: "with_photo" | "without_photo" | string | null
   priceNumber?: number
   isActive?: boolean
   desc: string
@@ -100,6 +101,7 @@ export interface InvitationData {
   status: "PENDING_PAYMENT" | "WAITING_APPROVAL" | "ACTIVE_DRAFT" | "PUBLISHED"
   isPublished?: boolean
   themeId: string
+  themePhotoMode?: "with_photo" | "without_photo" | string | null
   quotePreset?: string
   customer: {
     userId?: string
@@ -133,6 +135,7 @@ export interface InvitationData {
       motherName: string
       info?: string
       photo: string
+      socialLink?: string
     }
     groom: {
       nickname: string
@@ -141,6 +144,7 @@ export interface InvitationData {
       motherName: string
       info?: string
       photo: string
+      socialLink?: string
     }
   }
   eventList?: EventItem[]
@@ -196,6 +200,7 @@ export interface CustomerOrder {
   paymentMethod: "Transfer Bank" | "QRIS" | "E-wallet"
   status: "WAITING_APPROVAL" | "APPROVED" | "PUBLISHED" | "REJECTED"
   paymentProof: string
+  addOns?: string | null
   createdAt: string
   slug: string
 }

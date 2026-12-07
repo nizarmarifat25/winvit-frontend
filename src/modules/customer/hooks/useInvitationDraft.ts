@@ -10,6 +10,8 @@ import type {
 } from "@/types/winvit"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { buildCoupleSlug } from "@/lib/slug"
+import { buildInstagramSocialUrl, extractInstagramHandle } from "@/lib/social"
+import { finalizeSlug } from "@/hooks/useSlugAvailability"
 import {
   getAccessToken,
   uploadMediaFile,
@@ -205,6 +207,7 @@ export function useInvitationDraft(
             invItem.slug ||
             buildCoupleSlug(loadedGroomNickname, loadedBrideNickname),
           themeId: invItem.theme_id || DEFAULT_INVITATION.themeId,
+          themePhotoMode: invItem.theme?.photo_mode ?? null,
           quotePreset: invItem.quote_preset || "islam-ar-rum-21",
           isPublished: Boolean(invItem.is_published),
           status: invItem.is_published ? "PUBLISHED" : "ACTIVE_DRAFT",
@@ -223,6 +226,7 @@ export function useInvitationDraft(
               nickname: loadedBrideNickname,
               info: invItem.bride_info || "",
               photo: invItem.bride_photo_url || "",
+              socialLink: extractInstagramHandle(invItem.bride_social_link),
             },
             groom: {
               ...DEFAULT_INVITATION.couple.groom,
@@ -230,6 +234,7 @@ export function useInvitationDraft(
               nickname: loadedGroomNickname,
               info: invItem.groom_info || "",
               photo: invItem.groom_photo_url || "",
+              socialLink: extractInstagramHandle(invItem.groom_social_link),
             },
           },
           eventList:
@@ -531,18 +536,26 @@ export function useInvitationDraft(
             .join(" & ")
 
         // 1. Update Main Invitation (Couple + Cover + Music + Slug)
+        const cleanSlug = finalizeSlug(syncedDraft.slug) || syncedDraft.slug
+        syncedDraft.slug = cleanSlug
         const updatedInvRes = await updateInvitationApi(invId, {
-          slug: syncedDraft.slug,
+          slug: cleanSlug,
           groom_name:
             syncedDraft.couple.groom.fullName || syncedDraft.couple.groom.nickname,
           groom_nickname: syncedDraft.couple.groom.nickname.trim(),
           groom_info: groomInfo,
           groom_photo_url: safeRemoteUrl(syncedDraft.couple.groom.photo),
+          groom_social_link: buildInstagramSocialUrl(
+            syncedDraft.couple.groom.socialLink
+          ),
           bride_name:
             syncedDraft.couple.bride.fullName || syncedDraft.couple.bride.nickname,
           bride_nickname: syncedDraft.couple.bride.nickname.trim(),
           bride_info: brideInfo,
           bride_photo_url: safeRemoteUrl(syncedDraft.couple.bride.photo),
+          bride_social_link: buildInstagramSocialUrl(
+            syncedDraft.couple.bride.socialLink
+          ),
           cover_photo_url: safeRemoteUrl(syncedDraft.meta.coverPhoto),
           music_url: safeRemoteUrl(syncedDraft.meta.audio.url),
           quote_preset: syncedDraft.quotePreset || "islam-ar-rum-21",

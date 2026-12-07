@@ -34,6 +34,7 @@ import CustomerProfile from "@/modules/customer/components/CustomerProfile"
 import ShareInvitation from "@/modules/customer/components/ShareInvitation"
 import { useInvitationDraft } from "@/modules/customer/hooks/useInvitationDraft"
 import type { DetailSubTab } from "@/modules/customer/types"
+import { useSlugAvailability } from "@/hooks/useSlugAvailability"
 import { getAccessToken, clearTokens } from "@/lib/api"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog"
@@ -94,6 +95,27 @@ export function CustomerDashboard() {
   const isPublished =
     invitation.status === "PUBLISHED" || Boolean(invitation.isPublished)
 
+  const draftTheme =
+    themes.find(
+      (t) => t.id === draft.themeId || t.backendId === draft.themeId
+    ) || themes[0]
+
+  const isWithoutPhoto = Boolean(
+    draft.themePhotoMode === "without_photo" ||
+      draftTheme?.photoMode === "without_photo" ||
+      (draftTheme?.tag || "").toLowerCase() === "basic" ||
+      (draftTheme?.tag || "").toLowerCase().includes("tanpa foto") ||
+      (typeof draftTheme?.priceNumber === "number" &&
+        draftTheme.priceNumber > 0 &&
+        draftTheme.priceNumber <= 45000)
+  )
+
+  useEffect(() => {
+    if (isWithoutPhoto && detailTab === "media") {
+      setDetailTab("couple")
+    }
+  }, [isWithoutPhoto, detailTab])
+
   const slugPath = invitation.slug || draft.slug || "undangan"
   const editorTabs: Array<{
     id: DetailSubTab
@@ -114,12 +136,16 @@ export function CustomerDashboard() {
       Icon: BookHeart,
       count: draft.stories.length,
     },
-    {
-      id: "media",
-      label: "Galeri",
-      Icon: Images,
-      count: draft.media.gallery.length,
-    },
+    ...(!isWithoutPhoto
+      ? [
+          {
+            id: "media" as const,
+            label: "Galeri",
+            Icon: Images,
+            count: draft.media.gallery.length,
+          },
+        ]
+      : []),
     {
       id: "gift",
       label: "Rekening",
@@ -134,10 +160,13 @@ export function CustomerDashboard() {
     },
   ]
 
-  const draftTheme =
-    themes.find(
-      (t) => t.id === draft.themeId || t.backendId === draft.themeId
-    ) || themes[0]
+  const isLoggedIn = Boolean(getAccessToken())
+  const slugAvailability = useSlugAvailability(draft.slug, {
+    excludeId: draft.id,
+    enabled: !isLocked && isLoggedIn,
+  })
+  const isSlugBlocked = slugAvailability.status === "taken"
+
   const hasUnsavedChanges = useMemo(
     () => JSON.stringify(draft) !== JSON.stringify(invitation),
     [draft, invitation]
@@ -154,7 +183,6 @@ export function CustomerDashboard() {
   const previewDisabledHint = isLocked
     ? "Selesaikan pembayaran terlebih dahulu untuk membuka Preview"
     : "Simpan data terlebih dahulu untuk membuka Preview"
-  const isLoggedIn = Boolean(getAccessToken())
 
   const handleLogout = () => {
     clearTokens()
@@ -167,6 +195,8 @@ export function CustomerDashboard() {
     draft,
     setDraft,
     isLocked,
+    isWithoutPhoto,
+    slugAvailability,
     handleBridePhotoUpload,
     handleGroomPhotoUpload,
     handleCoverPhotoUpload,
@@ -504,7 +534,17 @@ export function CustomerDashboard() {
                     variant="gold"
                     size="sm"
                     className="h-9 rounded-xl px-4 gap-1.5"
-                    disabled={isLocked || isGenerating}
+                    disabled={
+                      isLocked ||
+                      isGenerating ||
+                      isSlugBlocked ||
+                      slugAvailability.status === "checking"
+                    }
+                    title={
+                      isSlugBlocked
+                        ? "Slug undangan sudah dipakai, silakan ganti terlebih dahulu"
+                        : undefined
+                    }
                     onClick={() => handleGenerateInvitation(() => {})}
                   >
                     {isGenerating ? (
