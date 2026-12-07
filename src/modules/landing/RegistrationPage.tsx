@@ -43,14 +43,12 @@ const ORDER_ADD_ONS = [
   {
     id: "terima_beres",
     label: "Terima Beres",
-    description: "Tim kami bantu input data & setup undangan sampai siap sebar",
     price: 20000,
     requiresPhotoTheme: false,
   },
   {
     id: "extra_5_gallery",
     label: "Tambah 5 Foto Galeri",
-    description: "Ekstra 5 slot foto tambahan untuk galeri prewedding",
     price: 10000,
     requiresPhotoTheme: true,
   },
@@ -698,42 +696,37 @@ export default function RegistrationPage() {
                   />
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <Label className="text-xs text-[#6B5B4E]">
-                    Layanan Tambahan / Add-ons{" "}
+                    Add-ons{" "}
                     <span className="text-[#8A796B] font-normal">(Opsional)</span>
                   </Label>
-                  <div className="space-y-2">
+                  <div className="space-y-1.5">
                     {availableAddOns.map((addon) => {
                       const checked = selectedAddOns.includes(addon.id)
                       return (
                         <label
                           key={addon.id}
-                          className={`flex items-start gap-3 rounded-xl border px-3.5 py-3 cursor-pointer transition-colors ${
+                          className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2.5 cursor-pointer transition-colors ${
                             checked
                               ? "border-[#A8763E] bg-[#FAF4EC]"
-                              : "border-[#E5DDD5] bg-[#FAF6F1]/60 hover:border-[#C9B7A6]"
+                              : "border-[#E5DDD5] bg-white hover:border-[#C9B7A6]"
                           }`}
                         >
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggleAddOn(addon.id)}
-                            className="mt-0.5 h-4 w-4 rounded border-[#C9B7A6] accent-[#A8763E]"
-                          />
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs sm:text-sm font-semibold text-[#2C2018]">
-                                {addon.label}
-                              </span>
-                              <span className="shrink-0 text-xs font-bold text-[#A8763E]">
-                                +Rp {addon.price.toLocaleString("id-ID")}
-                              </span>
-                            </div>
-                            <p className="mt-0.5 text-[11px] text-[#6B5B4E] leading-relaxed">
-                              {addon.description}
-                            </p>
-                          </div>
+                          <span className="flex items-center gap-2.5 min-w-0">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleAddOn(addon.id)}
+                              className="h-4 w-4 rounded border-[#C9B7A6] accent-[#A8763E] shrink-0"
+                            />
+                            <span className="text-xs sm:text-sm font-medium text-[#2C2018] truncate">
+                              {addon.label}
+                            </span>
+                          </span>
+                          <span className="shrink-0 text-xs font-semibold text-[#A8763E]">
+                            +Rp {addon.price.toLocaleString("id-ID")}
+                          </span>
                         </label>
                       )
                     })}
@@ -762,32 +755,21 @@ export default function RegistrationPage() {
                   )}
                 </div>
 
-                <div className="border-t border-[#E5DDD5] pt-4 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs text-[#6B5B4E]">
-                    <span>Harga Tema</span>
-                    <span className="font-semibold text-[#2C2018]">
-                      Rp {amount.toLocaleString("id-ID")}
-                    </span>
-                  </div>
-                  {activeAddOnItems.map((addon) => (
-                    <div
-                      key={addon.id}
-                      className="flex items-center justify-between text-xs text-[#6B5B4E]"
-                    >
-                      <span>Add-on: {addon.label}</span>
-                      <span className="font-semibold text-[#A8763E]">
-                        +Rp {addon.price.toLocaleString("id-ID")}
-                      </span>
-                    </div>
-                  ))}
-                  <div className="flex items-center justify-between pt-2 border-t border-dashed border-[#E5DDD5]">
-                    <span className="text-xs sm:text-sm font-semibold text-[#2C2018]">
+                <div className="flex items-center justify-between border-t border-[#E5DDD5] pt-4">
+                  <div>
+                    <span className="text-xs sm:text-sm text-[#6B5B4E]">
                       Total Pembayaran
                     </span>
-                    <span className="text-lg font-extrabold text-[#2C2018]">
-                      Rp {totalEstimatedAmount.toLocaleString("id-ID")}
-                    </span>
+                    {addOnsAmount > 0 && (
+                      <p className="text-[11px] text-[#8A796B]">
+                        Tema Rp {amount.toLocaleString("id-ID")} + Add-ons Rp{" "}
+                        {addOnsAmount.toLocaleString("id-ID")}
+                      </p>
+                    )}
                   </div>
+                  <span className="text-lg font-extrabold text-[#2C2018]">
+                    Rp {totalEstimatedAmount.toLocaleString("id-ID")}
+                  </span>
                 </div>
 
                 <Button
