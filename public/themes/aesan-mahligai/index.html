@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan — Aesan Mahligai</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --crim-deep: #1e080d;
+            --crim: #321118;
+            --crim-mid: #4e1723;
+            --crim-velvet: #652533;
+            --ruby: #8a1d32;
+            --gold: #e2b95b;
+            --gold-bright: #f8e2a3;
+            --gold-pale: #fdf3d4;
+            --silk: #fdf9f3;
+            --silk-warm: #f6ede2;
+            --surface: #ffffff;
+            --ink: #2c1419;
+            --muted: #6e5258;
+            --border-gold: rgba(226, 185, 91, 0.5);
+            --shadow-imperial: 0 28px 64px -24px rgba(50, 17, 24, 0.34);
+            /* Pure-SVG Songket Diamond Brocade */
+            --songket-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%238a1d32' stroke-opacity='0.065' stroke-width='0.9'%3E%3Cpath d='M32 2 L62 32 L32 62 L2 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3C/g%3E%3C/svg%3E");
+            --songket-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='0 0 68 68'%3E%3Cg fill='none' stroke='%23f8e2a3' stroke-opacity='0.095' stroke-width='0.9'%3E%3Cpath d='M34 2 L66 34 L34 66 L2 34 Z'/%3E%3Cpath d='M34 15 L53 34 L34 53 L15 34 Z'/%3E%3Ccircle cx='34' cy='34' r='2.8'/%3E%3C/g%3E%3C/svg%3E");
+            /* Pure-SVG Pucuk Rebung (Bamboo-Shoot Songket Border Trim) */
+            --pucuk-rebung: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' viewBox='0 0 40 18'%3E%3Cpath d='M0 18 L10 3 L20 18 L30 3 L40 18 Z' fill='none' stroke='%23e2b95b' stroke-opacity='0.7' stroke-width='1.1'/%3E%3Ccircle cx='10' cy='12' r='1.6' fill='%23f8e2a3' fill-opacity='0.8'/%3E%3Ccircle cx='30' cy='12' r='1.6' fill='%23f8e2a3' fill-opacity='0.8'/%3E%3C/svg%3E");
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--silk); color: var(--ink); line-height: 1.65; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+        }
+        body.locked { overflow: hidden; height: 100vh; }
+
+        .container { width: min(100%, 1000px); margin: 0 auto; padding: 0 1.25rem; position: relative; z-index: 2; }
+        .container.narrow { width: min(100%, 780px); }
+        .section { padding: 5.2rem 0; position: relative; background: var(--surface); }
+        .section-silk { background: linear-gradient(180deg, #fefbf6 0%, #f8efe4 100%); }
+        .section-songket { background-color: var(--silk-warm); background-image: var(--songket-light); }
+
+        .gold-foil {
+            background: linear-gradient(135deg, #fff6d9 0%, #f1cf7a 42%, #cf9d3d 74%, #fae8b6 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        .pucuk-strip { width: 100%; height: 16px; background-image: var(--pucuk-rebung); background-repeat: repeat-x; background-position: center; opacity: 0.9; pointer-events: none; }
+        .pucuk-strip.flip { transform: scaleY(-1); }
+
+        .royal-sep { position: relative; width: 100%; height: 50px; line-height: 0; overflow: hidden; margin-top: -1px; pointer-events: none; }
+        .royal-sep svg { display: block; width: 100%; height: 100%; }
+
+        .section-head { text-align: center; margin-bottom: 3rem; }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 0.7rem;
+            font-family: 'Cinzel', Georgia, serif; font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 0.28em; text-transform: uppercase; color: var(--ruby); margin-bottom: 0.55rem;
+        }
+        .eyebrow::before, .eyebrow::after { content: "✦"; font-size: 0.65rem; color: var(--gold); }
+        .section-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.15rem, 4.6vw, 3.05rem); font-weight: 600; color: var(--crim); line-height: 1.14; }
+        .section-sub { font-size: 0.92rem; color: var(--muted); margin-top: 0.45rem; max-width: 520px; margin-inline: auto; }
+        .sunting-emblem { display: block; width: 58px; height: 42px; margin: 0 auto 0.65rem; color: var(--gold-bright); }
+
+        .divider { display: flex; align-items: center; justify-content: center; gap: 0.7rem; margin: 1rem auto; width: 185px; }
+        .divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+        .divider i { font-size: 0.7rem; color: var(--ruby); }
+
+        /* Buttons */
+        .btn-imperial {
+            position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem;
+            padding: 0.98rem 2.25rem; border-radius: 999px; border: 1.5px solid rgba(255, 244, 210, 0.75);
+            background: linear-gradient(135deg, #fbe8b0 0%, #dfae4b 52%, #9e6b21 100%);
+            color: var(--crim-deep); font-family: inherit; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            text-decoration: none; cursor: pointer;
+            box-shadow: 0 16px 36px -10px rgba(226, 185, 91, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            transition: transform 0.22s ease, filter 0.22s ease;
+        }
+        .btn-imperial::after {
+            content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: skewX(-22deg); animation: goldSheen 4.4s ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes goldSheen { 0%, 58% { left: -120%; } 100% { left: 165%; } }
+        .btn-imperial:hover { transform: translateY(-2px); filter: brightness(1.06); }
+
+        .btn-crimson {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+            padding: 0.88rem 1.7rem; border-radius: 999px; border: 1px solid rgba(248, 226, 163, 0.5);
+            background: linear-gradient(135deg, var(--ruby) 0%, var(--crim) 100%);
+            color: var(--gold-pale); font-family: inherit; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em;
+            text-decoration: none; cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .btn-crimson:hover { transform: translateY(-1px); filter: brightness(1.12); }
+
+        .btn-outline-gold {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+            padding: 0.86rem 1.65rem; border-radius: 999px; border: 1px solid rgba(248, 226, 163, 0.65);
+            background: rgba(226, 185, 91, 0.12); color: var(--gold-pale); font-family: inherit;
+            font-size: 0.82rem; font-weight: 600; text-decoration: none; cursor: pointer;
+            backdrop-filter: blur(8px); transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .btn-outline-gold:hover { background: rgba(248, 226, 163, 0.24); transform: translateY(-1px); }
+
+        /* Floating Audio & Dock */
+        .floating-audio {
+            position: fixed; right: 1.15rem; bottom: 1.35rem; z-index: 900; width: 46px; height: 46px;
+            border-radius: 50%; border: 1.5px solid rgba(248, 226, 163, 0.65); background: rgba(50, 17, 24, 0.94);
+            color: var(--gold-bright); display: none; align-items: center; justify-content: center; font-size: 0.95rem;
+            cursor: pointer; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42); backdrop-filter: blur(8px);
+        }
+        .floating-audio.audio-paused { opacity: 0.72; }
+        .dock {
+            position: fixed; left: 50%; bottom: 1.15rem; transform: translate(-50%, 140%); z-index: 880;
+            display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.44rem 0.72rem; border-radius: 999px;
+            background: rgba(30, 8, 13, 0.94); border: 1px solid rgba(248, 226, 163, 0.42);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44); backdrop-filter: blur(12px);
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .dock.show { transform: translate(-50%, 0); }
+        .dock a { width: 40px; height: 36px; border-radius: 999px; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.82); text-decoration: none; font-size: 0.9rem; transition: background 0.2s ease, color 0.2s ease; }
+        .dock a:hover { background: rgba(248, 226, 163, 0.22); color: var(--gold-bright); }
+
+        /* ── COVER (IMPERIAL SRIWIJAYA CRIMSON VELVET + PUCUK REBUNG BROCADE) ── */
+        #cover {
+            position: fixed; inset: 0; z-index: 9999;
+            background: linear-gradient(180deg, #321118 0%, #4b1925 60%, #652533 100%);
+            color: #ffffff; overflow: hidden;
+            transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.8s ease;
+        }
+        #cover.open { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+        #cover.gone { display: none; }
+
+        .cover-bg {
+            position: absolute; inset: 0; background-color: #321118;
+            background-image: url('assets/couple.jpg'); background-repeat: no-repeat;
+            background-size: auto 96%; background-position: 86% bottom; z-index: 1;
+        }
+        .cover-scrim {
+            position: absolute; inset: 0; z-index: 2;
+            background:
+                radial-gradient(circle at 75% 44%, rgba(50, 17, 24, 0) 24%, rgba(30, 8, 13, 0.62) 64%, rgba(30, 8, 13, 0.96) 100%),
+                linear-gradient(270deg, rgba(30, 8, 13, 0.14) 0%, rgba(30, 8, 13, 0.04) 28%, rgba(30, 8, 13, 0.56) 52%, rgba(30, 8, 13, 0.95) 74%, rgba(30, 8, 13, 0.98) 100%),
+                linear-gradient(180deg, rgba(30, 8, 13, 0.36) 0%, rgba(30, 8, 13, 0) 18%, rgba(30, 8, 13, 0) 76%, rgba(30, 8, 13, 0.74) 100%);
+        }
+        .cover-frame { position: absolute; inset: 18px; border: 1.5px solid rgba(248, 226, 163, 0.38); border-radius: 22px; pointer-events: none; z-index: 3; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+
+        .spark-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+        .spark { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 242, 196, 0.85) 0%, rgba(226, 185, 91, 0) 70%); animation: royalSpark 7s ease-in-out infinite; }
+        .spark.s1 { width: 16px; height: 16px; top: 18%; left: 10%; }
+        .spark.s2 { width: 22px; height: 22px; top: 24%; right: 8%; animation-delay: 1.5s; }
+        .spark.s3 { width: 12px; height: 12px; bottom: 26%; left: 12%; animation-delay: 3s; }
+        .spark.s4 { width: 18px; height: 18px; bottom: 20%; right: 14%; animation-delay: 4.5s; }
+        @keyframes royalSpark { 0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; } 50% { transform: translateY(-10px) scale(1.22); opacity: 0.92; } }
+
+        .cover-stage { position: relative; z-index: 4; width: 100%; height: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 2.8rem clamp(1.5rem, 6vw, 5.5rem); }
+        .cover-content { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 470px; margin: 0 auto; }
+        .cover-spacer { min-height: 1px; }
+        .cover-eyebrow { font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 0.45rem; }
+        .cover-names { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(2.8rem, 5vw, 4.15rem); line-height: 1.06; margin-bottom: 0.85rem; filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.55)); }
+        .songket-ribbon {
+            display: inline-flex; align-items: center; gap: 0.85rem; padding: 0.46rem 1.4rem;
+            border-top: 1px solid rgba(248, 226, 163, 0.52); border-bottom: 1px solid rgba(248, 226, 163, 0.52);
+            background: rgba(138, 29, 50, 0.36); font-family: 'Cinzel', Georgia, serif;
+            font-size: 0.74rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-pale); margin-bottom: 1.5rem;
+        }
+        .cover-guest {
+            width: 100%; max-width: 335px; padding: 1.05rem 1.45rem; border-radius: 18px;
+            background: linear-gradient(135deg, rgba(50, 17, 24, 0.82), rgba(138, 29, 50, 0.42));
+            border: 1.5px solid rgba(248, 226, 163, 0.46);
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(248, 226, 163, 0.08);
+            backdrop-filter: blur(12px); margin-bottom: 1.55rem;
+        }
+        .cover-guest small { display: block; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(253, 243, 212, 0.8); margin-bottom: 0.24rem; }
+        #guest-name { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45rem; font-weight: 700; color: #ffffff; }
+
+        /* ── HERO ── */
+        header.hero {
+            position: relative; min-height: 770px; height: 100svh; max-height: 920px;
+            background: linear-gradient(180deg, #321118 0%, #4b1925 65%, #652533 100%);
+            color: #ffffff; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+            text-align: center; padding: 3.5rem 1.25rem 3.2rem; overflow: hidden;
+        }
+        .hero-bg { position: absolute; inset: 0; background-color: #321118; background-image: url('assets/couple.jpg'); background-repeat: no-repeat; background-size: auto 93%; background-position: center 6%; z-index: 1; }
+        .hero-scrim {
+            position: absolute; inset: 0; z-index: 2;
+            background:
+                radial-gradient(ellipse at 50% 34%, rgba(50, 17, 24, 0) 26%, rgba(30, 8, 13, 0.72) 72%, rgba(30, 8, 13, 0.97) 100%),
+                linear-gradient(180deg, rgba(30, 8, 13, 0.34) 0%, rgba(30, 8, 13, 0.04) 24%, rgba(30, 8, 13, 0.14) 48%, rgba(30, 8, 13, 0.88) 76%, rgba(30, 8, 13, 0.99) 100%);
+        }
+        .hero-canopy { position: absolute; top: 20px; bottom: 20px; left: 50%; transform: translateX(-50%); width: min(94%, 920px); border: 1px solid rgba(248, 226, 163, 0.25); border-radius: 260px 260px 20px 20px; pointer-events: none; z-index: 3; }
+        .hero-inner { position: relative; z-index: 4; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+        .hero-eyebrow { font-family: 'Cinzel', Georgia, serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 0.35rem; }
+        .hero-names { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(2.85rem, 7.2vw, 4.4rem); line-height: 1.05; margin-bottom: 0.8rem; filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.6)); }
+        .hero-date { display: inline-flex; align-items: center; gap: 0.9rem; padding: 0.45rem 1.45rem; border-top: 1px solid rgba(248, 226, 163, 0.5); border-bottom: 1px solid rgba(248, 226, 163, 0.5); background: rgba(30, 8, 13, 0.62); backdrop-filter: blur(8px); font-family: 'Cinzel', Georgia, serif; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-pale); margin-bottom: 1.4rem; }
+        .hero-scroll { margin-top: 1.2rem; font-family: 'Cinzel', Georgia, serif; font-size: 0.64rem; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(253, 243, 212, 0.68); display: inline-flex; flex-direction: column; align-items: center; gap: 0.25rem; animation: bounceSoft 2.4s ease-in-out infinite; }
+        @keyframes bounceSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+        /* ── AYAT (IMPERIAL SONGKET TAPESTRY DOUBLE-MAT) ── */
+        .tapestry-outer {
+            position: relative; background: linear-gradient(145deg, var(--crim-mid), var(--crim-deep));
+            border: 1.5px solid var(--gold); border-radius: 28px; padding: 14px;
+            box-shadow: 0 30px 68px -24px rgba(50, 17, 24, 0.48); overflow: hidden;
+        }
+        .tapestry-outer::before { content: ""; position: absolute; inset: 0; background-image: var(--songket-dark); pointer-events: none; }
+        .tapestry-inner {
+            position: relative; z-index: 2; background: linear-gradient(180deg, #fffdf9 0%, #fcf4e7 100%);
+            border: 1px solid rgba(226, 185, 91, 0.6); border-radius: 18px; padding: 2.8rem 2.4rem; text-align: center;
+        }
+        .arabic { font-family: 'Amiri', serif; font-size: clamp(1.52rem, 3.3vw, 2.02rem); line-height: 2.1; color: var(--crim); direction: rtl; margin-bottom: 1.15rem; }
+        .ayat-quote { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.08rem; color: var(--muted); line-height: 1.82; max-width: 580px; margin: 0 auto 0.95rem; }
+        .ayat-src { font-family: 'Cinzel', Georgia, serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ruby); }
+
+        /* ── MEMPELAI (CRIMSON PALACE MIHRAB ALCOVE CARDS) ── */
+        .salam-wrap { text-align: center; max-width: 600px; margin: 0 auto 3rem; }
+        .salam { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(1.7rem, 3.5vw, 2.15rem); font-weight: 700; color: var(--crim); margin-bottom: 0.45rem; }
+        .salam-wrap p { font-size: 0.92rem; color: var(--muted); }
+
+        .couple-grid { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 1.6rem; }
+        .person {
+            background: var(--surface); border: 1.5px solid var(--border-gold); border-radius: 28px;
+            overflow: hidden; text-align: center; box-shadow: var(--shadow-imperial); transition: transform 0.28s ease;
+        }
+        .person:hover { transform: translateY(-4px); }
+        /* Deep Crimson Alcove Top Dome */
+        .alcove-top {
+            position: relative; background: linear-gradient(160deg, var(--crim-velvet) 0%, var(--crim) 60%, var(--crim-deep) 100%);
+            padding: 2.2rem 1.5rem 2.5rem; overflow: hidden;
+        }
+        .alcove-top::before { content: ""; position: absolute; inset: 0; background-image: var(--songket-dark); pointer-events: none; }
+        .alcove-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background-image: var(--pucuk-rebung); background-repeat: repeat-x; opacity: 0.85; }
+        .sunting-ring {
+            position: relative; z-index: 2; width: 162px; height: 162px; margin: 0 auto; padding: 6px;
+            border-radius: 50%; background: conic-gradient(from 0deg, var(--gold-bright), #a97322, var(--gold-bright), #a97322, var(--gold-bright));
+            box-shadow: 0 0 0 8px rgba(248, 226, 163, 0.14), 0 18px 36px -12px rgba(0, 0, 0, 0.6);
+        }
+        .avatar-3d { width: 100%; height: 100%; border-radius: 50%; border: 3px solid var(--crim-deep); background-color: var(--crim); background-size: cover; background-position: center 12%; }
+        .avatar-bride { background-image: url('assets/bride-3d.jpg'); }
+        .avatar-groom { background-image: url('assets/groom-3d.jpg'); }
+
+        .person-body { padding: 1.75rem 1.75rem 2.2rem; }
+        .person-role { display: inline-block; font-family: 'Cinzel', Georgia, serif; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ruby); background: rgba(226, 185, 91, 0.22); border: 1px solid rgba(226, 185, 91, 0.5); padding: 0.28rem 0.95rem; border-radius: 999px; margin-bottom: 0.75rem; }
+        .person-name { font-family: 'Playfair Display', Georgia, serif; font-size: 1.75rem; font-weight: 700; color: var(--crim); line-height: 1.18; margin-bottom: 0.4rem; }
+        .person p { font-size: 0.87rem; color: var(--muted); max-width: 280px; margin: 0 auto; }
+
+        .imperial-amp {
+            align-self: center; width: 66px; height: 66px; border-radius: 50%;
+            background: radial-gradient(circle, var(--ruby) 0%, var(--crim-deep) 85%);
+            border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+            font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 2.1rem; color: var(--gold-bright);
+            box-shadow: 0 0 0 6px rgba(226, 185, 91, 0.18), 0 14px 28px -10px rgba(50, 17, 24, 0.6); margin: 0 auto;
+        }
+
+        /* ── KISAH CINTA (TANPA FOTO — IMPERIAL SONGKET TRIPTYCH BANNERS) ── */
+        #story img { display: none !important; }
+        .timeline { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+        .story-item { display: flex; flex-direction: column; align-items: center; }
+        .story-card {
+            width: 100%; flex: 1; background: var(--surface); border: 1.5px solid var(--border-gold);
+            border-radius: 120px 120px 24px 24px; overflow: hidden; text-align: center;
+            box-shadow: var(--shadow-imperial); transition: transform 0.28s ease;
+        }
+        .story-card:hover { transform: translateY(-4px); }
+        .story-banner-head {
+            background: linear-gradient(155deg, var(--crim-velvet), var(--crim-deep));
+            padding: 1.7rem 1.2rem 1.2rem; position: relative;
+        }
+        .story-banner-head::before { content: ""; position: absolute; inset: 0; background-image: var(--songket-dark); pointer-events: none; }
+        .story-node {
+            position: relative; z-index: 2; width: 48px; height: 48px; margin: 0 auto 0.6rem; border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-bright), #b47e27); color: var(--crim-deep);
+            font-family: 'Cinzel', Georgia, serif; font-size: 0.94rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+        }
+        .story-date { position: relative; z-index: 2; display: inline-block; font-family: 'Cinzel', Georgia, serif; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-pale); }
+        .story-body { padding: 1.55rem 1.45rem 1.85rem; }
+        .story-card h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.38rem; font-weight: 700; color: var(--crim); line-height: 1.22; margin-bottom: 0.5rem; }
+        .story-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.68; }
+
+        /* ── RANGKAIAN ACARA (GRAND MAHLIGAI PALACE DECREE SUITE) ── */
+        .mahligai-suite {
+            position: relative; background: linear-gradient(155deg, var(--crim-mid) 0%, var(--crim) 55%, var(--crim-deep) 100%);
+            border: 1.5px solid var(--gold); border-radius: 30px; overflow: hidden; color: #ffffff;
+            box-shadow: 0 32px 72px -26px rgba(50, 17, 24, 0.68);
+        }
+        .mahligai-suite::before { content: ""; position: absolute; inset: 0; background-image: var(--songket-dark); pointer-events: none; }
+        .mahligai-inner { position: relative; z-index: 2; padding: 2.6rem 2.4rem 2.8rem; }
+        .mahligai-grid { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 2rem; align-items: center; padding-bottom: 2.3rem; border-bottom: 1px solid rgba(248, 226, 163, 0.24); margin-bottom: 2.3rem; }
+        .mahligai-rule { min-height: 150px; background: linear-gradient(180deg, transparent, var(--gold), transparent); }
+        .mahligai-col { text-align: center; }
+        .mahligai-icon { width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 0.95rem; background: radial-gradient(circle, rgba(248, 226, 163, 0.24), rgba(138, 29, 50, 0.3)); border: 1.5px solid var(--gold); color: var(--gold-bright); display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
+        .mahligai-col h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.9rem; font-weight: 700; color: var(--gold-pale); margin-bottom: 0.35rem; }
+        .event-day { font-size: 0.92rem; color: rgba(255, 255, 255, 0.84); margin-bottom: 0.85rem; }
+        .event-time { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.42rem 1.15rem; border-radius: 999px; background: rgba(248, 226, 163, 0.14); border: 1px solid rgba(248, 226, 163, 0.45); font-size: 0.83rem; font-weight: 600; color: var(--gold-bright); }
+        .mahligai-venue { text-align: center; }
+        .venue-kicker { font-family: 'Cinzel', Georgia, serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 0.45rem; }
+        .event-address p { font-size: 0.95rem; color: rgba(255, 255, 255, 0.86); max-width: 560px; margin: 0 auto 1.45rem; }
+        .event-address strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; color: #ffffff; margin-bottom: 0.2rem; }
+        .venue-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+
+        /* ── COUNTDOWN (DIAMOND-FACETED IMPERIAL TILES) ── */
+        .countdown-section { position: relative; background: var(--crim-deep); color: #ffffff; padding: 4.8rem 0; overflow: hidden; }
+        .countdown-section::before { content: ""; position: absolute; inset: 0; background-image: url('assets/couple.jpg'); background-size: cover; background-position: center 20%; opacity: 0.22; filter: blur(3px); transform: scale(1.04); z-index: 0; }
+        .countdown-section::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30, 8, 13, 0.88) 0%, rgba(50, 17, 24, 0.74) 50%, rgba(30, 8, 13, 0.94) 100%); z-index: 1; }
+        .countdown-section .eyebrow { color: var(--gold-bright); }
+        .countdown-section .section-title { color: #ffffff; }
+        .countdown-section .section-sub { color: rgba(255, 255, 255, 0.76); }
+        #countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; max-width: 620px; margin: 0 auto; }
+        .count-box { background: linear-gradient(155deg, rgba(101, 37, 51, 0.65), rgba(30, 8, 13, 0.82)); border: 1.5px solid rgba(248, 226, 163, 0.48); border-radius: 22px 4px 22px 4px; padding: 1.5rem 0.65rem; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.6); }
+        .count-num { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2rem, 5vw, 2.95rem); font-weight: 700; color: var(--gold-bright); line-height: 1; }
+        .count-label { font-family: 'Cinzel', Georgia, serif; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); margin-top: 0.5rem; }
+
+        /* ── AMPLOP DIGITAL (CRIMSON SONGKET 24K METALLIC CARDS) ── */
+        .gift-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 780px; margin: 0 auto; }
+        .gift-card { position: relative; background: linear-gradient(145deg, #6b1f31 0%, #3d121c 56%, #20090e 100%); border: 1.5px solid rgba(248, 226, 163, 0.5); border-radius: 24px; padding: 2rem 1.8rem; color: #ffffff; text-align: left; box-shadow: 0 24px 50px -18px rgba(50, 17, 24, 0.62); overflow: hidden; }
+        .gift-card::before { content: ""; position: absolute; inset: 0; background-image: var(--songket-dark); pointer-events: none; }
+        .gift-card > * { position: relative; z-index: 1; }
+        .gift-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; }
+        .gift-chip { width: 40px; height: 29px; border-radius: 6px; background: linear-gradient(135deg, #fbe8b0 0%, #c99432 100%); border: 1px solid rgba(255, 255, 255, 0.42); position: relative; }
+        .gift-chip::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(30, 8, 13, 0.28); border-radius: 3px; }
+        .gift-bank-pill { background: rgba(255, 255, 255, 0.94); padding: 0.32rem 0.75rem; border-radius: 8px; display: inline-flex; align-items: center; }
+        .gift-bank-logo { height: 20px; width: auto; display: block; object-fit: contain; }
+        .gift-number { font-family: 'Plus Jakarta Sans', monospace; font-size: 1.36rem; font-weight: 700; letter-spacing: 0.11em; color: var(--gold-pale); margin-bottom: 0.3rem; }
+        .gift-owner { font-size: 0.85rem; color: rgba(255, 255, 255, 0.82); margin-bottom: 1.4rem; }
+        .btn-copy { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.64rem 1.3rem; border-radius: 999px; border: 1px solid rgba(248, 226, 163, 0.55); background: rgba(248, 226, 163, 0.16); color: var(--gold-pale); font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+        .btn-copy:hover { background: var(--gold-bright); color: var(--crim-deep); }
+
+        /* ── FAQ & UCAPAN ── */
+        .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.95rem; }
+        .faq-item { background: var(--surface); border: 1px solid var(--border-gold); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 26px -18px rgba(50, 17, 24, 0.22); }
+        .faq-q { width: 100%; background: transparent; border: 0; padding: 1.2rem 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-family: inherit; font-size: 0.93rem; font-weight: 600; color: var(--crim); text-align: left; cursor: pointer; }
+        .faq-q i { font-size: 0.78rem; color: var(--ruby); transition: transform 0.25s ease; }
+        .faq-item.open .faq-q i { transform: rotate(180deg); }
+        .faq-a { display: none; padding: 0.85rem 1.4rem 1.25rem; font-size: 0.88rem; color: var(--muted); line-height: 1.72; border-top: 1px solid rgba(226, 185, 91, 0.22); }
+        .faq-item.open .faq-a { display: block; }
+
+        .ucapan-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.55rem; align-items: start; }
+        .ucapan-card { background: var(--surface); border: 1.5px solid var(--border-gold); border-radius: 24px; padding: 1.9rem; box-shadow: var(--shadow-imperial); }
+        .ucapan-card h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.55rem; font-weight: 700; color: var(--crim); margin-bottom: 1.05rem; }
+        .ucapan-input { width: 100%; padding: 0.85rem 1rem; border-radius: 13px; border: 1px solid rgba(138, 29, 50, 0.18); background: var(--silk); font-family: inherit; font-size: 0.88rem; color: var(--ink); margin-bottom: 0.85rem; outline: none; }
+        .ucapan-input:focus { border-color: var(--ruby); background: #ffffff; }
+        textarea.ucapan-input { min-height: 112px; resize: vertical; }
+        .ucapan-list { display: flex; flex-direction: column; gap: 0.75rem; max-height: 360px; overflow-y: auto; }
+        .ucapan-empty { font-size: 0.88rem; color: var(--muted); text-align: center; padding: 2.2rem 1rem; border: 1px dashed var(--border-gold); border-radius: 16px; background: var(--silk); }
+        .ucapan-bubble { background: var(--silk); border: 1px solid rgba(226, 185, 91, 0.34); border-left: 3.5px solid var(--ruby); border-radius: 14px; padding: 0.9rem 1.05rem; }
+        .ucapan-bubble .uc-name { font-size: 0.84rem; font-weight: 700; color: var(--crim); margin-bottom: 0.2rem; }
+        .ucapan-bubble .uc-msg { font-size: 0.86rem; color: var(--muted); line-height: 1.55; }
+
+        /* ── FOOTER ── */
+        footer { position: relative; background: var(--crim-deep); color: #ffffff; text-align: center; padding: 4.8rem 1.25rem 5.6rem; overflow: hidden; }
+        footer::before { content: ""; position: absolute; inset: 0; background-image: url('assets/couple.jpg'); background-size: cover; background-position: center 18%; opacity: 0.16; filter: blur(3px); z-index: 0; }
+        footer::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30, 8, 13, 0.86) 0%, rgba(30, 8, 13, 0.97) 100%); z-index: 1; }
+        .wassalam { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--gold-pale); margin-bottom: 0.4rem; }
+        .footer-thanks { font-family: 'Cinzel', Georgia, serif; font-size: 0.7rem; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(255, 255, 255, 0.66); margin-bottom: 0.45rem; }
+        .footer-names { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(2.3rem, 6vw, 3.25rem); font-weight: 700; line-height: 1.1; margin-bottom: 0.4rem; }
+        .footer-date { font-family: 'Cinzel', Georgia, serif; font-size: 0.78rem; letter-spacing: 0.24em; color: var(--gold-bright); }
+
+        .rv { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+        .rv.in { opacity: 1; transform: none; }
+        #toast { position: fixed; top: 1.1rem; left: 50%; transform: translate(-50%, -20px); background: var(--crim); color: #ffffff; border: 1px solid rgba(248, 226, 163, 0.55); padding: 0.58rem 1.25rem; border-radius: 999px; font-size: 0.8rem; opacity: 0; pointer-events: none; z-index: 100000; transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap; }
+        #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+        @media (max-width: 900px) {
+            .cover-bg { background-size: cover; background-position: center 8%; }
+            .cover-scrim { background: linear-gradient(180deg, rgba(30, 8, 13, 0.24) 0%, rgba(30, 8, 13, 0.04) 24%, rgba(30, 8, 13, 0.14) 44%, rgba(30, 8, 13, 0.86) 68%, rgba(30, 8, 13, 0.97) 88%, rgba(30, 8, 13, 0.99) 100%); }
+            .cover-stage { grid-template-columns: 1fr; align-items: end; padding: 2rem 1.4rem 2.5rem; }
+            .cover-spacer { display: none; }
+            .cover-frame { inset: 12px; border-radius: 18px; }
+            .cover-names { font-size: clamp(2.4rem, 9vw, 3.15rem); }
+            .songket-ribbon { margin-bottom: 1.05rem; }
+            .cover-guest { padding: 0.8rem 1.05rem; margin-bottom: 1.15rem; }
+            header.hero { min-height: 680px; padding: 2.5rem 1.25rem 2.6rem; }
+            .hero-bg { background-size: cover; background-position: center 8%; }
+            .hero-scrim { background: linear-gradient(180deg, rgba(30, 8, 13, 0.26) 0%, rgba(30, 8, 13, 0.04) 24%, rgba(30, 8, 13, 0.18) 48%, rgba(30, 8, 13, 0.88) 74%, rgba(30, 8, 13, 0.99) 100%); }
+        }
+        @media (max-width: 768px) {
+            .section { padding: 3.8rem 0; }
+            .couple-grid, .timeline, .gift-grid, .ucapan-grid { grid-template-columns: 1fr; }
+            .mahligai-grid { grid-template-columns: 1fr; gap: 1.6rem; }
+            .mahligai-rule { min-height: 1px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+            .mahligai-inner { padding: 2.2rem 1.35rem; }
+            .story-card { border-radius: 26px; }
+            #countdown { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; }
+            .tapestry-inner { padding: 2rem 1.35rem; }
+            .royal-sep { height: 28px; }
+        }
+        @media (max-width: 768px) and (max-height: 700px) {
+            .cover-stage { padding: 1.25rem 1.2rem 1.55rem; }
+            .cover-names { font-size: 2.2rem; margin-bottom: 0.45rem; }
+            .songket-ribbon { margin-bottom: 0.75rem; font-size: 0.66rem; }
+            .cover-guest { padding: 0.58rem 0.9rem; margin-bottom: 0.85rem; }
+            #guest-name { font-size: 1.2rem; }
+        }
+
+        #invitaa-watermark { position: relative !important; z-index: 2 !important; margin: 2.4rem auto 0 !important; padding: 1.1rem 1rem 0 !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 0.5rem !important; text-align: center !important; max-width: 300px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
+        #invitaa-watermark::before { content: "" !important; display: block !important; width: 44px !important; height: 1px !important; margin-bottom: 0.3rem !important; background: linear-gradient(90deg, transparent, rgba(248, 226, 163, 0.55), transparent) !important; }
+        #invitaa-watermark .inv-wm-label { margin: 0 !important; font-size: 9.5px !important; font-weight: 600 !important; letter-spacing: 0.22em !important; text-transform: uppercase !important; color: rgba(253, 243, 212, 0.66) !important; }
+        #invitaa-watermark .inv-wm-link { display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 7px 16px !important; border-radius: 999px !important; background: rgba(255, 255, 255, 0.08) !important; border: 1px solid rgba(248, 226, 163, 0.32) !important; }
+        #invitaa-watermark .inv-wm-logo { display: block !important; height: 24px !important; width: auto !important; }
+        #invitaa-watermark .inv-wm-sub { margin: 0 !important; font-size: 10px !important; letter-spacing: 0.08em !important; color: rgba(253, 243, 212, 0.5) !important; }
+    </style>
+</head>
+
+<body class="locked">
+    <audio src="../../asset/audio/audio.mp3" id="myAudio" loop></audio>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <button type="button" class="floating-audio" id="audioControl" onclick="toggleAudio()" aria-label="Putar atau jeda musik">
+        <i class="fas fa-music"></i>
+    </button>
+
+    <nav class="dock" id="dock" aria-label="Navigasi Undangan">
+        <a href="#mempelai" title="Mempelai"><i class="fas fa-heart"></i></a>
+        <a href="#story" title="Kisah Cinta"><i class="fas fa-book-open"></i></a>
+        <a href="#acara" title="Acara"><i class="far fa-calendar-alt"></i></a>
+        <a href="#gift" title="Amplop Digital"><i class="fas fa-gift"></i></a>
+        <a href="#ucapan" title="Ucapan"><i class="far fa-comment-dots"></i></a>
+    </nav>
+
+    <!-- ================= COVER ================= -->
+    <div id="cover" style="--bg:none">
+        <div class="cover-bg" aria-hidden="true"></div>
+        <div class="cover-scrim" aria-hidden="true"></div>
+        <div class="cover-frame" aria-hidden="true">
+            <div class="pucuk-strip flip"></div>
+            <div class="pucuk-strip"></div>
+        </div>
+        <div class="spark-layer" aria-hidden="true">
+            <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span><span class="spark s4"></span>
+        </div>
+
+        <div class="cover-stage">
+            <div class="cover-content">
+                <svg class="sunting-emblem" viewBox="0 0 88 54" fill="none" aria-hidden="true">
+                    <path d="M12 42 L20 18 L32 30 L44 8 L56 30 L68 18 L76 42 Z" stroke="currentColor" stroke-width="1.6" fill="rgba(226,185,91,0.16)" stroke-linejoin="round"/>
+                    <path d="M14 48 H74" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <circle cx="44" cy="5" r="2.6" fill="currentColor"/><circle cx="20" cy="14" r="2" fill="currentColor"/><circle cx="68" cy="14" r="2" fill="currentColor"/>
+                </svg>
+                <p class="cover-eyebrow">The Royal Wedding · Aesan Gede</p>
+                <div class="cover-names gold-foil">Rangga &amp; Andini</div>
+                <div class="songket-ribbon"><span>Sabtu</span><span>✦</span><span>19 Juni</span><span>✦</span><span>2027</span></div>
+                <div class="cover-guest">
+                    <small>Kepada Yth. Bapak/Ibu/Saudara/i</small>
+                    <span id="guest-name">Bapak / Ibu / Saudara/i</span>
+                </div>
+                <button type="button" class="btn-imperial" onclick="openInvitation()">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span>Buka Undangan</span>
+                </button>
+            </div>
+            <div class="cover-spacer" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <!-- ================= HERO ================= -->
+    <header class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-canopy" aria-hidden="true"></div>
+        <div class="hero-inner">
+            <svg class="sunting-emblem" viewBox="0 0 88 54" fill="none" aria-hidden="true">
+                <path d="M12 42 L20 18 L32 30 L44 8 L56 30 L68 18 L76 42 Z" stroke="currentColor" stroke-width="1.6" fill="rgba(226,185,91,0.18)" stroke-linejoin="round"/>
+                <path d="M14 48 H74" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="44" cy="5" r="2.6" fill="currentColor"/>
+            </svg>
+            <p class="hero-eyebrow">Walimatul Ursy · Songket Sriwijaya</p>
+            <h1 class="hero-names gold-foil">Rangga &amp; Andini</h1>
+            <p class="hero-date"><span>Sabtu</span><span>✦</span><b>19 Juni 2027</b></p>
+            <a id="btn-calendar-hero" href="#acara" target="_blank" rel="noopener" class="btn-imperial">
+                <i class="far fa-calendar-plus"></i><span>Simpan Tanggal</span>
+            </a>
+            <div class="hero-scroll" aria-hidden="true"><span>Scroll</span><i class="fas fa-chevron-down"></i></div>
+        </div>
+    </header>
+
+    <div class="royal-sep" style="background:#1e080d;" aria-hidden="true">
+        <svg viewBox="0 0 1440 50" preserveAspectRatio="none"><path fill="#fefbf6" d="M0,50 L0,32 Q360,2 720,24 T1440,32 L1440,50 Z"></path></svg>
+    </div>
+
+    <!-- ================= AYAT (IMPERIAL SONGKET TAPESTRY DOUBLE-MAT) ================= -->
+    <section class="section section-silk">
+        <div class="container narrow">
+            <div class="tapestry-outer rv">
+                <div class="tapestry-inner">
+                    <p class="arabic">وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+                    <div class="divider"><span></span><i class="fas fa-star-and-crescent"></i><span></span></div>
+                    <p class="ayat-quote">“Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+                    <p class="ayat-src">Q.S. Ar-Rum : 21</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MEMPELAI (CRIMSON PALACE ALCOVE CARDS) ================= -->
+    <section id="mempelai" class="section section-songket">
+        <div class="container">
+            <div class="salam-wrap rv">
+                <span class="eyebrow">Mempelai</span>
+                <div class="salam">Assalamu'alaikum Wr. Wb.</div>
+                <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:</p>
+            </div>
+            <div class="couple-grid rv">
+                <article class="person">
+                    <div class="alcove-top"><div class="sunting-ring"><div class="avatar-3d avatar-bride" aria-hidden="true"></div></div></div>
+                    <div class="person-body">
+                        <span class="person-role">Mempelai Wanita</span>
+                        <h3 class="person-name">Andini Prameswari Putri</h3>
+                        <div class="divider"><span></span><i class="fas fa-heart"></i><span></span></div>
+                        <p>Putri pertama dari Bapak Hendra Kusuma &amp; Ibu Ratna Sari</p>
+                    </div>
+                </article>
+                <div class="imperial-amp" aria-hidden="true">&amp;</div>
+                <article class="person">
+                    <div class="alcove-top"><div class="sunting-ring"><div class="avatar-3d avatar-groom" aria-hidden="true"></div></div></div>
+                    <div class="person-body">
+                        <span class="person-role">Mempelai Pria</span>
+                        <h3 class="person-name">Rangga Pratama Wijaya</h3>
+                        <div class="divider"><span></span><i class="fas fa-heart"></i><span></span></div>
+                        <p>Putra pertama dari Bapak Suryo Wijaya &amp; Ibu Kartika Dewi</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= KISAH CINTA (TANPA FOTO — IMPERIAL SONGKET TRIPTYCH BANNERS) ================= -->
+    <section id="story" class="section">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="eyebrow">Hikayat Kasih</span>
+                <h2 class="section-title">Kisah Cinta</h2>
+                <p class="section-sub">Tiga babak indah yang bersemi dalam kilau restu keluarga</p>
+            </div>
+            <div class="timeline">
+                <article class="story-item rv">
+                    <div class="story-card">
+                        <div class="story-banner-head">
+                            <div class="story-node">01</div>
+                            <span class="story-date">2022 · Awal Kisah</span>
+                        </div>
+                        <div class="story-body">
+                            <h4>Pertemuan Pertama</h4>
+                            <p>Berawal dari perkenalan hangat di tepian Musi, Palembang, kebersamaan sederhana kami perlahan tumbuh menjadi rasa saling menjaga.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="story-item rv">
+                    <div class="story-card">
+                        <div class="story-banner-head">
+                            <div class="story-node">02</div>
+                            <span class="story-date">2024 · Meminang</span>
+                        </div>
+                        <div class="story-body">
+                            <h4>Mengikat Janji</h4>
+                            <p>Dihiasi doa dan kehangatan kedua keluarga besar, kami memantapkan hati untuk melangkah menuju ikatan yang suci.</p>
+                        </div>
+                    </div>
+                </article>
+                <article class="story-item rv">
+                    <div class="story-card">
+                        <div class="story-banner-head">
+                            <div class="story-node">03</div>
+                            <span class="story-date">2027 · Mahligai</span>
+                        </div>
+                        <div class="story-body">
+                            <h4>Menuju Pelaminan</h4>
+                            <p>Atas ridho Allah SWT, kami siap membangun mahligai rumah tangga yang sakinah, mawaddah, warahmah.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RANGKAIAN ACARA (GRAND MAHLIGAI PALACE SUITE) ================= -->
+    <section id="acara" class="section section-songket">
+        <div class="container">
+            <div class="section-head rv">
+                <span class="eyebrow">Save The Date</span>
+                <h2 class="section-title">Rangkaian Acara</h2>
+                <p class="section-sub">Sabtu, 19 Juni 2027</p>
+            </div>
+            <div class="mahligai-suite rv">
+                <div class="pucuk-strip flip"></div>
+                <div class="mahligai-inner">
+                    <div class="mahligai-grid">
+                        <div class="mahligai-col">
+                            <div class="mahligai-icon"><i class="fas fa-ring"></i></div>
+                            <h4>Akad Nikah</h4>
+                            <div class="event-day">Sabtu, 19 Juni 2027</div>
+                            <span class="event-time"><i class="far fa-clock"></i> 08:00 WIB — 10:00 WIB</span>
+                        </div>
+                        <div class="mahligai-rule" aria-hidden="true"></div>
+                        <div class="mahligai-col">
+                            <div class="mahligai-icon"><i class="fas fa-utensils"></i></div>
+                            <h4>Resepsi Adat</h4>
+                            <div class="event-day">Sabtu, 19 Juni 2027</div>
+                            <span class="event-time"><i class="far fa-clock"></i> 11:00 WIB — 14:00 WIB</span>
+                        </div>
+                    </div>
+                    <div class="mahligai-venue">
+                        <div class="venue-kicker">Balai Agung · Lokasi Acara</div>
+                        <div class="event-address"><p><strong>Balai Agung Mahligai Sriwijaya</strong>Jl. Jend. Sudirman Heritage No. 88, Palembang, Sumatera Selatan</p></div>
+                        <div class="venue-actions">
+                            <a id="btn-maps" href="https://maps.google.com/?q=Palembang+Sumatera+Selatan" target="_blank" rel="noopener" class="btn-outline-gold"><i class="fas fa-map-marker-alt"></i><span>Buka Google Maps</span></a>
+                            <a id="btn-calendar" href="#acara" target="_blank" rel="noopener" class="btn-imperial" style="padding:0.84rem 1.65rem;"><i class="far fa-calendar-plus"></i><span>Simpan Tanggal</span></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pucuk-strip"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="royal-sep" style="background:#f6ede2;" aria-hidden="true">
+        <svg viewBox="0 0 1440 50" preserveAspectRatio="none"><path fill="#1e080d" d="M0,50 L0,18 Q360,48 720,24 T1440,18 L1440,50 Z"></path></svg>
+    </div>
+
+    <!-- ================= COUNTDOWN ================= -->
+    <section class="section countdown-section">
+        <div class="container">
+            <div class="section-head rv" style="margin-bottom:2rem;">
+                <span class="eyebrow">Menuju Hari Bahagia</span>
+                <h2 class="section-title">Hitung Mundur</h2>
+                <p class="section-sub">Kami menantikan kehadiran dan doa restu Anda</p>
+            </div>
+            <div id="countdown" class="rv">
+                <div class="count-box"><div class="count-num" id="cd-days">00</div><div class="count-label">Hari</div></div>
+                <div class="count-box"><div class="count-num" id="cd-hours">00</div><div class="count-label">Jam</div></div>
+                <div class="count-box"><div class="count-num" id="cd-min">00</div><div class="count-label">Menit</div></div>
+                <div class="count-box"><div class="count-num" id="cd-sec">00</div><div class="count-label">Detik</div></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="royal-sep" style="background:#1e080d;" aria-hidden="true">
+        <svg viewBox="0 0 1440 50" preserveAspectRatio="none"><path fill="#fefbf6" d="M0,50 L0,32 Q360,2 720,24 T1440,32 L1440,50 Z"></path></svg>
+    </div>
+
+    <!-- ================= AMPLOP DIGITAL ================= -->
+    <section id="gift" class="section section-silk">
+        <div class="container">
+            <div class="section-head rv"><span class="eyebrow">Amplop Digital</span><h2 class="section-title">Tanda Kasih</h2><p class="section-sub">Doa restu Anda merupakan karunia terindah bagi kami</p></div>
+            <div class="gift-grid rv">
+                <div class="gift-card">
+                    <div class="gift-card-top"><div class="gift-chip" aria-hidden="true"></div><div class="gift-bank-pill"><img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA"></div></div>
+                    <div class="gift-number">7280 4192 88</div>
+                    <p class="gift-owner">a.n. Andini Prameswari Putri</p>
+                    <button type="button" class="btn-copy" onclick="copyText('7280419288', this)"><i class="far fa-copy"></i><span>Salin Rekening</span></button>
+                </div>
+                <div class="gift-card">
+                    <div class="gift-card-top"><div class="gift-chip" aria-hidden="true"></div><div class="gift-bank-pill"><img src="../../asset/img/bca.png" class="gift-bank-logo" alt="BCA"></div></div>
+                    <div class="gift-number">7280 5610 42</div>
+                    <p class="gift-owner">a.n. Rangga Pratama Wijaya</p>
+                    <button type="button" class="btn-copy" onclick="copyText('7280561042', this)"><i class="far fa-copy"></i><span>Salin Rekening</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section section-songket">
+        <div class="container">
+            <div class="section-head rv"><span class="eyebrow">Panduan Tamu</span><h2 class="section-title">Informasi Tambahan</h2></div>
+            <div class="faq-list rv">
+                <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)"><span>Apakah tersedia area parkir di lokasi acara?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a">Ya, tersedia area parkir luas dan petugas parkir untuk kendaraan roda dua maupun roda empat di area balai agung.</div></div>
+                <div class="faq-item"><button type="button" class="faq-q" onclick="toggleFaq(this)"><span>Apakah ada rekomendasi busana / dress code?</span><i class="fas fa-chevron-down"></i></button><div class="faq-a">Busana songket, kebaya, atau pakaian formal bernuansa merah marun, emas, krem, atau batik Nusantara sangat dianjurkan.</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= UCAPAN ================= -->
+    <section id="ucapan" class="section">
+        <div class="container">
+            <div class="section-head rv"><span class="eyebrow">Buku Tamu</span><h2 class="section-title">Ucapan &amp; Doa</h2><p class="section-sub">Kirimkan doa dan ucapan terbaik untuk kedua mempelai</p></div>
+            <div class="ucapan-grid rv">
+                <div class="ucapan-card">
+                    <h3>Kirim Ucapan</h3>
+                    <input type="text" class="ucapan-input" id="uc-name" placeholder="Nama lengkap Anda..." maxlength="60">
+                    <textarea class="ucapan-input" id="uc-msg" placeholder="Tulis ucapan dan doa terbaik Anda..." maxlength="400"></textarea>
+                    <button type="button" id="btn-kirim" class="btn-crimson" style="width:100%;" onclick="kirimUcapan()"><i class="fas fa-paper-plane"></i><span>Kirim Ucapan</span></button>
+                </div>
+                <div class="ucapan-card">
+                    <h3>Ucapan Tamu</h3>
+                    <div class="ucapan-list" id="ucapan-list"><div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Jadilah yang pertama mengirimkan doa terbaik.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="royal-sep" style="background:#ffffff;" aria-hidden="true">
+        <svg viewBox="0 0 1440 50" preserveAspectRatio="none"><path fill="#1e080d" d="M0,50 L0,18 Q360,48 720,24 T1440,18 L1440,50 Z"></path></svg>
+    </div>
+
+    <footer>
+        <div class="container">
+            <svg class="sunting-emblem" viewBox="0 0 88 54" fill="none" aria-hidden="true">
+                <path d="M12 42 L20 18 L32 30 L44 8 L56 30 L68 18 L76 42 Z" stroke="currentColor" stroke-width="1.6" fill="rgba(226,185,91,0.18)" stroke-linejoin="round"/>
+                <path d="M14 48 H74" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="44" cy="5" r="2.6" fill="currentColor"/>
+            </svg>
+            <div class="wassalam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</div>
+            <div class="footer-thanks">Terima Kasih</div>
+            <div class="footer-names gold-foil">Rangga &amp; Andini</div>
+            <div class="footer-date">19 · 06 · 2027</div>
+            <div id="invitaa-watermark" class="invitaa-wm-dark">
+                <span class="inv-wm-label">Crafted with &#9829; by</span>
+                <a class="inv-wm-link" href="https://invitaa.id" target="_blank" rel="noopener noreferrer" aria-label="Invitaa.id — Undangan Pernikahan Digital"><img class="inv-wm-logo" src="../../brand/invitaa-logo-gold.png" alt="Invitaa.id" loading="lazy" /></a>
+                <span class="inv-wm-sub">Undangan Pernikahan Digital</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        var CONFIG = { couple: 'Rangga & Andini', targetDate: '2027-06-19T08:00:00+07:00', audioStart: 0 };
+        var params = new URLSearchParams(window.location.search);
+        var toName = params.get('to');
+        var guestEl = document.getElementById('guest-name');
+        if (toName && guestEl) guestEl.textContent = toName;
+        (function initCountdown() {
+            var target = new Date(CONFIG.targetDate).getTime();
+            var dEl = document.getElementById('cd-days'), hEl = document.getElementById('cd-hours'), mEl = document.getElementById('cd-min'), sEl = document.getElementById('cd-sec');
+            if (!dEl || isNaN(target)) return;
+            function pad(n) { return String(Math.max(0, Math.floor(n))).padStart(2, '0'); }
+            function tick() { var diff = Math.max(0, target - Date.now()); dEl.textContent = pad(diff / 86400000); hEl.textContent = pad((diff % 86400000) / 3600000); mEl.textContent = pad((diff % 3600000) / 60000); sEl.textContent = pad((diff % 60000) / 1000); }
+            tick(); setInterval(tick, 1000);
+        })();
+        var toastTimer = null;
+        function showToast(msg) { var el = document.getElementById('toast'); if (!el) return; el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2500); }
+        var isPlaying = false;
+        function openInvitation() {
+            var cover = document.getElementById('cover'), audio = document.getElementById('myAudio'), ctrl = document.getElementById('audioControl'), dock = document.getElementById('dock');
+            document.body.classList.remove('locked');
+            if (cover) { cover.classList.add('open'); setTimeout(function () { cover.classList.add('gone'); }, 900); }
+            if (ctrl) ctrl.style.display = 'flex'; if (dock) dock.classList.add('show');
+            if (audio) { try { var p = audio.play(); if (p && p.then) p.then(function () { isPlaying = true; if (ctrl) ctrl.classList.remove('audio-paused'); }).catch(function () { isPlaying = false; if (ctrl) ctrl.classList.add('audio-paused'); }); } catch (e) { isPlaying = false; } }
+        }
+        function toggleAudio() {
+            var audio = document.getElementById('myAudio'), ctrl = document.getElementById('audioControl'); if (!audio || !ctrl) return;
+            if (isPlaying) { audio.pause(); ctrl.classList.add('audio-paused'); ctrl.innerHTML = '<i class="fas fa-volume-mute"></i>'; isPlaying = false; }
+            else { audio.play().catch(function () {}); ctrl.classList.remove('audio-paused'); ctrl.innerHTML = '<i class="fas fa-music"></i>'; isPlaying = true; }
+        }
+        function toggleFaq(btn) { var item = btn.closest('.faq-item'); if (!item) return; var wasOpen = item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(function (el) { el.classList.remove('open'); }); if (!wasOpen) item.classList.add('open'); }
+        function copyText(text, btn) {
+            var value = text || (btn && btn.closest('.gift-card') && btn.closest('.gift-card').querySelector('.gift-number') ? btn.closest('.gift-card').querySelector('.gift-number').textContent.replace(/\s+/g, '') : '');
+            if (!value) { showToast('Nomor rekening belum tersedia'); return; }
+            var done = function () { showToast('Nomor rekening berhasil disalin'); if (btn) { var orig = btn.innerHTML; btn.innerHTML = '<i class="fas fa-check"></i><span>Tersalin</span>'; setTimeout(function () { btn.innerHTML = orig; }, 1800); } };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(value).then(done).catch(function () { fallbackCopy(value); done(); }); else { fallbackCopy(value); done(); }
+        }
+        function fallbackCopy(text) { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); }
+        function escHtml(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        var localWishes = [];
+        function renderUcapan(data) {
+            var list = document.getElementById('ucapan-list'); if (!list) return;
+            if (!data || data.length === 0) { list.innerHTML = '<div class="ucapan-empty" id="uc-empty">Belum ada ucapan. Jadilah yang pertama mengirimkan doa terbaik.</div>'; return; }
+            list.innerHTML = ''; data.forEach(function (u) { var el = document.createElement('div'); el.className = 'ucapan-bubble'; el.innerHTML = '<div class="uc-name">' + escHtml(u.nama) + '</div><p class="uc-msg">' + escHtml(u.pesan) + '</p>'; list.appendChild(el); });
+        }
+        function kirimUcapan() {
+            var nameEl = document.getElementById('uc-name'), msgEl = document.getElementById('uc-msg');
+            var nama = (nameEl && nameEl.value || '').trim(), pesan = (msgEl && msgEl.value || '').trim();
+            if (!nama || !pesan) { showToast('Mohon lengkapi nama dan ucapan'); return; }
+            localWishes.unshift({ nama: nama, pesan: pesan }); renderUcapan(localWishes);
+            if (nameEl) nameEl.value = ''; if (msgEl) msgEl.value = ''; showToast('Terima kasih atas ucapan & doanya');
+        }
+        (function () {
+            var els = document.querySelectorAll('.rv');
+            if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); } }); }, { threshold: 0.08 }); els.forEach(function (el) { io.observe(el); }); }
+            else { els.forEach(function (el) { el.classList.add('in'); }); }
+        })();
+    </script>
+    <script data-invitaa-guest-prefill="1">
+        (function () { try { var rawTo = (new URLSearchParams(window.location.search).get('to') || '').trim(); var lower = rawTo.toLowerCase(); if (rawTo && lower !== 'bapak / ibu / saudara/i' && lower !== 'bapak/ibu/saudara/i' && lower !== 'tamu undangan') { var input = document.getElementById('uc-name'); if (input && !input.value.trim()) input.value = rawTo; } } catch (e) {} })();
+    </script>
+</body>
+
+</html>

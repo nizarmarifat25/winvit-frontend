@@ -70,18 +70,29 @@ export function WinvitProvider({ children }: { children: React.ReactNode }) {
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-|-$/g, "")
 
-          const existingIdx = next.findIndex(
-            (lt) =>
-              lt.backendId === bt.id ||
-              lt.id === bt.id ||
-              lt.title.toLowerCase() === normalizedName ||
-              lt.id === slugFromName ||
-              normalizedName.includes(lt.id)
+          let existingIdx = next.findIndex(
+            (lt) => lt.backendId === bt.id || lt.id === bt.id
           )
+          if (existingIdx < 0) {
+            existingIdx = next.findIndex(
+              (lt) =>
+                lt.title.toLowerCase() === normalizedName ||
+                lt.id === slugFromName ||
+                lt.id.replace(/-/g, " ") === normalizedName
+            )
+          }
+          if (existingIdx < 0) {
+            existingIdx = next.findIndex(
+              (lt) =>
+                !lt.backendId &&
+                (slugFromName.startsWith(`${lt.id}-`) ||
+                  lt.id.startsWith(`${slugFromName}-`))
+            )
+          }
 
           const priceNum = Number(bt.price) || 99000
           const formattedPrice = `Rp ${priceNum.toLocaleString("id-ID")}`
-          const formattedRegular = `Rp ${(priceNum * 2).toLocaleString("id-ID")}`
+          const formattedRegular = priceNum <= 45000 ? "Rp 69.000" : "Rp 139.000"
           const { category, categoryName } = mapTagToCategory(bt.tag)
 
           const isValidImg = (u?: string | null) =>
@@ -110,6 +121,7 @@ export function WinvitProvider({ children }: { children: React.ReactNode }) {
               backendId: bt.id,
               tag: bt.tag || next[existingIdx].tag,
               priceNumber: priceNum,
+              priceRegular: formattedRegular,
               pricePromo: formattedPrice,
               isActive: bt.is_active ?? true,
               thumb: desktopThumb || mobileThumb || next[existingIdx].thumb,
@@ -156,8 +168,13 @@ export function WinvitProvider({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
+    setThemes((prev) => {
+      const existingIds = new Set(prev.map((t) => t.id))
+      const missing = INITIAL_THEMES.filter((t) => !existingIds.has(t.id))
+      return missing.length > 0 ? [...missing, ...prev] : prev
+    })
     refreshPublicThemes()
-  }, [])
+  }, [INITIAL_THEMES])
 
   const addTheme = (theme: ThemeItem) => {
     setThemes((prev) => [theme, ...prev])

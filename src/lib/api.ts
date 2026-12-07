@@ -786,6 +786,7 @@ export interface BackendThemePayload {
   thumbnail_tab_url?: string | null
   price: number
   tag: string
+  photo_mode?: "with_photo" | "without_photo"
   is_active?: boolean
 }
 

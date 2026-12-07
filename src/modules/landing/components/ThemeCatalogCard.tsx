@@ -1,23 +1,23 @@
 import type { CSSProperties } from "react"
 import type { ThemeItem } from "@/types/winvit"
-import { ExternalLink, Eye } from "lucide-react"
+import { Eye } from "lucide-react"
 
 interface ThemeCatalogCardProps {
   theme: ThemeItem
   appliedGuest: string
   index?: number
+  hideCategoryBadge?: boolean
   onPreview: (theme: ThemeItem, preferred: "mobile" | "tablet" | "desktop") => void
   onOrder: (theme: ThemeItem) => void
 }
 
 export function ThemeCatalogCard({
   theme,
-  appliedGuest,
   index = 0,
+  hideCategoryBadge = false,
   onPreview,
   onOrder,
 }: ThemeCatalogCardProps) {
-  const targetUrl = `${theme.path}?to=${encodeURIComponent(appliedGuest)}`
   const thumbDesktop =
     theme.thumbDesktop || `/asset/img/thumbnails/${theme.id}/desktop.jpg`
   const thumbTablet =
@@ -34,21 +34,23 @@ export function ThemeCatalogCard({
   return (
     <article
       data-aos="fade-up"
-      data-aos-delay={(index % 4) * 60}
-      className="theme-card group bg-white border border-[#E5DDD5] rounded-2xl overflow-hidden shadow-[0_6px_24px_-12px_rgba(44,32,24,0.08)] hover:border-[#C89B57]/75 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(44,32,24,0.16)] transition-all duration-300 flex flex-col"
+      data-aos-delay={(index % 4) * 50}
+      className="theme-card h-full group bg-white border border-[#EAE2D9] rounded-2xl overflow-hidden shadow-[0_4px_18px_-10px_rgba(44,32,24,0.08)] hover:border-[#C89B57]/75 hover:-translate-y-1 hover:shadow-[0_20px_40px_-18px_rgba(44,32,24,0.16)] transition-all duration-300 flex flex-col"
     >
-      {/* Visual Multi-Device Showcase Stage (Fluid Asymmetric 3D Cascade) */}
+      {/* Visual Multi-Device Showcase Stage */}
       <div className="mockup-stage" style={stageStyle}>
         <div className="mockup-stage-aura" aria-hidden="true" />
 
-        {/* Top Left Category Tag */}
-        <span className="absolute top-3 left-3 z-20 bg-white/92 backdrop-blur-md text-[#5B4B3F] text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full border border-[#E5DDD5]/90">
-          {theme.categoryName}
-        </span>
+        {/* Optional Category Tag (hidden inside grouped category rows) */}
+        {!hideCategoryBadge && (
+          <span className="absolute top-2.5 left-2.5 z-20 bg-white/90 backdrop-blur-md text-[#5B4B3F] text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full border border-[#E5DDD5]/80">
+            {theme.categoryName}
+          </span>
+        )}
 
-        {/* Top Right New / Discount Pill */}
+        {/* Minimal New / Hemat Badge */}
         {theme.discount && (
-          <span className="absolute top-3 right-3 z-20 bg-[#2C2018] text-[#E5C27A] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">
+          <span className="absolute top-2.5 right-2.5 z-20 bg-[#2C2018]/90 text-[#E5C27A] text-[9.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
             {theme.discount}
           </span>
         )}
@@ -164,66 +166,40 @@ export function ThemeCatalogCard({
         </div>
       </div>
 
-      {/* Clean Editorial Card Body */}
-      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-serif-display text-lg font-bold text-[#2C2018] leading-snug truncate">
+      {/* Minimalist To-The-Point Card Footer */}
+      <div className="p-3.5 flex flex-col flex-1 justify-between gap-3">
+        <div className="space-y-1">
+          <h3 className="font-serif-display text-[17px] font-bold text-[#2C2018] leading-snug truncate">
             {theme.title}
           </h3>
-          {theme.palette && theme.palette.length > 0 && (
-            <div className="flex items-center -space-x-1 shrink-0" aria-hidden="true">
-              {theme.palette.slice(0, 3).map((hex, i) => (
-                <span
-                  key={`${theme.id}-pal-${i}`}
-                  style={{ backgroundColor: hex }}
-                  className="w-3 h-3 rounded-full ring-2 ring-white border border-black/10"
-                />
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="space-y-2.5 pt-2.5 border-t border-[#F0E8DE]">
-          <div className="flex items-center justify-between gap-1.5">
-            <div className="flex items-baseline gap-1.5 min-w-0">
-              <span className="text-[15px] xl:text-base font-extrabold text-[#2C2018] whitespace-nowrap">
-                Rp {cleanPromo}
-              </span>
-              <span className="text-[10.5px] xl:text-[11px] font-medium text-[#9A8A7B] line-through whitespace-nowrap">
+          <div className="flex items-baseline gap-2">
+            <span className="text-[15px] font-extrabold text-[#A8763E] whitespace-nowrap">
+              Rp {cleanPromo}
+            </span>
+            {theme.priceRegular && (
+              <span className="text-[11px] font-medium text-[#9A8A7B] line-through whitespace-nowrap">
                 {theme.priceRegular}
               </span>
-            </div>
-
-            <a
-              href={targetUrl}
-              target="_blank"
-              rel="noreferrer"
-              title="Buka Demo di Tab Baru"
-              aria-label={`Buka demo ${theme.title} di tab baru`}
-              onClick={(e) => e.stopPropagation()}
-              className="w-7 h-7 rounded-full shrink-0 bg-[#FAF6F1] border border-[#E5DDD5] text-[#6B5B4E] hover:bg-[#2C2018] hover:text-[#E5C27A] hover:border-[#2C2018] grid place-items-center transition"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            )}
           </div>
+        </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => onPreview(theme, "mobile")}
-              className="h-9 rounded-xl border border-[#DFD3C6] bg-[#FAF6F1]/70 text-[#2C2018] hover:border-[#2C2018] hover:bg-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
-            >
-              <Eye className="w-3.5 h-3.5 text-[#A8763E]" />
-              Preview
-            </button>
-            <button
-              type="button"
-              onClick={() => onOrder(theme)}
-              className="h-9 rounded-xl bg-[#2C2018] hover:bg-[#A8763E] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
-            >
-              Pilih Tema
-            </button>
-          </div>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={() => onPreview(theme, "mobile")}
+            className="h-9 rounded-xl border border-[#E5DDD5] bg-[#FAF6F1]/60 text-[#2C2018] hover:border-[#2C2018] hover:bg-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition cursor-pointer"
+          >
+            <Eye className="w-3.5 h-3.5 text-[#A8763E]" />
+            Preview
+          </button>
+          <button
+            type="button"
+            onClick={() => onOrder(theme)}
+            className="h-9 rounded-xl bg-[#2C2018] hover:bg-[#A8763E] text-white text-xs font-semibold inline-flex items-center justify-center transition cursor-pointer"
+          >
+            Pilih
+          </button>
         </div>
       </div>
     </article>

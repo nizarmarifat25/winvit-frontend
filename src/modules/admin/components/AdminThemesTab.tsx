@@ -42,6 +42,7 @@ const TAG_PRESETS = [
   "adat-nusantara",
   "tropical-boho",
   "editorial",
+  "basic",
   "special",
 ]
 
@@ -87,7 +88,8 @@ export function AdminThemesTab({
   const [editingThemeId, setEditingThemeId] = useState<string | null>(null)
   const [themeName, setThemeName] = useState("")
   const [themeTag, setThemeTag] = useState("tropical-boho")
-  const [themePrice, setThemePrice] = useState("198000")
+  const [themePrice, setThemePrice] = useState("75000")
+  const [themePhotoMode, setThemePhotoMode] = useState<"with_photo" | "without_photo">("with_photo")
   const [themeThumbUrl, setThemeThumbUrl] = useState("")
   const [themeThumbMobileUrl, setThemeThumbMobileUrl] = useState("")
   const [themeThumbTabUrl, setThemeThumbTabUrl] = useState("")
@@ -133,7 +135,8 @@ export function AdminThemesTab({
     setEditingThemeId(null)
     setThemeName("")
     setThemeTag("tropical-boho")
-    setThemePrice("198000")
+    setThemePrice("75000")
+    setThemePhotoMode("with_photo")
     setThemeThumbUrl("")
     setThemeThumbMobileUrl("")
     setThemeThumbTabUrl("")
@@ -146,7 +149,14 @@ export function AdminThemesTab({
     setEditingThemeId(t.id)
     setThemeName(t.name || "")
     setThemeTag(t.tag || "tropical-boho")
-    setThemePrice(String(t.price || 198000))
+    setThemePrice(String(t.price || 75000))
+    const inferredMode =
+      t.photo_mode === "without_photo" ||
+      Number(t.price) <= 45000 ||
+      String(t.tag || "").toLowerCase().includes("basic")
+        ? "without_photo"
+        : "with_photo"
+    setThemePhotoMode(inferredMode)
     setThemeThumbUrl(t.thumbnail_url || "")
     setThemeThumbMobileUrl(t.thumbnail_mobile_url || "")
     setThemeThumbTabUrl(t.thumbnail_tab_url || "")
@@ -193,8 +203,9 @@ export function AdminThemesTab({
         thumbnail_tab_url:
           themeThumbTabUrl.trim() ||
           (editingThemeId ? "placeholder-tab.png" : "placeholder.png"),
-        price: Number(themePrice) || 198000,
+        price: Number(themePrice) || 75000,
         tag: themeTag.trim() || "tropical-boho",
+        photo_mode: themePhotoMode,
         ...(editingThemeId ? { is_active: themeIsActive } : {}),
       }
 
@@ -531,6 +542,62 @@ export function AdminThemesTab({
               />
             </div>
 
+            <div>
+              <label className="block text-xs font-semibold text-[#6B5B4E] mb-1.5">
+                Tipe Paket Tema
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setThemePhotoMode("with_photo")
+                    if (themePrice === "40000") setThemePrice("75000")
+                    if (themeTag === "basic") setThemeTag("tropical-boho")
+                  }}
+                  className={`px-3 py-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    themePhotoMode === "with_photo"
+                      ? "bg-[#2C2018] text-white border-[#2C2018]"
+                      : "bg-[#FAF6F1] text-[#5B4B3F] border-[#E5DDD5] hover:border-[#C89B57]"
+                  }`}
+                >
+                  <div className="text-xs font-bold">Eksklusif</div>
+                  <div
+                    className={`text-[10.5px] ${
+                      themePhotoMode === "with_photo"
+                        ? "text-[#E5C27A]"
+                        : "text-[#8C7868]"
+                    }`}
+                  >
+                    Pakai Foto &amp; Galeri
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setThemePhotoMode("without_photo")
+                    setThemePrice("40000")
+                    setThemeTag("basic")
+                  }}
+                  className={`px-3 py-2.5 rounded-xl border text-left transition cursor-pointer ${
+                    themePhotoMode === "without_photo"
+                      ? "bg-[#2C2018] text-white border-[#2C2018]"
+                      : "bg-[#FAF6F1] text-[#5B4B3F] border-[#E5DDD5] hover:border-[#C89B57]"
+                  }`}
+                >
+                  <div className="text-xs font-bold">Basic · Rp 40.000</div>
+                  <div
+                    className={`text-[10.5px] ${
+                      themePhotoMode === "without_photo"
+                        ? "text-[#E5C27A]"
+                        : "text-[#8C7868]"
+                    }`}
+                  >
+                    Tanpa Foto (Ilustrasi)
+                  </div>
+                </button>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label className="block text-xs font-semibold text-[#6B5B4E] mb-1">
@@ -538,7 +605,7 @@ export function AdminThemesTab({
                 </label>
                 <Input
                   required
-                  placeholder="cth: tropical-boho"
+                  placeholder="cth: tropical-boho atau basic"
                   value={themeTag}
                   onChange={(e) => setThemeTag(e.target.value)}
                   className="h-10 rounded-xl"
@@ -548,7 +615,13 @@ export function AdminThemesTab({
                     <button
                       key={preset}
                       type="button"
-                      onClick={() => setThemeTag(preset)}
+                      onClick={() => {
+                        setThemeTag(preset)
+                        if (preset === "basic") {
+                          setThemePhotoMode("without_photo")
+                          setThemePrice("40000")
+                        }
+                      }}
                       className={`px-2 py-0.5 rounded-full text-[10px] font-medium border transition cursor-pointer ${themeTag === preset
                           ? "bg-[#2C2018] text-white border-[#2C2018]"
                           : "bg-[#FAF6F1] text-[#6B5B4E] border-[#E5DDD5] hover:border-[#C89B57]"
