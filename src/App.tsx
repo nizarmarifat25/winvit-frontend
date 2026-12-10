@@ -11,11 +11,13 @@ import InvitationRenderer from "@/modules/renderer/InvitationRenderer"
 import PaymentSuccessPage from "@/modules/payment/PaymentSuccessPage"
 import PaymentFailedPage from "@/modules/payment/PaymentFailedPage"
 import NotFoundPage from "@/modules/error/NotFoundPage"
+import { SessionExpiredModal } from "@/components/SessionExpiredModal"
 
 export function App() {
   return (
     <WinvitProvider>
       <BrowserRouter>
+        <SessionExpiredModal />
         <Routes>
           <Route path="/" element={<LandingPage />} />
           <Route path="/tema" element={<ThemesCatalogPage />} />

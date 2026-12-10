@@ -9,6 +9,23 @@ const ACCESS_TOKEN_KEY = "winvit_access_token"
 const REFRESH_TOKEN_KEY = "winvit_refresh_token"
 const AUTH_USER_KEY = "winvit_user"
 
+export const SESSION_EXPIRED_EVENT = "winvit:session-expired"
+let lastSessionExpiredEmit = 0
+let inFlightRefreshPromise: Promise<string | null> | null = null
+
+function notifySessionExpired(message?: string) {
+  clearTokens()
+  if (typeof window === "undefined") return
+  const now = Date.now()
+  if (now - lastSessionExpiredEmit < 3000) return
+  lastSessionExpiredEmit = now
+  window.dispatchEvent(
+    new CustomEvent(SESSION_EXPIRED_EVENT, {
+      detail: { message: message || "Sesi login Anda telah berakhir." },
+    })
+  )
+}
+
 export interface JwtClaims {
   uid: string
   role: "admin" | "user"
@@ -105,34 +122,44 @@ apiClient.interceptors.request.use((config) => {
 })
 
 async function refreshAccessToken(): Promise<string | null> {
+  if (inFlightRefreshPromise) {
+    return inFlightRefreshPromise
+  }
+
   const refreshToken = getRefreshToken()
   if (!refreshToken) return null
 
-  try {
-    const res = await axios.post(
-      `${API_BASE_URL}/api/v1/auth/refresh`,
-      { refresh_token: refreshToken },
-      { headers: { "Content-Type": "application/json" } }
-    )
-    const json = res.data
-    const newAccess =
-      json?.data?.tokens?.access_token ||
-      json?.data?.access_token ||
-      json?.access_token
-    const newRefresh =
-      json?.data?.tokens?.refresh_token ||
-      json?.data?.refresh_token ||
-      json?.refresh_token
-    if (newAccess) {
-      setTokens(newAccess, newRefresh)
-      return newAccess
+  inFlightRefreshPromise = (async () => {
+    try {
+      const res = await axios.post(
+        `${API_BASE_URL}/api/v1/auth/refresh`,
+        { refresh_token: refreshToken },
+        { headers: { "Content-Type": "application/json" } }
+      )
+      const json = res.data
+      const newAccess =
+        json?.data?.tokens?.access_token ||
+        json?.data?.access_token ||
+        json?.access_token
+      const newRefresh =
+        json?.data?.tokens?.refresh_token ||
+        json?.data?.refresh_token ||
+        json?.refresh_token
+      if (newAccess) {
+        setTokens(newAccess, newRefresh)
+        return newAccess
+      }
+      clearTokens()
+      return null
+    } catch {
+      clearTokens()
+      return null
+    } finally {
+      inFlightRefreshPromise = null
     }
-    clearTokens()
-    return null
-  } catch {
-    clearTokens()
-    return null
-  }
+  })()
+
+  return inFlightRefreshPromise
 }
 
 function extractErrorMessage(data: any, fallbackMessage: string): Error {
@@ -167,21 +194,27 @@ apiClient.interceptors.response.use(
       originalRequest?.url?.includes("/auth/forgot-password") ||
       originalRequest?.url?.includes("/auth/reset-password")
 
-    if (
-      error.response?.status === 401 &&
-      !isAuthEndpoint &&
-      originalRequest &&
-      !originalRequest._retry &&
-      getRefreshToken()
-    ) {
-      originalRequest._retry = true
-      const refreshedToken = await refreshAccessToken()
-      if (refreshedToken) {
-        originalRequest.headers = {
-          ...originalRequest.headers,
-          Authorization: `Bearer ${refreshedToken}`,
+    const hadAuthHeader = Boolean(
+      (originalRequest?.headers as Record<string, unknown> | undefined)
+        ?.Authorization || getAccessToken()
+    )
+
+    if (error.response?.status === 401 && !isAuthEndpoint && originalRequest) {
+      if (!originalRequest._retry && getRefreshToken()) {
+        originalRequest._retry = true
+        const refreshedToken = await refreshAccessToken()
+        if (refreshedToken) {
+          originalRequest.headers = {
+            ...originalRequest.headers,
+            Authorization: `Bearer ${refreshedToken}`,
+          }
+          return apiClient(originalRequest)
         }
-        return apiClient(originalRequest)
+        // Refresh token failed / expired -> auto logout & notify user
+        notifySessionExpired("Sesi Anda telah berakhir. Silakan login kembali.")
+      } else if (hadAuthHeader) {
+        // Access token expired with no refresh token (or retried request still 401)
+        notifySessionExpired("Sesi Anda telah berakhir. Silakan login kembali.")
       }
     }
 

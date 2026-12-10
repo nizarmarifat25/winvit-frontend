@@ -30,6 +30,7 @@ import {
   getAdminInvitationsApi,
   getUsersApi,
 } from "@/lib/api"
+import { formatOrderAddOnList } from "@/lib/addons"
 import { DEFAULT_INVITATION } from "@/data/themes"
 import { LogoutConfirmDialog } from "@/components/LogoutConfirmDialog"
 import { ChangePasswordDialog } from "@/components/ChangePasswordForm"
@@ -352,14 +353,10 @@ export function AdminDashboard() {
       key: "add_ons",
       header: "Add-ons",
       render: (ord) => {
-        const rawAddOns = String(ord.add_ons || ord.addOns || "").trim()
-        if (!rawAddOns) {
+        const parts = formatOrderAddOnList(ord.add_ons || ord.addOns)
+        if (parts.length === 0) {
           return <span className="text-xs text-[#9B8B7E]">-</span>
         }
-        const parts = rawAddOns
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean)
         return (
           <div className="flex flex-wrap gap-1 max-w-[220px]">
             {parts.map((part, idx) => (

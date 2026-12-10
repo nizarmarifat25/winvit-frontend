@@ -24,6 +24,11 @@ import {
   type PlaceOrderResponse,
 } from "@/lib/api"
 import {
+  ORDER_ADD_ONS,
+  formatOrderAddOnList,
+  type OrderAddOnId,
+} from "@/lib/addons"
+import {
   clearPendingOrder,
   loadPendingOrder,
   normalizeIsoTimestamp,
@@ -39,27 +44,6 @@ interface PublicThemeItem {
   tag: string
   photo_mode?: string | null
 }
-
-const ORDER_ADD_ONS = [
-  {
-    id: "terima_beres",
-    label: "Terima Beres",
-    description:
-      "Tim kami bantu input seluruh data & setup undangan kamu sampai siap sebar.",
-    price: 20000,
-    requiresPhotoTheme: false,
-  },
-  {
-    id: "extra_5_gallery",
-    label: "Tambah 5 Foto Galeri",
-    description:
-      "Tambahan 5 slot foto ekstra untuk ditampilkan di galeri undangan.",
-    price: 10000,
-    requiresPhotoTheme: true,
-  },
-] as const
-
-type OrderAddOnId = (typeof ORDER_ADD_ONS)[number]["id"]
 
 export default function RegistrationPage() {
   const location = useLocation()
@@ -247,12 +231,7 @@ export default function RegistrationPage() {
       const trimmedReferral = referralCode.trim().toUpperCase()
       const addOnsString =
         activeAddOnItems.length > 0
-          ? activeAddOnItems
-              .map(
-                (item) =>
-                  `${item.label} (+Rp ${item.price.toLocaleString("id-ID")})`
-              )
-              .join(", ")
+          ? activeAddOnItems.map((item) => item.id).join(",")
           : null
 
       const result = await placeOrderApi({
@@ -408,7 +387,7 @@ export default function RegistrationPage() {
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-[#6B5B4E] shrink-0">Add-ons</span>
                       <span className="font-medium text-[#2C2018] text-right">
-                        {orderResult.add_ons}
+                        {formatOrderAddOnList(orderResult.add_ons).join(", ")}
                       </span>
                     </div>
                   )}
