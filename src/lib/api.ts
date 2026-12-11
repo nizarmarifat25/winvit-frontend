@@ -2,8 +2,19 @@ import axios, { type AxiosRequestConfig } from "axios"
 import { compressImageIfNeeded } from "@/lib/imageCompression"
 import { isValidUuid } from "@/lib/social"
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "https://weinvite.freddylabs.my.id"
+export const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD
+    ? "https://api.invitaa.id"
+    : "https://weinvite.freddylabs.my.id")
+).replace(/\/$/, "")
+
+export const API_PREFIX =
+  import.meta.env.VITE_API_PREFIX !== undefined
+    ? String(import.meta.env.VITE_API_PREFIX).replace(/\/$/, "")
+    : import.meta.env.PROD
+      ? ""
+      : "/api"
 
 const ACCESS_TOKEN_KEY = "winvit_access_token"
 const REFRESH_TOKEN_KEY = "winvit_refresh_token"
@@ -106,7 +117,7 @@ export function decodeJwt(token: string): JwtClaims | null {
 
 // Axios Instance Utama
 export const apiClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: `${API_BASE_URL}${API_PREFIX}`,
   headers: {
     "Content-Type": "application/json",
   },
@@ -132,7 +143,7 @@ async function refreshAccessToken(): Promise<string | null> {
   inFlightRefreshPromise = (async () => {
     try {
       const res = await axios.post(
-        `${API_BASE_URL}/api/v1/auth/refresh`,
+        `${API_BASE_URL}${API_PREFIX}/v1/auth/refresh`,
         { refresh_token: refreshToken },
         { headers: { "Content-Type": "application/json" } }
       )
@@ -244,7 +255,7 @@ export interface AuthTokensResponse {
 }
 
 export async function loginApi(email: string, password: string) {
-  const res = await apiClient.post("/api/v1/auth/login", { email, password })
+  const res = await apiClient.post("/v1/auth/login", { email, password })
   const data = unwrap<AuthTokensResponse>(res.data)
   const accessToken = data?.tokens?.access_token || data?.access_token || ""
   const refreshToken = data?.tokens?.refresh_token || data?.refresh_token
@@ -263,7 +274,7 @@ export async function loginApi(email: string, password: string) {
 }
 
 export async function registerApi(name: string, email: string, password: string) {
-  const res = await apiClient.post("/api/v1/auth/register", {
+  const res = await apiClient.post("/v1/auth/register", {
     name,
     email,
     password,
@@ -286,12 +297,12 @@ export async function registerApi(name: string, email: string, password: string)
 }
 
 export async function forgotPasswordApi(email: string) {
-  const res = await apiClient.post("/api/v1/auth/forgot-password", { email })
+  const res = await apiClient.post("/v1/auth/forgot-password", { email })
   return unwrap<any>(res.data)
 }
 
 export async function resetPasswordApi(token: string, newPassword: string) {
-  const res = await apiClient.post("/api/v1/auth/reset-password", {
+  const res = await apiClient.post("/v1/auth/reset-password", {
     token,
     new_password: newPassword,
   })
@@ -339,7 +350,7 @@ export async function uploadMediaFile(file: File): Promise<string> {
   // Automatically compress uploaded photos to max 300 KB before presigning & uploading
   const preparedFile = await compressImageIfNeeded(file, 300 * 1024)
   const contentType = resolveFileContentType(preparedFile)
-  const res = await apiClient.post("/api/v1/uploads/presign", {
+  const res = await apiClient.post("/v1/uploads/presign", {
     content_type: contentType,
   })
   const presign = unwrap<PresignResponse>(res.data)
@@ -410,12 +421,12 @@ export async function checkInvitationSlugApi(
   if (excludeId && isValidUuid(excludeId)) {
     params.exclude_id = excludeId.trim()
   }
-  const res = await apiClient.get("/api/v1/invitations/check-slug", { params })
+  const res = await apiClient.get("/v1/invitations/check-slug", { params })
   return unwrap<CheckSlugResponse>(res.data)
 }
 
 export async function getInvitationsApi() {
-  const res = await apiClient.get("/api/v1/invitations")
+  const res = await apiClient.get("/v1/invitations")
   return unwrap<any>(res.data)
 }
 
@@ -423,12 +434,12 @@ export async function updateInvitationApi(
   id: string,
   payload: BackendInvitationPayload
 ) {
-  const res = await apiClient.patch(`/api/v1/invitations/${id}`, payload)
+  const res = await apiClient.patch(`/v1/invitations/${id}`, payload)
   return unwrap<any>(res.data)
 }
 
 export async function getPublicInvitationBySlugApi(slug: string) {
-  const res = await apiClient.get(`/api/v1/public/invitations/${slug}`)
+  const res = await apiClient.get(`/v1/public/invitations/${slug}`)
   return unwrap<any>(res.data)
 }
 
@@ -478,7 +489,7 @@ export interface AdminCreateInvitationPayload {
 export async function createAdminInvitationApi(
   payload: AdminCreateInvitationPayload
 ) {
-  const res = await apiClient.post("/api/v1/admin/invitations", payload)
+  const res = await apiClient.post("/v1/admin/invitations", payload)
   return unwrap<any>(res.data)
 }
 
@@ -487,7 +498,7 @@ export async function getAdminInvitationsApi(params?: {
   per_page?: number
   search?: string
 }) {
-  const res = await apiClient.get("/api/v1/admin/invitations", {
+  const res = await apiClient.get("/v1/admin/invitations", {
     params: params
       ? {
           ...(params.page ? { page: params.page } : {}),
@@ -500,7 +511,7 @@ export async function getAdminInvitationsApi(params?: {
 }
 
 export async function getAdminInvitationDetailApi(id: string) {
-  const res = await apiClient.get(`/api/v1/admin/invitations/${id}`)
+  const res = await apiClient.get(`/v1/admin/invitations/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -519,14 +530,14 @@ export interface BackendEventPayload {
 }
 
 export async function getEventsApi(invitationId: string) {
-  const res = await apiClient.get("/api/v1/events", {
+  const res = await apiClient.get("/v1/events", {
     params: { invitation_id: invitationId },
   })
   return unwrap<any[]>(res.data)
 }
 
 export async function createEventApi(payload: BackendEventPayload) {
-  const res = await apiClient.post("/api/v1/events", payload)
+  const res = await apiClient.post("/v1/events", payload)
   return unwrap<any>(res.data)
 }
 
@@ -534,12 +545,12 @@ export async function updateEventApi(
   id: string,
   payload: Omit<BackendEventPayload, "invitation_id">
 ) {
-  const res = await apiClient.patch(`/api/v1/events/${id}`, payload)
+  const res = await apiClient.patch(`/v1/events/${id}`, payload)
   return unwrap<any>(res.data)
 }
 
 export async function deleteEventApi(id: string) {
-  const res = await apiClient.delete(`/api/v1/events/${id}`)
+  const res = await apiClient.delete(`/v1/events/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -557,14 +568,14 @@ export interface BackendStoryPayload {
 }
 
 export async function getStoriesApi(invitationId: string) {
-  const res = await apiClient.get("/api/v1/stories", {
+  const res = await apiClient.get("/v1/stories", {
     params: { invitation_id: invitationId },
   })
   return unwrap<any[]>(res.data)
 }
 
 export async function createStoryApi(payload: BackendStoryPayload) {
-  const res = await apiClient.post("/api/v1/stories", payload)
+  const res = await apiClient.post("/v1/stories", payload)
   return unwrap<any>(res.data)
 }
 
@@ -572,12 +583,12 @@ export async function updateStoryApi(
   id: string,
   payload: Omit<BackendStoryPayload, "invitation_id">
 ) {
-  const res = await apiClient.patch(`/api/v1/stories/${id}`, payload)
+  const res = await apiClient.patch(`/v1/stories/${id}`, payload)
   return unwrap<any>(res.data)
 }
 
 export async function deleteStoryApi(id: string) {
-  const res = await apiClient.delete(`/api/v1/stories/${id}`)
+  const res = await apiClient.delete(`/v1/stories/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -592,19 +603,19 @@ export interface BackendGalleryPayload {
 }
 
 export async function getGalleriesApi(invitationId: string) {
-  const res = await apiClient.get("/api/v1/galleries", {
+  const res = await apiClient.get("/v1/galleries", {
     params: { invitation_id: invitationId },
   })
   return unwrap<any[]>(res.data)
 }
 
 export async function createGalleryApi(payload: BackendGalleryPayload) {
-  const res = await apiClient.post("/api/v1/galleries", payload)
+  const res = await apiClient.post("/v1/galleries", payload)
   return unwrap<any>(res.data)
 }
 
 export async function deleteGalleryApi(id: string) {
-  const res = await apiClient.delete(`/api/v1/galleries/${id}`)
+  const res = await apiClient.delete(`/v1/galleries/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -620,19 +631,19 @@ export interface BackendGiftPayload {
 }
 
 export async function getGiftsApi(invitationId: string) {
-  const res = await apiClient.get("/api/v1/gifts", {
+  const res = await apiClient.get("/v1/gifts", {
     params: { invitation_id: invitationId },
   })
   return unwrap<any[]>(res.data)
 }
 
 export async function createGiftApi(payload: BackendGiftPayload) {
-  const res = await apiClient.post("/api/v1/gifts", payload)
+  const res = await apiClient.post("/v1/gifts", payload)
   return unwrap<any>(res.data)
 }
 
 export async function deleteGiftApi(id: string) {
-  const res = await apiClient.delete(`/api/v1/gifts/${id}`)
+  const res = await apiClient.delete(`/v1/gifts/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -654,14 +665,14 @@ export interface BackendFaqUpdatePayload {
 }
 
 export async function getFaqsApi(invitationId: string) {
-  const res = await apiClient.get("/api/v1/faqs", {
+  const res = await apiClient.get("/v1/faqs", {
     params: { invitation_id: invitationId },
   })
   return unwrap<any[]>(res.data)
 }
 
 export async function createFaqApi(payload: BackendFaqCreatePayload) {
-  const res = await apiClient.post("/api/v1/faqs", payload)
+  const res = await apiClient.post("/v1/faqs", payload)
   return unwrap<any>(res.data)
 }
 
@@ -669,12 +680,12 @@ export async function updateFaqApi(
   id: string,
   payload: BackendFaqUpdatePayload
 ) {
-  const res = await apiClient.patch(`/api/v1/faqs/${id}`, payload)
+  const res = await apiClient.patch(`/v1/faqs/${id}`, payload)
   return unwrap<any>(res.data)
 }
 
 export async function deleteFaqApi(id: string) {
-  const res = await apiClient.delete(`/api/v1/faqs/${id}`)
+  const res = await apiClient.delete(`/v1/faqs/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -689,14 +700,14 @@ export interface BackendGuest {
 }
 
 export async function getGuestsApi(invitationId: string) {
-  const res = await apiClient.get("/api/v1/guests", {
+  const res = await apiClient.get("/v1/guests", {
     params: { invitation_id: invitationId },
   })
   return unwrap<BackendGuest[]>(res.data)
 }
 
 export async function createGuestApi(invitationId: string, name: string) {
-  const res = await apiClient.post("/api/v1/guests", {
+  const res = await apiClient.post("/v1/guests", {
     invitation_id: invitationId,
     name,
   })
@@ -704,7 +715,7 @@ export async function createGuestApi(invitationId: string, name: string) {
 }
 
 export async function deleteGuestApi(id: string) {
-  const res = await apiClient.delete(`/api/v1/guests/${id}`)
+  const res = await apiClient.delete(`/v1/guests/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -712,12 +723,12 @@ export async function deleteGuestApi(id: string) {
 // 9. USER API
 // ==========================================
 export async function getMeApi() {
-  const res = await apiClient.get("/api/v1/users/me")
+  const res = await apiClient.get("/v1/users/me")
   return unwrap<any>(res.data)
 }
 
 export async function getUserByIdApi(id: string) {
-  const res = await apiClient.get(`/api/v1/users/${id}`)
+  const res = await apiClient.get(`/v1/users/${id}`)
   return unwrap<any>(res.data)
 }
 
@@ -731,7 +742,7 @@ export async function updateUserApi(
     is_active?: boolean
   }
 ) {
-  const res = await apiClient.patch(`/api/v1/users/${id}`, payload)
+  const res = await apiClient.patch(`/v1/users/${id}`, payload)
   return unwrap<any>(res.data)
 }
 
@@ -741,7 +752,7 @@ export async function getUsersApi(params?: {
   search?: string
   role?: string
 }) {
-  const res = await apiClient.get("/api/v1/users", { params })
+  const res = await apiClient.get("/v1/users", { params })
   return unwrap<any>(res.data)
 }
 
@@ -751,7 +762,7 @@ export async function createUserApi(payload: {
   password: string
   role: "user" | "admin"
 }) {
-  const res = await apiClient.post("/api/v1/users", payload)
+  const res = await apiClient.post("/v1/users", payload)
   return unwrap<any>(res.data)
 }
 
@@ -759,7 +770,7 @@ export async function changePasswordApi(
   currentPassword: string,
   newPassword: string
 ) {
-  const res = await apiClient.patch("/api/v1/users/me/password", {
+  const res = await apiClient.patch("/v1/users/me/password", {
     current_password: currentPassword,
     new_password: newPassword,
   })
@@ -817,7 +828,7 @@ export interface PlaceOrderResponse {
 }
 
 export async function placeOrderApi(payload: PlaceOrderPayload) {
-  const res = await apiClient.post("/api/v1/public/place-order", payload)
+  const res = await apiClient.post("/v1/public/place-order", payload)
   return unwrap<PlaceOrderResponse>(res.data)
 }
 
@@ -827,7 +838,7 @@ export async function getOrdersApi(params?: {
   search?: string
   status?: string
 }) {
-  const res = await apiClient.get("/api/v1/orders", {
+  const res = await apiClient.get("/v1/orders", {
     params: {
       page: params?.page || 1,
       per_page: params?.per_page || 25,
@@ -858,7 +869,7 @@ export async function getPublicThemesApi(params?: {
   search?: string
   tag?: string
 }) {
-  const res = await apiClient.get("/api/v1/public/themes", {
+  const res = await apiClient.get("/v1/public/themes", {
     params: {
       page: params?.page || 1,
       per_page: params?.per_page || 50,
@@ -875,7 +886,7 @@ export async function getAdminThemesApi(params?: {
   search?: string
   tag?: string
 }) {
-  const res = await apiClient.get("/api/v1/themes", {
+  const res = await apiClient.get("/v1/themes", {
     params: {
       page: params?.page || 1,
       per_page: params?.per_page || 50,
@@ -887,7 +898,7 @@ export async function getAdminThemesApi(params?: {
 }
 
 export async function createThemeApi(payload: BackendThemePayload) {
-  const res = await apiClient.post("/api/v1/themes", payload)
+  const res = await apiClient.post("/v1/themes", payload)
   return unwrap<any>(res.data)
 }
 
@@ -895,7 +906,7 @@ export async function updateThemeApi(
   id: string,
   payload: Partial<BackendThemePayload>
 ) {
-  const res = await apiClient.patch(`/api/v1/themes/${id}`, payload)
+  const res = await apiClient.patch(`/v1/themes/${id}`, payload)
   return unwrap<any>(res.data)
 }
 
@@ -922,12 +933,12 @@ export interface CreateWishPayload {
 
 export async function getWishesBySlugApi(slug: string) {
   const res = await apiClient.get(
-    `/api/v1/public/wishes/${encodeURIComponent(slug)}`
+    `/v1/public/wishes/${encodeURIComponent(slug)}`
   )
   return unwrap<BackendWish[]>(res.data)
 }
 
 export async function createWishApi(payload: CreateWishPayload) {
-  const res = await apiClient.post("/api/v1/public/wishes", payload)
+  const res = await apiClient.post("/v1/public/wishes", payload)
   return unwrap<BackendWish>(res.data)
 }
