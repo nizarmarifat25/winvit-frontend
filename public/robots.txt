@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /tema
+Allow: /daftar
+
+Disallow: /admin
+Disallow: /customer
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /payment/
+Disallow: /preview/
+
+Sitemap: https://invitaa.id/sitemap.xml

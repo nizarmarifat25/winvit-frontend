@@ -12,11 +12,13 @@ import PaymentSuccessPage from "@/modules/payment/PaymentSuccessPage"
 import PaymentFailedPage from "@/modules/payment/PaymentFailedPage"
 import NotFoundPage from "@/modules/error/NotFoundPage"
 import { SessionExpiredModal } from "@/components/SessionExpiredModal"
+import { RouteSeo } from "@/components/RouteSeo"
 
 export function App() {
   return (
     <WinvitProvider>
       <BrowserRouter>
+        <RouteSeo />
         <SessionExpiredModal />
         <Routes>
           <Route path="/" element={<LandingPage />} />
